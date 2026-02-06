@@ -1,0 +1,16 @@
+.o_security_visualizer_matrix {
+    .o_security_visualizer_sticky {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        // Fallback: the ``bg-view`` class takes the native view background.
+        background-color: #fff;
+    }
+
+    .o_security_visualizer_user {
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
