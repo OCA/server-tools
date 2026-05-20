@@ -3,7 +3,7 @@
 
 from markupsafe import Markup
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.service import db
 
@@ -27,6 +27,15 @@ class DbBackup(models.Model):
 
     responsible_id = fields.Many2one("res.users", help="User to be notified.")
 
+    @api.constrains("method", "folder")
+    def _check_folder_required_for_method(self):
+        """folder is only required for local and sftp methods, not fs_file."""
+        for record in self:
+            if record.method and record.method != "fs_file" and not record.folder:
+                raise ValidationError(
+                    self.env._("Folder is required for local and SFTP backup methods.")
+                )
+
     @api.model
     def _get_fs_storage(self):
         """Get the fs_storage to be used for fs_file backups."""
@@ -38,7 +47,7 @@ class DbBackup(models.Model):
         for record in self.filtered(lambda r: r.method == "fs_file"):
             fs_storage = record._get_fs_storage()
             if fs_storage:
-                record.name = _("Fs File Backup - %s", fs_storage.name)
+                record.name = self.env._("Fs File Backup - %s", fs_storage.name)
         return res
 
     @api.depends("fs_file_backup_ids")
@@ -53,7 +62,7 @@ class DbBackup(models.Model):
         for record in self.filtered(lambda r: r.method == "fs_file"):
             if not record._get_fs_storage():
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "You must configure a FS Storage for the "
                         "'%(model_description)s' model - or 'Backup File' - field"
                         " to use the 'Fs File'"
@@ -89,7 +98,7 @@ class DbBackup(models.Model):
                         self.env["ir.config_parameter"].sudo().get_param("web.base.url")
                     )
                     activity_note = Markup(
-                        _(
+                        self.env._(
                             "The database backup '%(backup_name)s' is ready."
                             " You can download it from the attachment link: "
                             "<a href='%(download_link)s' target='_blank'>"
@@ -102,7 +111,7 @@ class DbBackup(models.Model):
                         "auto_backup_fs_file.mail_act_download_backup",
                         date_deadline=fields.Date.today(),
                         note=activity_note,
-                        summary=_("Database backup is ready to download."),
+                        summary=self.env._("Database backup is ready to download."),
                         user_id=user_to_notify.id,
                     )
         res = super().action_backup()
