@@ -21,13 +21,13 @@ Auto Backup Fs File
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fserver--tools-lightgray.png?logo=github
-    :target: https://github.com/OCA/server-tools/tree/17.0/auto_backup_fs_file
+    :target: https://github.com/OCA/server-tools/tree/18.0/auto_backup_fs_file
     :alt: OCA/server-tools
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/server-tools-17-0/server-tools-17-0-auto_backup_fs_file
+    :target: https://translation.odoo-community.org/projects/server-tools-18-0/server-tools-18-0-auto_backup_fs_file
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/server-tools&target_branch=17.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/server-tools&target_branch=18.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -84,6 +84,16 @@ repository <https://github.com/OCA/storage>`__. The module leverages the
 ``fsspec`` library to provide a flexible and extensible interface for
 interacting with various filesystems. It automates the backup process by
 exporting Odoo instance data and storing it in the specified filesystem.
+
+Backup file cleanup is handled automatically based on the **Days to
+Keep** configuration. When expired backup records are removed, the
+physical backup files are not deleted synchronously. Instead, the module
+delegates file deletion to the ``fs_attachment`` garbage collector (GC),
+which marks files for deferred removal and physically deletes them
+during Odoo's autovacuum cron cycle. This two-phase approach ensures
+transactional safety: files are only removed once the GC confirms no
+database record still references them.
+
 Additionally, it allows users to download the backups for local storage
 or further processing.
 
@@ -98,7 +108,7 @@ Installation
 ============
 
 This addon itself does not introduce any dependencies, but its
-dependencies may require additional packages.:wa
+dependencies may require additional packages.
 
 Configuration
 =============
@@ -122,6 +132,11 @@ Configuration
 - While configuring the file storage in **Settings** > **Technical** >
   **FS Storage**, ensure that the ``backup_file`` from the
   ``db.backup.fs.file`` model is listed under the ``Field`` field.
+- The storage created by this module (Odoo Filesystem Auto Backups
+  Backend) already has ``backup_file`` linked and keeps the backups
+  outside the filestore, under ``<data_dir>/backups/<db>/fs_file``. To
+  use another storage, first remove ``backup_file`` from the ``Field``
+  field of the default storage, then link it from yours.
 - This step is part of the storage configuration process.
 - Save the changes after verifying the setup.
 
@@ -136,7 +151,7 @@ Configuration
 By following these steps, you will ensure that the module is properly
 configured for storing backups in the desired file storage system.
 
-.. |Example of File Storage Configuration| image:: https://raw.githubusercontent.com/OCA/server-tools/17.0/auto_backup_fs_file/images/file_storage_configuration.png
+.. |Example of File Storage Configuration| image:: https://raw.githubusercontent.com/OCA/server-tools/18.0/auto_backup_fs_file/static/description/file_storage_configuration.png
 
 Usage
 =====
@@ -183,6 +198,31 @@ How to Use the Module
   backup filename and associated database backup configuration.
 - Use this view to manage or download backups as needed.
 
+5. Cleanup and File Deletion
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Backup retention is controlled by the **Days to Keep** field on the
+backup configuration. When this value is greater than 0, the automatic
+cleanup process removes expired backup records during each backup run.
+
+When a backup record is deleted (either by automatic cleanup or manually
+from the list view), the physical backup file in the filesystem storage
+is **not removed immediately**. Instead, the file is marked for deferred
+deletion by the ``fs_attachment`` garbage collector (GC), which runs
+periodically via Odoo's autovacuum cron. Physical files are only removed
+from the storage backend once the GC confirms no database record
+references them.
+
+This means:
+
+- **Immediately after deletion**: the database record is gone, but the
+  file may still exist in the storage backend for a short period.
+- **After the next autovacuum cycle**: the file is permanently deleted
+  from the storage backend.
+
+This behavior requires the storage's ``autovacuum_gc`` flag to be
+enabled (the default). If disabled, files must be managed manually.
+
 Screenshots
 ~~~~~~~~~~~
 
@@ -198,19 +238,19 @@ Notes
 - This module adds a new stat button in the backup configuration form
   view to quickly access Fs File backups.
 
-.. |Backup Configuration Form| image:: https://raw.githubusercontent.com/OCA/server-tools/17.0/auto_backup_fs_file/static/description/db_backup_form_view.png
-.. |Fs File Backups List| image:: https://raw.githubusercontent.com/OCA/server-tools/17.0/auto_backup_fs_file/static/description/db_backup_fs_file_tree_view.png
+.. |Backup Configuration Form| image:: https://raw.githubusercontent.com/OCA/server-tools/18.0/auto_backup_fs_file/static/description/db_backup_form_view.png
+.. |Fs File Backups List| image:: https://raw.githubusercontent.com/OCA/server-tools/18.0/auto_backup_fs_file/static/description/db_backup_fs_file_tree_view.png
 
 Known issues / Roadmap
 ======================
 
 - **Folder field behavior**: The ``folder`` field on the ``db.backup``
   model specifies the backup storage directory. For records using the
-  ``fs_file`` method, storage is actually controlled by the ``fs_file``
-  field's settings. However, since ``folder`` is currently a required
-  non-computed field in the ``auto_backup`` addon, modifications to sync
-  these two fields are not performed. Future versions may add this
-  synchronization support.
+  ``fs_file`` method, storage is controlled by the ``fs_file`` field's
+  settings. As of v18.0, the ``folder`` field is hidden (``invisible``)
+  and no longer required when ``method='fs_file'``, so it no longer
+  interferes with ``fs_file`` configurations. No auto-sync between both
+  fields is performed since the methods are mutually exclusive.
 
 - **Design limitation**: The current implementation has a design
   constraint due to ``fs_storage`` addon limitations. Since storage
@@ -223,7 +263,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/server-tools/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/server-tools/issues/new?body=module:%20auto_backup_fs_file%0Aversion:%2017.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/server-tools/issues/new?body=module:%20auto_backup_fs_file%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -260,6 +300,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/server-tools <https://github.com/OCA/server-tools/tree/17.0/auto_backup_fs_file>`_ project on GitHub.
+This module is part of the `OCA/server-tools <https://github.com/OCA/server-tools/tree/18.0/auto_backup_fs_file>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.
