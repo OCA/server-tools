@@ -37,20 +37,8 @@ class DbBackupFsFile(models.Model):
     @api.model
     def fs_storage(self):
         FsStorage = self.env["fs.storage"]
-        fs_storages = FsStorage.search([])
-        fs_storage = fs_storages.filtered(
-            lambda item: item.field_xmlids
-            and "auto_backup_fs_file.field_db_backup_fs_file__backup_file"
-            in item.field_xmlids
-        )
-        if not fs_storage:
-            fs_storage = fs_storages.filtered(
-                lambda item: item.model_xmlids
-                and "auto_backup_fs_file.model_db_backup_fs_file" in item.model_xmlids
-            )
-        if fs_storage:
-            return fs_storage
-        return False
+        code = FsStorage.get_storage_code_by_model_field(self._name, "backup_file")
+        return FsStorage.get_by_code(code)[:1]
 
     def get_fs_storage_filename(self):
         self.ensure_one()

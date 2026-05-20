@@ -27,6 +27,15 @@ class DbBackup(models.Model):
 
     responsible_id = fields.Many2one("res.users", help="User to be notified.")
 
+    @api.constrains("method", "folder")
+    def _check_folder_required_for_method(self):
+        """folder is only required for local and sftp methods, not fs_file."""
+        for record in self:
+            if record.method and record.method != "fs_file" and not record.folder:
+                raise ValidationError(
+                    self.env._("Folder is required for local and SFTP backup methods.")
+                )
+
     @api.model
     def _get_fs_storage(self):
         """Get the fs_storage to be used for fs_file backups."""
@@ -38,7 +47,7 @@ class DbBackup(models.Model):
         for record in self.filtered(lambda r: r.method == "fs_file"):
             fs_storage = record._get_fs_storage()
             if fs_storage:
-                record.name = _("Fs File Backup - %s", fs_storage.name)
+                record.name = self.env._("Fs File Backup - %s", fs_storage.name)
         return res
 
     @api.depends("fs_file_backup_ids")
@@ -53,7 +62,7 @@ class DbBackup(models.Model):
         for record in self.filtered(lambda r: r.method == "fs_file"):
             if not record._get_fs_storage():
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "You must configure a FS Storage for the "
                         "'%(model_description)s' model - or 'Backup File' - field"
                         " to use the 'Fs File'"
