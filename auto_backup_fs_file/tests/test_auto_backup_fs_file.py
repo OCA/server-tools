@@ -70,6 +70,7 @@ class TestAutoBackupFsFile(BaseCommon):
             backup_config.name,
             f"Fs File Backup - {backup_config._get_fs_storage().name}",
         )
+        self.assertEqual(backup_config.folder, backup_config._default_folder())
 
         # Test computation of fs_file_backup_count
         self.assertEqual(backup_config.fs_file_backup_count, 0)
@@ -128,3 +129,8 @@ class TestAutoBackupFsFile(BaseCommon):
         record = self.DbBackup.new({"method": "fs_file"})
         record._compute_name()
         self.assertFalse(record._get_fs_storage())
+
+    def test_local_backup_keeps_default_folder(self):
+        """local backups keep the parent default folder."""
+        record = self.DbBackup.create({"method": "local"})
+        self.assertEqual(record.folder, record._default_folder())
