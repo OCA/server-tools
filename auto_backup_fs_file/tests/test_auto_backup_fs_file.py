@@ -123,6 +123,15 @@ class TestAutoBackupFsFile(BaseCommon):
 
         self.assertEqual(backup_config.fs_file_backup_count, 0)
 
+        # Verify the backing ir.attachment is also removed (GC chain fires via unlink)
+        attachment = self.env["ir.attachment"].search(
+            [
+                ("res_model", "=", "db.backup.fs.file"),
+                ("res_field", "=", "backup_file"),
+            ]
+        )
+        self.assertFalse(attachment)
+
     def test_compute_name_without_storage(self):
         """_compute_name must not crash when no storage is linked (onchange path)."""
         # test_storage is not linked to the backup_file field in this test
