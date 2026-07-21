@@ -14,7 +14,7 @@
   - This step is part of the storage configuration process.
   - Save the changes after verifying the setup.
 
-  ![Example of File Storage Configuration](../images/file_storage_configuration.png)
+  ![Example of File Storage Configuration](../static/description/file_storage_configuration.png)
 
 4. **Verify Configuration**
   - Perform a test backup to ensure the files are being stored in the correct location.
