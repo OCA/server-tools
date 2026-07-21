@@ -22,6 +22,7 @@ class DbBackupFsFile(models.Model):
         help="Indicates whether the backup has exceeded its storage time.",
     )
 
+    @api.depends("db_backup_id.days_to_keep", "create_date")
     def _compute_is_expired(self):
         """Compute whether the backup has exceeded its storage time."""
         for record in self:
@@ -37,21 +38,8 @@ class DbBackupFsFile(models.Model):
     @api.model
     def fs_storage(self):
         FsStorage = self.env["fs.storage"]
-        fs_storages = FsStorage.search([])
-        fs_storage = fs_storages.filtered(
-            lambda item: item.field_xmlids
-            and "auto_backup_fs_file.field_db_backup_fs_file__backup_file"
-            in item.field_xmlids
-        )
-        if not fs_storage:
-            fs_storage = fs_storages.filtered(
-                lambda item: item.model_xmlids
-                and "auto_backup_fs_file.model_db_backup_fs_file" in item.model_xmlids
-            )
-        if fs_storage:
-            return fs_storage
-        return False
-
-    def get_fs_storage_filename(self):
-        self.ensure_one()
-        return self.backup_file.attachment.store_fname.split("://")[-1]
+        code = FsStorage.with_context(
+            attachment_res_model=self._name,
+            attachment_res_field="backup_file",
+        ).get_default_storage_code_for_attachments()
+        return FsStorage.get_by_code(code)[:1]
