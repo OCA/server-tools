@@ -128,3 +128,14 @@ class TestAutoBackupFsFile(BaseCommon):
         record = self.DbBackup.new({"method": "fs_file"})
         record._compute_name()
         self.assertFalse(record._get_fs_storage())
+
+    def test_local_backup_keeps_default_folder(self):
+        """local backups keep the parent default folder.
+
+        Clearing the folder of a local config must raise ValidationError,
+        not AttributeError from the inherited _check_folder.
+        """
+        backup_config = self.DbBackup.create({"method": "local"})
+        self.assertEqual(backup_config.folder, backup_config._default_folder())
+        with self.assertRaises(ValidationError):
+            backup_config.write({"folder": False})

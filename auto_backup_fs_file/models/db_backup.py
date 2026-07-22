@@ -3,7 +3,7 @@
 
 from markupsafe import Markup
 
-from odoo import _, api, fields, models
+from odoo import _, api, fields, models, tools
 from odoo.exceptions import ValidationError
 from odoo.service import db
 
@@ -26,6 +26,28 @@ class DbBackup(models.Model):
     fs_file_backup_count = fields.Integer(compute="_compute_fs_file_backup_count")
 
     responsible_id = fields.Many2one("res.users", help="User to be notified.")
+
+    folder = fields.Char(required=False)
+
+    @api.constrains("method", "folder")
+    def _check_folder(self):
+        """Do not use the filestore or you will backup your backups.
+
+        Empty folders are left to _check_folder_required_for_method, which
+        raises the proper ValidationError for local/sftp records.
+        """
+        for record in self:
+            if (
+                record.method == "local"
+                and record.folder
+                and record.folder.startswith(tools.config.filestore(self.env.cr.dbname))
+            ):
+                raise ValidationError(
+                    _(
+                        "Do not save backups on your filestore, or you will "
+                        "backup your backups too!"
+                    )
+                )
 
     @api.constrains("method", "folder")
     def _check_folder_required_for_method(self):
