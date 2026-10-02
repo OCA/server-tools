@@ -309,6 +309,44 @@ class TestAuditlogFull(AuditLogRuleCommon, AuditlogCommon):
             }
         )
 
+    def test_create_and_write_with_pending_writes(self):
+        """Log a creation and a write while another record has unflushed values.
+
+        Taking the snapshot of a record reads all of its fields, and reading a
+        relational field (here ``menu_access``) runs a query that flushes the
+        model on the other side of the relation. The values to flush must not
+        be looked up in the disposable cache, as they only live in the real
+        one, and they must still reach the database afterwards.
+        """
+        self.groups_rule.set_to_confirmed()
+        menu = self.env["ir.ui.menu"].create({"name": "testmenu", "sequence": 1})
+        self.env.flush_all()
+
+        # Leave a value in the cache that is not written to the database yet
+        menu.sequence = 2
+        field = menu._fields["sequence"]
+        self.assertIn(menu.id, self.env.transaction.field_dirty.get(field, ()))
+
+        group = self.env["res.groups"].create({"name": "testgroup created"})
+        # Still pending for the write
+        self.assertIn(menu.id, self.env.transaction.field_dirty.get(field, ()))
+        group.write({"name": "testgroup written"})
+
+        for method in ("create", "write"):
+            self.assertEqual(
+                self.env["auditlog.log"].search_count(
+                    [
+                        ("model_id", "=", self.groups_model_id),
+                        ("method", "=", method),
+                        ("res_id", "=", group.id),
+                    ]
+                ),
+                1,
+            )
+        self.env.flush_all()
+        self.env.cr.execute("SELECT sequence FROM ir_ui_menu WHERE id = %s", [menu.id])
+        self.assertEqual(self.env.cr.fetchone()[0], 2)
+
 
 class TestAuditlogExportData(AuditLogRuleCommon):
     @classmethod
