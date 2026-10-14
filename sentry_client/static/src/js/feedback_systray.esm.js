@@ -12,7 +12,7 @@
 // icon sitting right next to it.
 /* global window, document */
 
-import {Component, useExternalListener, useState} from "@odoo/owl";
+import {Component, onMounted, useExternalListener, useState} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
@@ -32,6 +32,13 @@ export class SentryFeedbackSystray extends Component {
         });
         useExternalListener(document, "sentry_client:feedback-ready", () => {
             this.state.available = true;
+        });
+        // The listener above only attaches on mount, so an event fired between
+        // setup and mount would be lost: re-read the flag once mounted.
+        onMounted(() => {
+            if (window.__sentry_client_feedback_ready__) {
+                this.state.available = true;
+            }
         });
     }
 
