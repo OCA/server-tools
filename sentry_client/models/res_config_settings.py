@@ -61,14 +61,14 @@ class ResConfigSettings(models.TransientModel):
                 )
 
     # Connection — DSN and tag overrides. All three are optional; when blank,
-    # the controller falls back to the `sentry_*` options in odoo.conf so a
+    # the controller falls back to the [sentry] section of odoo.conf so a
     # single-project deployment shared with the OCA `sentry` server-side
     # module keeps working without UI clicks.
     sentry_client_browser_dsn = fields.Char(
         string="Browser DSN",
         config_parameter="sentry_client.browser_dsn",
         help="Public Sentry DSN for the browser project. Leave blank to "
-        "reuse the `sentry_dsn` option from odoo.conf. Sentry "
+        "reuse the DSN from the [sentry] section of odoo.conf. Sentry "
         "recommends a separate project per platform (Python vs. "
         "JavaScript-Browser); set this to that project's DSN. Browser "
         "DSNs are public by design and safe to expose to end users.",
@@ -78,22 +78,22 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="sentry_client.environment",
         help="Tags every browser event with this environment "
         "(e.g. 'production-web', 'staging-web'). Leave blank to inherit "
-        "from the `sentry_*` options in odoo.conf.",
+        "from the [sentry] section of odoo.conf.",
     )
     sentry_client_release = fields.Char(
         string="Release tag",
         config_parameter="sentry_client.release",
         help="Tags every browser event with this release identifier "
         "(e.g. the asset-bundle hash or a deploy SHA). Leave blank to "
-        "inherit from the `sentry_*` options in odoo.conf.",
+        "inherit from the [sentry] section of odoo.conf.",
     )
 
     # Tier 0 — always-free essentials
     sentry_client_enabled = fields.Boolean(
         string="Enable browser error reporting",
         config_parameter="sentry_client.enabled",
-        help="When enabled and a DSN is configured (either above or via the "
-        "`sentry_dsn` option in odoo.conf), the Sentry browser SDK is loaded "
+        help="When enabled and a DSN is configured (either above or in the "
+        "[sentry] section of odoo.conf), the Sentry browser SDK is loaded "
         "into the Odoo web client and captures uncaught JS errors and "
         "unhandled promise rejections.",
     )
