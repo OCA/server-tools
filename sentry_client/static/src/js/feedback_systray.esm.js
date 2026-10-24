@@ -7,38 +7,30 @@
 // `o_nav_entry` button (the idiom the burger menu uses for a non-dropdown
 // navbar launcher — it picks up the navbar entry height/padding/hover
 // styling), not a Dropdown, since clicking it opens a Sentry modal rather
-// than an Owl Dropdown menu. Icon is fa-bullhorn (Sentry's own feedback
-// iconography) — deliberately NOT fa-bug, which is the debug-mode systray
-// icon sitting right next to it.
+// than an Owl Dropdown menu. Icon is `campaign` (Sentry's own feedback
+// iconography) — deliberately NOT `bug_report`, which is the debug-mode
+// systray icon sitting right next to it.
 /* global window, document */
 
-import {Component, onMounted, useExternalListener, useState} from "@odoo/owl";
+import {Component, proxy, useListener, usePlugin} from "@odoo/owl";
+import {NotificationPlugin} from "@web/core/notifications/notification_plugin";
 import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
-import {useService} from "@web/core/utils/hooks";
 
 export class SentryFeedbackSystray extends Component {
     static template = "sentry_client.FeedbackSystray";
-    static props = {};
 
     setup() {
-        this.notification = useService("notification");
+        this.notification = usePlugin(NotificationPlugin);
         this.title = _t("Report a bug");
         // The loader flips the flag (and fires the event) only after the SDK
         // initialised with the feedback integration active — so the button
         // never renders when feedback is disabled or the SDK failed to load.
-        this.state = useState({
+        this.state = proxy({
             available: Boolean(window.__sentry_client_feedback_ready__),
         });
-        useExternalListener(document, "sentry_client:feedback-ready", () => {
+        useListener(document, "sentry_client:feedback-ready", () => {
             this.state.available = true;
-        });
-        // The listener above only attaches on mount, so an event fired between
-        // setup and mount would be lost: re-read the flag once mounted.
-        onMounted(() => {
-            if (window.__sentry_client_feedback_ready__) {
-                this.state.available = true;
-            }
         });
     }
 
