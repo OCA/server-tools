@@ -4,6 +4,7 @@
 from collections import defaultdict
 
 from odoo import Command, models
+from odoo.tools.binary import BinaryValue
 from odoo.tools.misc import frozendict
 
 from odoo.addons.web.models.models import RecordSnapshot
@@ -64,6 +65,14 @@ class BaseModel(models.BaseModel):
             snapshot0 = self._do_snapshot({}, simple_fields_specs)
             snapshot1 = self._do_snapshot(simple_fields_values, simple_fields_specs)
             diff_values.update(snapshot1.diff(snapshot0))
+            for fname, val1 in snapshot1.items():
+                val0 = snapshot0.get(fname)
+                if (
+                    isinstance(val0, BinaryValue)
+                    and isinstance(val1, BinaryValue)
+                    and val0.content == val1.content
+                ):
+                    diff_values.pop(fname, None)
 
         # Step 3: prepare fields to update by checking multi-relational fields
         # For each multi-relational field, prepare a new list of values by checking

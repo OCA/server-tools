@@ -1,14 +1,16 @@
 # Copyright 2025 Camptocamp SA
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
+import base64
 from logging import getLogger
 
 from odoo import api, fields, models
 from odoo.orm.model_classes import add_to_registry
 from odoo.tests import TransactionCase
+from odoo.tools.binary import BinaryBytes
 from odoo.tools.misc import mute_logger
 
-from odoo.addons.base.tests.common import DISABLED_MAIL_CONTEXT
+from odoo.addons.base.tests.common import DISABLED_MAIL_CREATE_CONTEXT
 
 
 class TestRecordDiffCommon(TransactionCase):
@@ -16,7 +18,7 @@ class TestRecordDiffCommon(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         # Setup env
-        cls.env = cls.env["base"].with_context(**DISABLED_MAIL_CONTEXT).env
+        cls.env = cls.env["base"].with_context(**DISABLED_MAIL_CREATE_CONTEXT).env
 
         # ``_register_hook()`` is usually called at the end of the test process, but
         # we need to be able to test it here
@@ -30,6 +32,7 @@ class TestRecordDiffCommon(TransactionCase):
 
             # To test a non-relational field
             name = fields.Char()
+            binary_data = fields.Binary()
             # To test single-relational fields
             m2o_id = fields.Many2one("bwd.test.model")
             # To test multi-relational fields
@@ -417,3 +420,25 @@ class TestRecordDiff(TestRecordDiffCommon):
         for fname in fnames:
             with self.assertNoLogs("bwd.test.model.log", level="WARNING"):
                 record[fname]  # Dummy read: check the compute method is not triggered
+
+    def test_21_get_write_diff_values_binary(self):
+        """Test ``_get_write_diff_values()`` on binary fields (BinaryValue in 20.0)"""
+        record = self._create_records()
+        same_b64 = base64.b64encode(b"same binary content").decode()
+        other_b64 = base64.b64encode(b"other binary content").decode()
+        record.binary_data = same_b64
+        self.assertEqual(record._get_write_diff_values({"binary_data": same_b64}), {})
+        self.assertEqual(
+            record._get_write_diff_values(
+                {"binary_data": BinaryBytes(b"same binary content")}
+            ),
+            {},
+        )
+        self.assertIn(
+            "binary_data",
+            record._get_write_diff_values({"binary_data": other_b64}),
+        )
+        self.assertEqual(
+            record._get_write_diff_values({"binary_data": False}),
+            {"binary_data": False},
+        )
