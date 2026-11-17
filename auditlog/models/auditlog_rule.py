@@ -1,13 +1,17 @@
 # Copyright 2015 ABF OSIELL <https://osiell.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import base64
+import binascii
+import contextlib
 import copy
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Command
 from odoo.orm.identifiers import NewId
-from odoo.tools.misc import StackMap
+from odoo.tools import SQL
+from odoo.tools.misc import StackMap, human_size
 
 FIELDS_BLACKLIST = [
     "id",
@@ -363,6 +367,55 @@ class AuditlogRule(models.Model):
             if (not f.compute and not f.related) or f.store
         )
 
+    @api.model
+    def _binary_content_to_size(self, records, values_by_id):
+        """Replace the content of binary fields read on ``records`` by its size.
+
+        Binary content cannot be stored in the text columns of a log line.
+        Values read with ``bin_size`` already hold the size and are kept.
+        Other sizes are formatted the way a read with ``bin_size`` formats
+        them, so a field shows the same size in read logs and in the
+        snapshots of create, write and unlink logs: ``pg_size_pretty`` for
+        binary columns, ``human_size`` for fields stored as attachments.
+        Return new dictionaries, the given ones are left untouched.
+        """
+        context = records.env.context
+        binary_fields = [
+            field
+            for field in records._fields.values()
+            if field.type == "binary"
+            and not (context.get("bin_size") or context.get(f"bin_size_{field.name}"))
+        ]
+        if not binary_fields:
+            return values_by_id
+        result = {}
+        column_values = []
+        for res_id, values in values_by_id.items():
+            values = result[res_id] = dict(values)
+            for field in binary_fields:
+                value = values.get(field.name)
+                if not value:
+                    continue
+                if field.store and field.column_type:
+                    column_values.append((values, field.name, len(value)))
+                    continue
+                # Attachment-backed values are base64-encoded
+                with contextlib.suppress(binascii.Error, TypeError, ValueError):
+                    value = base64.b64decode(value)
+                values[field.name] = human_size(len(value))
+        if column_values:
+            lengths = list({length for __, __, length in column_values})
+            self.env.cr.execute(
+                SQL(
+                    "SELECT n, pg_size_pretty(n) FROM unnest(%s::bigint[]) AS n",
+                    lengths,
+                )
+            )
+            sizes = dict(self.env.cr.fetchall())
+            for values, fname, length in column_values:
+                values[fname] = sizes[length]
+        return result
+
     def _make_create(self):
         """Instanciate a create method that log its calls."""
         self.ensure_one()
@@ -382,7 +435,8 @@ class AuditlogRule(models.Model):
             fields_list = rule_model.get_auditlog_fields(self)
 
             with ThrowAwayCache(self.env):
-                for new_record in new_records.sudo():
+                # bin_size: log the size of binary fields, not their content
+                for new_record in new_records.sudo().with_context(bin_size=True):
                     new_values.setdefault(new_record.id, {})
                     for fname, field in new_record._fields.items():
                         if fname not in fields_list:
@@ -455,6 +509,7 @@ class AuditlogRule(models.Model):
             rule_model = self.env["auditlog.rule"]
             if self.env.user in users_to_exclude:
                 return result
+            read_values = rule_model._binary_content_to_size(self, read_values)
             rule_model.sudo().create_logs(
                 self.env.uid,
                 self._name,
@@ -486,7 +541,7 @@ class AuditlogRule(models.Model):
             records_write = (
                 self.filtered(lambda r: not isinstance(r.id, NewId))
                 .sudo()
-                .with_context(prefetch_fields=False)
+                .with_context(prefetch_fields=False, bin_size=True)
             )
             if not records_write:
                 return write_full.origin(self, vals, **kwargs)
@@ -552,7 +607,7 @@ class AuditlogRule(models.Model):
             old_values = {
                 d["id"]: d
                 for d in self.sudo()
-                .with_context(prefetch_fields=False)
+                .with_context(prefetch_fields=False, bin_size=True)
                 .read(fields_list)
             }
             if self.env.user in users_to_exclude:
