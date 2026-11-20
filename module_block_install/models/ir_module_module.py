@@ -3,6 +3,7 @@
 
 import ipaddress
 import logging
+import threading
 from configparser import ConfigParser
 
 from odoo import models
@@ -11,7 +12,7 @@ from odoo.http import request
 from odoo.tools import config
 from odoo.tools.misc import str2bool
 
-from ..hooks import borrowed_request
+from ..controllers.rpc import rpc_request
 
 _logger = logging.getLogger(__name__)
 
@@ -76,14 +77,29 @@ def _get_allowed_networks():
 
 
 def _get_http_request():
-    """The HTTP request being served, if any.
+    """The HTTP request being served, if it can be found.
 
     ``odoo.http.request`` is unbound while ``dispatch_rpc`` runs an
-    ``/xmlrpc`` or ``/jsonrpc`` call: fall back on the request it borrowed.
+    ``/xmlrpc`` or ``/jsonrpc`` call: fall back on the request remembered by
+    the RPC controller. That controller is not used for a request that names
+    no database, unless the module is loaded server-wide: the call is then
+    still detected by :func:`_in_rpc_call`, only its address is unknown.
     """
     if request:
         return request
-    return borrowed_request.get()
+    return rpc_request.get()
+
+
+def _in_rpc_call():
+    """Whether the current thread runs an ``/xmlrpc`` or ``/jsonrpc`` call.
+
+    ``odoo.service.model.execute_cr``, which runs every model method called
+    through ``dispatch_rpc``, sets ``rpc_model_method`` on the thread whatever
+    controller routed the request; the HTTP server resets it at the start of
+    each request. Threads that serve no HTTP request (cron, ``odoo shell``,
+    ``odoo -i/-u``) never set it.
+    """
+    return bool(getattr(threading.current_thread(), "rpc_model_method", None))
 
 
 def _is_allowed_address(remote_addr):
@@ -138,7 +154,9 @@ class IrModuleModule(models.Model):
 
         Calls made outside an HTTP request (``odoo -i/-u``,
         ``click-odoo-update``, ``odoo shell``, server-side scripts) are let
-        through, as are requests coming from an allowed IP address.
+        through, as are requests coming from an allowed IP address. An RPC
+        call is blocked even when its request, and so its address, cannot be
+        found: the check fails closed.
 
         :param str operation: ``install``, ``upgrade``, ``uninstall`` or
             ``apply``; only used to pick the error message.
@@ -147,9 +165,11 @@ class IrModuleModule(models.Model):
             to ``self``.
         """
         http_request = _get_http_request()
-        if not http_request or not _is_blocking_enabled():
+        if not (http_request or _in_rpc_call()) or not _is_blocking_enabled():
             return
-        remote_addr = http_request.httprequest.remote_addr
+        # An RPC call whose request could not be found has no known address:
+        # it is blocked, whatever the allowed IPs.
+        remote_addr = http_request.httprequest.remote_addr if http_request else None
         if _is_allowed_address(remote_addr):
             return
         if modules is None:
@@ -162,7 +182,7 @@ class IrModuleModule(models.Model):
             module_names,
             user.login,
             user.id,
-            remote_addr,
+            remote_addr or "an unknown address",
         )
         raise UserError(self._module_block_install_message(operation, module_names))
 

@@ -454,16 +454,18 @@ intervention.</li>
 <tt class="docutils literal">proxy_mode</tt> is on and the proxy sends the <tt class="docutils literal"><span class="pre">X-Forwarded-*</span></tt> headers.
 Otherwise every request carries the proxy’s address: never allow that
 address, it would let everyone through.</p>
-<p>The <tt class="docutils literal">/xmlrpc</tt>, <tt class="docutils literal">/xmlrpc/2</tt> and <tt class="docutils literal">/jsonrpc</tt> endpoints are only
-recognised as HTTP requests once the module’s code is loaded in the
-server process. A worker loads it with the database’s registry, which,
-on a server without <tt class="docutils literal">dbfilter</tt> and without <tt class="docutils literal"><span class="pre">--database</span></tt>, can happen
-during the first such call. To close that gap, also load the module
-server-wide:</p>
+<p>Calls to <tt class="docutils literal">/xmlrpc</tt>, <tt class="docutils literal">/xmlrpc/2</tt> and <tt class="docutils literal">/jsonrpc</tt> are always blocked,
+whatever the configuration. To let the allowed IP addresses through on
+these endpoints too, load the module server-wide, next to <tt class="docutils literal">rpc</tt>:</p>
 <pre class="code cfg literal-block">
 <span class="k">[options]</span><span class="w">
 </span><span class="na">server_wide_modules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">base,rpc,web,module_block_install</span>
 </pre>
+<p>Otherwise, on a server hosting several databases, without <tt class="docutils literal">dbfilter</tt>
+and without <tt class="docutils literal"><span class="pre">--database</span></tt>, Odoo routes a request that names no database
+with the controllers of the server-wide modules only: the module still
+sees the call, but not the address it comes from, and blocks it even
+from an allowed address.</p>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>

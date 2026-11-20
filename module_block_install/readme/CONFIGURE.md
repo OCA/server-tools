@@ -28,13 +28,17 @@ Behind a reverse proxy, Odoo only sees the client's real address when
 every request carries the proxy's address: never allow that address, it
 would let everyone through.
 
-The `/xmlrpc`, `/xmlrpc/2` and `/jsonrpc` endpoints are only recognised as
-HTTP requests once the module's code is loaded in the server process. A
-worker loads it with the database's registry, which, on a server without
-`dbfilter` and without `--database`, can happen during the first such call.
-To close that gap, also load the module server-wide:
+Calls to `/xmlrpc`, `/xmlrpc/2` and `/jsonrpc` are always blocked, whatever
+the configuration. To let the allowed IP addresses through on these
+endpoints too, load the module server-wide, next to `rpc`:
 
 ``` cfg
 [options]
 server_wide_modules = base,rpc,web,module_block_install
 ```
+
+Otherwise, on a server hosting several databases, without `dbfilter` and
+without `--database`, Odoo routes a request that names no database with the
+controllers of the server-wide modules only: the module still sees the call,
+but not the address it comes from, and blocks it even from an allowed
+address.
