@@ -74,7 +74,11 @@ class Base(models.AbstractModel):
                     old = format_m2m(before)
                     new = format_m2m(self[field_name])
                 elif field.type == "many2one":
-                    old = before.display_name
+                    if not before.exists() and before.id:
+                        # before record has already been deleted
+                        old = self.env._("DELETED")
+                    else:
+                        old = before.display_name
                     new = self[field_name]["display_name"]
                 else:
                     old = before
