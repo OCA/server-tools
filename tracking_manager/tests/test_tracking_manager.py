@@ -264,6 +264,22 @@ class TestTrackingManager(TransactionCase):
         self.assertEqual(self.messages.body.count("Change"), 0)
         self.assertEqual(self.messages.body.count("Delete"), 1)
 
+    @mute_logger("odoo.models.unlink")
+    def test_o2m_update_m2o_and_unlink_directly(self):
+        user = self.partner.user_ids[0]
+        action = self.env["ir.actions.act_window"].create(
+            {"name": "test", "type": "ir.actions.act_window", "res_model": user._name}
+        )
+        self.partner.write(
+            {"user_ids": [(Command.UPDATE, user.id, {"action_id": action.id})]}
+        )
+        self.assertEqual(len(self.messages), 1)
+        self.assertEqual(self.messages.body.count("Changed"), 1)
+
+        action.unlink()
+        self.assertEqual(len(self.messages), 2)
+        self.assertIn("DELETED", self.messages[0].body)
+
     def test_o2m_update_record(self):
         self.env.ref("base.field_res_partner__child_ids").custom_tracking = True
         child = self.env["res.partner"].create(
