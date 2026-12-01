@@ -68,7 +68,7 @@ class PGSessionStore(http_session.SessionStore):
         # the future.
         self.session_cls: type[http_session.Session] = session_cls
         self._uri = uri
-        self._cr = None
+        self._cursor = None
         self._open_connection()
         self._setup_db()
 
@@ -77,28 +77,28 @@ class PGSessionStore(http_session.SessionStore):
 
     @with_lock
     def _ensure_connection(self):
-        if self._cr is None:
+        if self._cursor is None:
             self._open_connection()
 
     @with_lock
     def _open_connection(self):
         self._close_connection()
         cnx = odoo.sql_db.db_connect(self._uri, allow_uri=True)
-        self._cr = cnx.cursor()
-        self._cr._cnx.autocommit = True
+        self._cursor = cnx.cursor()
+        self._cursor._cnx.autocommit = True
 
     @with_lock
     def _close_connection(self):
         """Return cursor to the pool."""
-        if self._cr is not None:
+        if self._cursor is not None:
             with contextlib.suppress(Exception):
-                self._cr.close()
-            self._cr = None
+                self._cursor.close()
+            self._cursor = None
 
     @with_lock
     @with_cursor
     def _setup_db(self):
-        self._cr.execute(
+        self._cursor.execute(
             """
                 CREATE TABLE IF NOT EXISTS http_sessions (
                     sid varchar PRIMARY KEY,
@@ -107,7 +107,7 @@ class PGSessionStore(http_session.SessionStore):
                 )
             """
         )
-        self._cr.execute(
+        self._cursor.execute(
             """
                 ALTER TABLE http_sessions
                 ADD COLUMN IF NOT EXISTS version integer NOT NULL DEFAULT 0;
@@ -118,7 +118,7 @@ class PGSessionStore(http_session.SessionStore):
     @with_cursor
     def save(self, session: http_session.Session):
         payload = json.dumps(dict(session))
-        self._cr.execute(
+        self._cursor.execute(
             """
                 INSERT INTO http_sessions(sid, write_date, payload, version)
                     VALUES (%(sid)s, now() at time zone 'UTC', %(payload)s, 0)
@@ -133,17 +133,17 @@ class PGSessionStore(http_session.SessionStore):
     @with_lock
     @with_cursor
     def delete(self, session: http_session.Session):
-        self._cr.execute("DELETE FROM http_sessions WHERE sid=%s", (session.sid,))
+        self._cursor.execute("DELETE FROM http_sessions WHERE sid=%s", (session.sid,))
 
     @with_lock
     @with_cursor
     def get(self, sid: str, *, keep_sid: bool = False) -> http_session.Session:
         if not self.is_valid_session_id(sid):
             return self.new()
-        self._cr.execute(
+        self._cursor.execute(
             "SELECT payload, version FROM http_sessions WHERE sid=%s", (sid,)
         )
-        row = self._cr.fetchone()
+        row = self._cursor.fetchone()
         if row is None:
             if keep_sid:
                 _logger.debug("Session id not found in db. Use empty session.")
@@ -164,7 +164,7 @@ class PGSessionStore(http_session.SessionStore):
     @with_lock
     @with_cursor
     def vacuum(self, max_lifetime=http_session.SESSION_LIFETIME):
-        self._cr.execute(
+        self._cursor.execute(
             "DELETE FROM http_sessions "
             "WHERE now() at time zone 'UTC' - write_date > %s",
             (f"{max_lifetime} seconds",),
@@ -192,11 +192,11 @@ class PGSessionStore(http_session.SessionStore):
         """
         missing_identifiers = set()
         for identifier in identifiers:
-            self._cr.execute(
+            self._cursor.execute(
                 "SELECT sid FROM http_sessions WHERE sid LIKE %s||'%%' LIMIT 1",
                 (identifier,),
             )
-            if self._cr.rowcount == 0:
+            if self._cursor.rowcount == 0:
                 missing_identifiers.add(identifier)
         return missing_identifiers
 
@@ -209,13 +209,13 @@ class PGSessionStore(http_session.SessionStore):
                     "Identifier format incorrect, "
                     "did you pass in a string instead of a list?"
                 )
-            self._cr.execute(
+            self._cursor.execute(
                 "DELETE FROM http_sessions WHERE sid LIKE %s||'%%'", (identifier,)
             )
 
     def _get_version(self, sid: str) -> tuple[int, int] | None:
-        self._cr.execute("SELECT version FROM http_sessions WHERE sid=%s", (sid,))
-        row = self._cr.fetchone()
+        self._cursor.execute("SELECT version FROM http_sessions WHERE sid=%s", (sid,))
+        row = self._cursor.fetchone()
         if row is None:
             return None
         return (row[0], 0)
