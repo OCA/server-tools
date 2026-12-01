@@ -3,20 +3,16 @@
 # Copyright (c) ACSONE SA 2022
 # @author Stéphane Bidoul
 import contextlib
-import hashlib
-import hmac
 import json
 import logging
 import os
-import tempfile
 import time
+from collections.abc import Iterable
 
 import psycopg2
 
 import odoo
 from odoo.http import session as http_session
-from odoo.tools import SQL
-from odoo.tools.misc import consteq
 
 _logger = logging.getLogger(__name__)
 
@@ -65,9 +61,13 @@ def with_cursor(func):
 
 
 class PGSessionStore(http_session.SessionStore):
-    def __init__(self, /, path=None, session_cls=http_session.Session, *, uri=None):
-        super().__init__(path=path, session_cls=session_cls)
-        self._uri = uri or os.environ["SESSION_DB_URI"]
+    def __init__(self, /, uri: str, session_cls=http_session.Session):
+        # We intentionally don't call super, because the base class is the file
+        # system session store, which needs a path that we don't have.
+        # Hopefully upstream will introduce an abstract base session store in
+        # the future.
+        self.session_cls: type[http_session.Session] = session_cls
+        self._uri = uri
         self._cr = None
         self._open_connection()
         self._setup_db()
@@ -107,60 +107,59 @@ class PGSessionStore(http_session.SessionStore):
                 )
             """
         )
+        self._cr.execute(
+            """
+                ALTER TABLE http_sessions
+                ADD COLUMN IF NOT EXISTS version integer NOT NULL DEFAULT 0;
+            """
+        )
 
     @with_lock
     @with_cursor
-    def save(self, session):
+    def save(self, session: http_session.Session):
         payload = json.dumps(dict(session))
         self._cr.execute(
             """
-                INSERT INTO http_sessions(sid, write_date, payload)
-                    VALUES (%(sid)s, now() at time zone 'UTC', %(payload)s)
+                INSERT INTO http_sessions(sid, write_date, payload, version)
+                    VALUES (%(sid)s, now() at time zone 'UTC', %(payload)s, 0)
                 ON CONFLICT (sid)
                 DO UPDATE SET payload = %(payload)s,
-                              write_date = now() at time zone 'UTC'
+                              write_date = now() at time zone 'UTC',
+                              version = version + 1
             """,
             {"sid": session.sid, "payload": payload},
         )
 
     @with_lock
     @with_cursor
-    def delete(self, session):
+    def delete(self, session: http_session.Session):
         self._cr.execute("DELETE FROM http_sessions WHERE sid=%s", (session.sid,))
 
     @with_lock
     @with_cursor
-    def get(self, sid, *, keep_sid=False):
+    def get(self, sid: str, *, keep_sid: bool = False) -> http_session.Session:
         if not self.is_valid_session_id(sid):
             return self.new()
-        self._cr.execute("SELECT payload FROM http_sessions WHERE sid=%s", (sid,))
+        self._cr.execute(
+            "SELECT payload, version FROM http_sessions WHERE sid=%s", (sid,)
+        )
         row = self._cr.fetchone()
         if row is None:
             if keep_sid:
+                _logger.debug("Session id not found in db. Use empty session.")
                 return self.session_cls({}, sid, new=False)
             return self.new()
         try:
             data = json.loads(row[0])
         except ValueError:
             # The session exists in the database (the sid must be retained)
+            _logger.debug(
+                "Could not load session data. Use empty session.", exc_info=True
+            )
             data = {}
-        return self.session_cls(data, sid, new=False)
-
-    @with_lock
-    @with_cursor
-    def get_many(self, sids):
-        """Return the stored sessions keyed by sid, leaving out the missing ones."""
-        self._cr.execute(
-            "SELECT sid, payload FROM http_sessions WHERE sid = ANY(%s)", (list(sids),)
-        )
-        sessions = {}
-        for sid, payload in self._cr.fetchall():
-            try:
-                data = json.loads(payload)
-            except ValueError:
-                data = {}
-            sessions[sid] = self.session_cls(data, sid, new=False)
-        return sessions
+        session = self.session_cls(data, sid, new=False)
+        session.version = (row[1] or 0, 0)  # tuple for type compat with base class
+        return session
 
     @with_lock
     @with_cursor
@@ -173,7 +172,7 @@ class PGSessionStore(http_session.SessionStore):
 
     @with_lock
     @with_cursor
-    def get_missing_session_identifiers(self, identifiers: list[str]) -> set[str]:
+    def get_missing_session_identifiers(self, identifiers: Iterable[str]) -> set[str]:
         """
         :param identifiers: session identifiers whose file existence must be checked
                             identifiers are a part session sid (first 42 chars)
@@ -203,7 +202,7 @@ class PGSessionStore(http_session.SessionStore):
 
     @with_lock
     @with_cursor
-    def delete_from_identifiers(self, identifiers: list[str]) -> None:
+    def delete_from_identifiers(self, identifiers: Iterable[str]) -> None:
         for identifier in identifiers:
             if not http_session._session_identifier_re.match(identifier):
                 raise ValueError(
@@ -214,89 +213,61 @@ class PGSessionStore(http_session.SessionStore):
                 "DELETE FROM http_sessions WHERE sid LIKE %s||'%%'", (identifier,)
             )
 
+    def _get_version(self, sid: str) -> tuple[int, int] | None:
+        self._cr.execute("SELECT version FROM http_sessions WHERE sid=%s", (sid,))
+        row = self._cr.fetchone()
+        if row is None:
+            return None
+        return (row[0], 0)
 
-def check_sessions(cr, sessions):
-    """Replacement of ``odoo.addons.bus.session_helpers.check_sessions``.
+    @with_lock
+    @with_cursor
+    def refresh(
+        self, sessions: Iterable[http_session.Session]
+    ) -> dict[str, http_session.Session]:
+        """
+        Get the latest version of each session, keyed by the given sid.
 
-    The original opens the session file to know if the session still exists, so with
-    this store it would treat every logged-in websocket as expired. This version asks
-    the store instead, with one query for all the sessions; the rest of the checks
-    are the same.
-    """
-    store = http_session.session_store()
-    now = time.time()
-    resolved_by_sid = {}
-    to_check_by_sid = {}
-    sessions = list(sessions)
-    stored_by_sid = store.get_many({s.sid for s in sessions if s.uid is not None})
-    for stored_session in sessions:
-        if (
-            stored_session.sid in resolved_by_sid
-            or stored_session.sid in to_check_by_sid
-        ):
-            continue
-        if stored_session.uid is None:
-            resolved_by_sid[stored_session.sid] = stored_session
-            continue
-        stored = stored_by_sid.get(stored_session.sid)
-        if stored is None:
-            continue
-        if "next_sid" in stored:
-            stored = store.get(stored["next_sid"])
-            if stored.is_new:
+        A rotated session is replaced by its latest successor (``next_sid``).
+        Sessions that are deleted or expired (``deletion_time``) are left out.
+        Old rotated sessions are garbage collected (``delete_old_sessions``).
+
+        A session is only loaded again when its file changed since it was
+        loaded, else the given session itself is returned.
+        """
+        now = time.time()
+        refreshed_by_sid = {}
+        for session in sessions:
+            sid = session.sid
+            if sid in refreshed_by_sid:
                 continue
-        store.delete_old_sessions(stored)
-        if "deletion_time" in stored and stored["deletion_time"] <= now:
-            continue
-        to_check_by_sid[stored_session.sid] = stored
-    if not to_check_by_sid:
-        return resolved_by_sid
-    from odoo.addons.bus.session_helpers import _get_session_token_query_params
-
-    uids = {session.uid for session in to_check_by_sid.values()}
-    query_params = _get_session_token_query_params(cr, uids)
-    cr.execute(
-        SQL(
-            "SELECT %(select)s FROM %(from)s %(joins)s "
-            "WHERE %(where)s GROUP BY %(group_by)s",
-            **query_params,
-        ),
-    )
-    id_idx = next(i for i, column in enumerate(cr.description) if column.name == "id")
-    keys_by_uid = {}
-    for row in cr.fetchall():
-        field_values = tuple(
-            (column.name, row[index]) for index, column in enumerate(cr.description)
-        )
-        key_tuple = tuple((k, v) for k, v in field_values if v is not None)
-        keys_by_uid[row[id_idx]] = str(key_tuple).encode()
-    for given_sid, stored_session in to_check_by_sid.items():
-        key = keys_by_uid.get(stored_session.uid)
-        if not key:
-            continue
-        token = hmac.new(key, stored_session.sid.encode(), hashlib.sha256).hexdigest()
-        if consteq(token, stored_session.session_token):
-            resolved_by_sid[given_sid] = stored_session
-    return resolved_by_sid
+            version = self._get_version(sid)
+            if version is None:
+                continue  # session no longer exists
+            if session.version != version:
+                session = self.get(sid)  # load new version
+            while next_sid := session.get("next_sid"):
+                session = self.get(next_sid)
+            if session.is_new:
+                continue  # session has just been deleted from disk
+            self.delete_old_sessions(session)
+            if session.get("deletion_time", float("inf")) > now:
+                refreshed_by_sid[sid] = session
+        return refreshed_by_sid
 
 
-def _patch_bus():
-    from odoo.addons.bus import bus_dispatcher, session_helpers
-
-    # bus_dispatcher imports check_sessions by name, so both are patched
-    session_helpers.check_sessions = bus_dispatcher.check_sessions = check_sessions
+_original_session_store = http_session._session_store
 
 
-# session_store() is cached and imported by name in many places: patch the class
-# it builds and drop the cache, instead of replacing the function.
-if os.environ.get("SESSION_DB_URI"):
-    _logger.debug("Monkey patching session store")
-    http_session.SessionStore = PGSessionStore
-    # session_store() passes config.session_dir to the store, and that property
-    # asserts the directory is writable. This store never uses it, so the
-    # filestore can stay read-only. session_store() is its only reader.
-    type(odoo.tools.config).session_dir = property(
-        lambda self: os.path.join(tempfile.gettempdir(), "session_db_unused")
-    )
-    http_session.session_store.cache_clear()
-    _patch_bus()
+def _session_store():
+    session_db_uri = os.environ.get("SESSION_DB_URI")
+    if session_db_uri:
+        _logger.debug("HTTP sessions stored in: db")
+        return PGSessionStore(session_db_uri, session_cls=http_session.Session)
+    return _original_session_store()
+
+
+# Monkey patch of standard methods
+_logger.debug("Monkey patching session store")
+http_session._session_store = _session_store
+http_session.session_store.cache_clear()

@@ -3,12 +3,11 @@ from unittest import mock
 
 import psycopg2
 
-from odoo.http import session as http_session
 from odoo.sql_db import connection_info_for
-from odoo.tests import TransactionCase, new_test_user
+from odoo.tests import TransactionCase
 from odoo.tools import config
 
-from odoo.addons.session_db.pg_session_store import PGSessionStore, check_sessions
+from odoo.addons.session_db.pg_session_store import PGSessionStore
 
 
 def _make_postgres_uri(
@@ -58,27 +57,6 @@ class TestPGSessionStore(TransactionCase):
         session = self.session_store.get("abc", keep_sid=True)
         self.assertTrue(session.is_new)
         self.assertNotEqual(session.sid, "abc")
-
-    def test_get_many(self):
-        session = self.session_store.new()
-        session["test"] = "test"
-        self.session_store.save(session)
-        sessions = self.session_store.get_many({session.sid, self.sid})
-        self.assertEqual(list(sessions), [session.sid])
-        self.assertEqual(sessions[session.sid]["test"], "test")
-
-    def test_check_sessions(self):
-        user = new_test_user(self.env, "session_db_user")
-        session = self.session_store.new()
-        session.uid = user.id
-        session.session_token = user._compute_session_token(session.sid)
-        self.session_store.save(session)
-        with mock.patch.object(
-            http_session, "session_store", return_value=self.session_store
-        ):
-            self.assertIn(session.sid, check_sessions(self.env.cr, [session]))
-            self.session_store.delete(session)
-            self.assertNotIn(session.sid, check_sessions(self.env.cr, [session]))
 
     def test_retry(self):
         """Test that session operations are retried before failing"""
