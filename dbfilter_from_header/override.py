@@ -7,9 +7,10 @@ import logging
 import re
 
 from odoo import http
+from odoo.http import router
 from odoo.tools import config
 
-db_filter_org = http.db_filter
+db_filter_org = router.db_filter
 
 
 def db_filter(dbs, host=None):
@@ -25,5 +26,5 @@ if config.get("proxy_mode") and "dbfilter_from_header" in config.get(
     "server_wide_modules"
 ):
     _logger = logging.getLogger(__name__)
-    _logger.info("monkey patching http.db_filter")
-    http.db_filter = db_filter
+    _logger.info("monkey patching http.router.db_filter")
+    router.db_filter = db_filter
