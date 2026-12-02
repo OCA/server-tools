@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2025-09-28 14:40+0000\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.10.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__instance_method_name
@@ -233,6 +233,9 @@ msgid ""
 "because a parser may only name public methods. Use a public method or a "
 "callable instead."
 msgstr ""
+"Il metodo %(method)s di %(model)s non può essere utilizzato come funzione di "
+"jsonify, poiché un parser può fare riferimento solo a metodi pubblici. Si "
+"utilizzi invece un metodo pubblico o un oggetto richiamabile (callable)."
 
 #. module: jsonifier
 #. odoo-python
