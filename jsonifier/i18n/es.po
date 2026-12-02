@@ -223,10 +223,19 @@ msgstr ""
 
 #. module: jsonifier
 #. odoo-python
+#: code:addons/jsonifier/models/models.py:0
+msgid ""
+"The method %(method)s of %(model)s cannot be used as a jsonify function "
+"because a parser may only name public methods. Use a public method or a "
+"callable instead."
+msgstr ""
+
+#. module: jsonifier
+#. odoo-python
 #: code:addons/jsonifier/models/ir_exports_line.py:0
 msgid ""
-"The target must reference the same field as in name '%(name)s' not in "
-"'%(name_with_target)s'"
+"The target must reference the same field as in name '%(name)s' not in '%"
+"(name_with_target)s'"
 msgstr ""
 "El objetivo debe hacer referencia al mismo campo que en nombre '%(name)s' no "
 "en '%(name_with_target)s'"
