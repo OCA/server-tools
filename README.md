@@ -69,7 +69,7 @@ addon | version | maintainers | summary
 [html_image_url_extractor](html_image_url_extractor/) | 16.0.1.0.0 |  | Extract images found in any HTML field
 [html_text](html_text/) | 16.0.1.0.1 |  | Generate excerpts from any HTML field
 [iap_alternative_provider](iap_alternative_provider/) | 16.0.1.0.0 | <a href='https://github.com/sebastienbeau'><img src='https://github.com/sebastienbeau.png' width='32' height='32' style='border-radius:50%;' alt='sebastienbeau'/></a> | Base module for providing alternative provider for iap apps
-[jsonifier](jsonifier/) | 16.0.0.1.0 |  | JSON-ify data for all models
+[jsonifier](jsonifier/) | 16.0.0.1.1 |  | JSON-ify data for all models
 [letsencrypt](letsencrypt/) | 16.0.1.1.1 | <a href='https://github.com/hbrunn'><img src='https://github.com/hbrunn.png' width='32' height='32' style='border-radius:50%;' alt='hbrunn'/></a> | Request SSL certificates from letsencrypt.org
 [mail_cleanup](mail_cleanup/) | 16.0.1.0.0 |  | Mark as read or delete mails after a set time
 [mail_template_attachment_i18n](mail_template_attachment_i18n/) | 16.0.1.0.0 |  | Set language specific attachments on mail templates.
