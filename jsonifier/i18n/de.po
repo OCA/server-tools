@@ -52,8 +52,8 @@ msgid ""
 "To achieve this, simply return a dict like: \n"
 "{'result': {'_value': $value, '_json_key': $new_json_key}}"
 msgstr ""
-"Das Ergebnis aus 'value' berechnen, indem die Variable 'result' gesetzt wird."
-"\n"
+"Das Ergebnis aus 'value' berechnen, indem die Variable 'result' gesetzt "
+"wird.\n"
 "\n"
 "Für Feld-Resolver:\n"
 ":param record: der Datensatz\n"
@@ -161,7 +161,8 @@ msgstr "Falls festgelegt, die Sprache, in der das Feld exportiert wird"
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports__global_resolver_id
 msgid "If set, will apply the global resolver to the result"
-msgstr "Falls festgelegt, wird der globale Resolver auf das Ergebnis angewendet"
+msgstr ""
+"Falls festgelegt, wird der globale Resolver auf das Ergebnis angewendet"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__resolver_id
@@ -240,11 +241,21 @@ msgstr "Ziel"
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__target
 msgid ""
-"The complete path to the field where you can specify a target on the step as"
-" field:target"
+"The complete path to the field where you can specify a target on the step as "
+"field:target"
 msgstr ""
-"Der vollständige Pfad zum Feld, bei dem Sie ein Ziel im Schritt als Feld:"
-"Ziel angeben können"
+"Der vollständige Pfad zum Feld, bei dem Sie ein Ziel im Schritt als "
+"Feld:Ziel angeben können"
+
+#. module: jsonifier
+#. odoo-python
+#: code:addons/jsonifier/models/models.py:0
+#, python-format
+msgid ""
+"The method %(method)s of %(model)s cannot be used as a jsonify function "
+"because a parser may only name public methods. Use a public method or a "
+"callable instead."
+msgstr ""
 
 #. module: jsonifier
 #. odoo-python

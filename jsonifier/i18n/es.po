@@ -230,6 +230,16 @@ msgstr ""
 
 #. module: jsonifier
 #. odoo-python
+#: code:addons/jsonifier/models/models.py:0
+#, python-format
+msgid ""
+"The method %(method)s of %(model)s cannot be used as a jsonify function "
+"because a parser may only name public methods. Use a public method or a "
+"callable instead."
+msgstr ""
+
+#. module: jsonifier
+#. odoo-python
 #: code:addons/jsonifier/models/ir_exports_line.py:0
 #, python-format
 msgid ""

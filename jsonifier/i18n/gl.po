@@ -221,11 +221,21 @@ msgstr "Obxectivo"
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__target
 msgid ""
-"The complete path to the field where you can specify a target on the step as"
-" field:target"
+"The complete path to the field where you can specify a target on the step as "
+"field:target"
 msgstr ""
 "O roteiro completo ao campo onde se pode especificar un obxectivo no paso "
 "como field:target"
+
+#. module: jsonifier
+#. odoo-python
+#: code:addons/jsonifier/models/models.py:0
+#, python-format
+msgid ""
+"The method %(method)s of %(model)s cannot be used as a jsonify function "
+"because a parser may only name public methods. Use a public method or a "
+"callable instead."
+msgstr ""
 
 #. module: jsonifier
 #. odoo-python
