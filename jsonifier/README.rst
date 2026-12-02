@@ -78,6 +78,12 @@ a callable or the name of a method on the model:
        ('number', lambda rec, field_name: rec[field_name] * 2))  # callable
    ]
 
+A method name must be a public method, one that could be called over
+RPC: names starting with an underscore and methods marked
+``@api.private`` are refused, except the jsonifier helpers, whose names
+start with ``_jsonify_`` (e.g. ``_jsonify_m2o_to_id``). ``jsonify``
+itself is a server-side API and cannot be called over RPC.
+
 Also the module provide a method "get_json_parser" on the ir.exports
 object that generate a parser from an ir.exports configuration.
 
@@ -220,13 +226,13 @@ Authors
 Contributors
 ------------
 
--  BEAU Sébastien <sebastien.beau@akretion.com>
--  Raphaël Reverdy <raphael.reverdy@akretion.com>
--  Laurent Mignon <laurent.mignon@acsone.eu>
--  Nans Lefebvre <nans.lefebvre@acsone.eu>
--  Simone Orsi <simone.orsi@camptocamp.com>
--  Iván Todorovich <ivan.todorovich@camptocamp.com>
--  Nguyen Minh Chien <chien@trobz.com>
+- BEAU Sébastien <sebastien.beau@akretion.com>
+- Raphaël Reverdy <raphael.reverdy@akretion.com>
+- Laurent Mignon <laurent.mignon@acsone.eu>
+- Nans Lefebvre <nans.lefebvre@acsone.eu>
+- Simone Orsi <simone.orsi@camptocamp.com>
+- Iván Todorovich <ivan.todorovich@camptocamp.com>
+- Nguyen Minh Chien <chien@trobz.com>
 
 Maintainers
 -----------

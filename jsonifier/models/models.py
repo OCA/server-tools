@@ -8,7 +8,8 @@
 import logging
 
 from odoo import api, fields, models, tools
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
+from odoo.service.model import get_public_method
 from odoo.tools.misc import format_duration
 from odoo.tools.translate import _
 
@@ -29,8 +30,31 @@ class Base(models.AbstractModel):
     def _jsonify_bad_parser_error(self, field_name):
         raise UserError(_("Wrong parser configuration for field: `%s`") % field_name)
 
+    def _jsonify_check_function(self, record, function):
+        """Refuse a method that RPC could not call either.
+
+        A parser may come from data that users edit
+        (``ir.exports.line.instance_method_name``), so it may only name public
+        methods and the jsonifier helpers, whose names start with ``_jsonify_``.
+        """
+        if function.startswith("_jsonify_"):
+            return
+        try:
+            get_public_method(record, function)
+        except AccessError as err:
+            raise AccessError(
+                _(
+                    "The method %(method)s of %(model)s cannot be used as a "
+                    "jsonify function because a parser may only name public "
+                    "methods. Use a public method or a callable instead.",
+                    method=function,
+                    model=record._name,
+                )
+            ) from err
+
     def _function_value(self, record, function, field_name):
         if function in dir(record):
+            self._jsonify_check_function(record, function)
             method = getattr(record, function, None)
             return method(field_name)
         elif callable(function):
@@ -123,8 +147,13 @@ class Base(models.AbstractModel):
             self._add_json_key(root, json_key, value)
         return root
 
+    @api.private
     def jsonify(self, parser, one=False):
         """Convert the record according to the given parser.
+
+        Server-side API only (``@api.private``): the parser decides which
+        methods run on the records and which fields are read, so a remote
+        caller must not choose it.
 
         Example of (simple) parser:
             parser = [
