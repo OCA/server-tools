@@ -26,7 +26,7 @@ class TestCleanupPurgeFields(Common):
                 insert into ir_attachment
                 (name, res_model, res_id, store_fname, type)
                 values
-                ('test attachment', %(model_name)s, 42, 'dummy', 'binary');
+                ('test attachment', %(model_name)s, 42, '00/dummy', 'binary');
                 """,
                 {"model_name": cls.model_name},
             )

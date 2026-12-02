@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 # pylint: disable=consider-merging-classes-inherited
 from odoo import fields, models
+from odoo.tools import sql
 
 
 class CreateIndexesWizard(models.TransientModel):
@@ -16,16 +17,23 @@ class CreateIndexesWizard(models.TransientModel):
     )
 
     def find(self):
-        res = list()
+        res = []
         for field in self.env["ir.model.fields"].search(
             [
-                ("index", "=", True),
+                ("index", "!=", False),
             ]
         ):
             if field.model not in self.env.registry:
                 continue
             model = self.env[field.model]
-            name = f"{model._table}__{field.name}_index"
+            model_field = model._fields.get(field.name)
+            if not model_field or not model_field.index:
+                continue
+            if model_field.translate and model_field.index != "trigram":
+                continue
+            if model_field.index == "trigram" and not self.env.registry.has_trigram:
+                continue
+            name = sql.make_index_name(model._table, field.name)
             self.env.cr.execute(
                 "select indexname from pg_indexes where indexname=%s and tablename=%s",
                 (name, model._table),

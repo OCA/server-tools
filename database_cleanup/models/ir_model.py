@@ -10,11 +10,11 @@ class IrModel(models.Model):
 
     def _drop_table(self):
         """this function crashes for undefined models"""
-        self = self.filtered(lambda x: x.model in self.env)
-        return super()._drop_table()
+        defined = self.filtered(lambda x: x.model in self.env)
+        return super(IrModel, defined)._drop_table()
 
     @api.depends()
     def _inherited_models(self):
         """this function crashes for undefined models"""
-        self = self.filtered(lambda x: x.model in self.env)
-        return super()._inherited_models()
+        defined = self.filtered(lambda x: x.model in self.env)
+        return super(IrModel, defined)._inherited_models()
