@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 =========
 JSONifier
 =========
@@ -13,7 +17,7 @@ JSONifier
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fserver--tools-lightgray.png?logo=github
@@ -78,6 +82,12 @@ you can pass a callable or the name of a method on the model:
         ('name', "jsonify_name")  # method name
         ('number', lambda rec, field_name: rec[field_name] * 2))  # callable
     ]
+
+A method name must be a public method, one that could be called over RPC: names
+starting with an underscore and methods marked ``@api.private`` are refused, except
+the jsonifier helpers, whose names start with ``_jsonify_`` (e.g.
+``_jsonify_m2o_to_id``). ``jsonify`` itself is a server-side API and cannot be
+called over RPC.
 
 Also the module provide a method "get_json_parser" on the ir.exports object
 that generate a parser from an ir.exports configuration.
