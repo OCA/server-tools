@@ -2,7 +2,8 @@
 # Copyright 2025 ForgeFlow.
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 
-from odoo import models
+from odoo import Command, models
+from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -97,3 +98,21 @@ class TestBaseKanbanAbstract(TransactionCase):
         )
         self.assertEqual(result[0], expected[0])
         self.assertEqual(result[1], expected[1])
+
+    def _require_user_on_stage(self):
+        user_field = self.env["ir.model.fields"]._get(self.test_model._name, "user_id")
+        self.test_stage.required_field_ids = [Command.set(user_field.ids)]
+
+    def test_required_field_blocks_entering_the_stage(self):
+        self._require_user_on_stage()
+        record = self.test_model.create({"stage_id": self.test_stage_2.id})
+        with self.assertRaisesRegex(ValidationError, "Fill in: Assigned To"):
+            record.stage_id = self.test_stage
+        with self.assertRaises(ValidationError):
+            self.test_model.create({"stage_id": self.test_stage.id})
+
+    def test_record_enters_the_stage_once_the_required_field_is_set(self):
+        self._require_user_on_stage()
+        record = self.test_model.create({"stage_id": self.test_stage_2.id})
+        record.write({"user_id": self.env.user.id, "stage_id": self.test_stage.id})
+        self.assertEqual(record.stage_id, self.test_stage)

@@ -398,7 +398,13 @@ base Kanban view that can be extended as needed.</p>
 </div>
 <div class="section" id="configuration">
 <h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
-<p>No configuration is needed or possible.</p>
+<p>To require fields before a record enters a stage:</p>
+<ol class="arabic simple">
+<li>Go to <em>Settings &gt; Technical &gt; Kanban &gt; Stages</em>, or to the stage menu
+of the application using the stages.</li>
+<li>Open a stage and add the fields in <em>Required Fields</em>. Only stored
+fields of the stage’s model can be selected.</li>
+</ol>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
@@ -438,6 +444,10 @@ Kanban card. They are <tt class="docutils literal">card_dropdown_menu</tt>, <tt 
 </pre>
 <ul class="simple">
 <li>To manage stages, go to Settings &gt; Technical &gt; Kanban &gt; Stages.</li>
+<li>When a record moves to a stage with required fields (from the status
+bar, by dragging it in the Kanban view or from code) and any of them
+is empty, an error lists them and the record keeps its stage. Records
+already in the stage are not checked again.</li>
 </ul>
 </div>
 <div class="section" id="known-issues-roadmap">
@@ -473,6 +483,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <li>Miquel Raïch &lt;<a class="reference external" href="mailto:miquel.raich&#64;forgeflow.com">miquel.raich&#64;forgeflow.com</a>&gt;</li>
 <li>Helly kapatel &lt;<a class="reference external" href="mailto:helly.kapatel&#64;initos.com">helly.kapatel&#64;initos.com</a>&gt;</li>
 <li>Jasmin Solanki &lt;<a class="reference external" href="mailto:jasmin.solanki&#64;forgeflow.com">jasmin.solanki&#64;forgeflow.com</a>&gt;</li>
+<li>Aaron Henriquez &lt;<a class="reference external" href="mailto:aaron.henriquez&#64;forgeflow.com">aaron.henriquez&#64;forgeflow.com</a>&gt;</li>
 </ul>
 </div>
 <div class="section" id="other-credits">
