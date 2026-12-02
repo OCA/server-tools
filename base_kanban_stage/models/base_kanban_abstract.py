@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class BaseKanbanAbstract(models.AbstractModel):
@@ -111,3 +112,20 @@ class BaseKanbanAbstract(models.AbstractModel):
     def _read_group_stage_ids(self, stages, domain):
         search_domain = [("res_model_id.model", "=", self._name)]
         return stages.search(search_domain)
+
+    @api.constrains("stage_id")
+    def _check_stage_required_fields(self):
+        for record in self:
+            missing = record.stage_id.required_field_ids.filtered(
+                lambda field, record=record: not record[field.name]
+            )
+            if missing:
+                raise ValidationError(
+                    self.env._(
+                        "%(record)s cannot move to the stage %(stage)s. "
+                        "Fill in: %(fields)s",
+                        record=record.display_name,
+                        stage=record.stage_id.name,
+                        fields=", ".join(missing.mapped("field_description")),
+                    )
+                )
