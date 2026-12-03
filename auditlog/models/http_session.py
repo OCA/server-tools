@@ -38,7 +38,7 @@ class AuditlogtHTTPSession(models.Model):
         first call.
         If no HTTP user session is available, returns `False`.
         """
-        if not request:
+        if not request or request.db != self.env.cr.dbname:
             return False
         httpsession = request.session
         if httpsession:
