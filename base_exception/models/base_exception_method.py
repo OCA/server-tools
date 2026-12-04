@@ -8,16 +8,22 @@ import json
 import logging
 from collections import defaultdict
 
+import psycopg2
+
 from odoo import Command, api, models
 from odoo.api import Environment
 from odoo.exceptions import UserError
 from odoo.fields import Domain
-from odoo.tools import config
+from odoo.tools import SQL, config, mute_logger
 from odoo.tools.safe_eval import safe_eval
 
 from ..exceptions import BaseExceptionError
 
 _logger = logging.getLogger(__name__)
+
+# How long the second cursor waits for a record locked by the ongoing
+# transaction before storing the exceptions without writing on it.
+EXCEPTION_LOCK_TIMEOUT = "2s"
 
 
 class BaseExceptionMethod(models.AbstractModel):
@@ -114,14 +120,7 @@ class BaseExceptionMethod(models.AbstractModel):
                 if not test_mode
                 else self.env
             )
-            for rule_id, records in rules_to_remove.items():
-                records.with_env(new_env).write(
-                    {"exception_ids": [Command.unlink(rule_id)]}
-                )
-            for rule_id, records in rules_to_add.items():
-                records.with_env(new_env).write(
-                    {"exception_ids": [Command.link(rule_id)]}
-                )
+            self._store_exceptions(new_env, rules_to_remove, rules_to_add)
             # In case we have new exception, or exceptions that were not ignored yet, or
             #  blocking exceptions, we need to raise an exception to rollback the
             #  ongoing transaction.
@@ -142,6 +141,88 @@ class BaseExceptionMethod(models.AbstractModel):
                 json.dumps(self._detect_exception_get_exc_class_values())
             )
         return all_exception_ids
+
+    def _write_exceptions(self, env, rules_to_remove, rules_to_add):
+        for rule_id, records in rules_to_remove.items():
+            records.with_env(env).write({"exception_ids": [Command.unlink(rule_id)]})
+        for rule_id, records in rules_to_add.items():
+            records.with_env(env).write({"exception_ids": [Command.link(rule_id)]})
+
+    def _store_exceptions(self, env, rules_to_remove, rules_to_add):
+        """Write the exceptions on the main records through `env`.
+
+        When `env` runs on a second cursor, the ongoing transaction may
+        already hold a lock on those rows: a module writing the record
+        before the action that checks it (a subscription updating its
+        state, a loyalty program updating its rewards) locks it until the
+        action returns, which only happens once this method does. Writing
+        through the ORM updates the row itself (write_date and the stored
+        main_exception_id) and would wait for that lock forever, so fall
+        back to linking the rules, which does not lock the row.
+        """
+        if env.cr is self.env.cr:
+            self._write_exceptions(env, rules_to_remove, rules_to_add)
+            return
+        try:
+            # The lock timeout is the expected outcome here, not a failure
+            # worth an ERROR line in the log.
+            with mute_logger("odoo.sql_db"), env.cr.savepoint():
+                env.cr.execute(
+                    SQL(
+                        "SELECT set_config('lock_timeout', %s, true)",
+                        EXCEPTION_LOCK_TIMEOUT,
+                    )
+                )
+                self._write_exceptions(env, rules_to_remove, rules_to_add)
+        except psycopg2.errors.LockNotAvailable:
+            _logger.info(
+                "%s is locked by the ongoing transaction: storing its "
+                "exceptions without writing on it",
+                self._get_main_records(),
+            )
+            self._link_exceptions(env, rules_to_remove, rules_to_add)
+
+    def _link_exceptions(self, env, rules_to_remove, rules_to_add):
+        """Add and remove the rules writing the relation table only.
+
+        The stored main_exception_id is left behind: it is recomputed by
+        `_resync_exception_fields`, out of the locked transaction.
+        """
+        touched = []
+        for rule_id, records in rules_to_remove.items():
+            field = records._fields["exception_ids"]
+            env.cr.execute(
+                SQL(
+                    "DELETE FROM %s WHERE %s = %s AND %s IN %s",
+                    SQL.identifier(field.relation),
+                    SQL.identifier(field.column2),
+                    rule_id,
+                    SQL.identifier(field.column1),
+                    tuple(records.ids),
+                )
+            )
+            touched.append(records)
+        for rule_id, records in rules_to_add.items():
+            field = records._fields["exception_ids"]
+            env.cr.execute(
+                SQL(
+                    "INSERT INTO %s (%s, %s) SELECT %s, record_id FROM "
+                    "unnest(%s) AS record_id ON CONFLICT DO NOTHING",
+                    SQL.identifier(field.relation),
+                    SQL.identifier(field.column2),
+                    SQL.identifier(field.column1),
+                    rule_id,
+                    records.ids,
+                )
+            )
+            touched.append(records)
+        for records in touched:
+            records.with_env(env).invalidate_recordset(["exception_ids"])
+
+    def _resync_exception_fields(self):
+        """Recompute what `_link_exceptions` could not store."""
+        self.modified(["exception_ids"])
+        self.flush_recordset()
 
     def _must_rollback_on_exception(self):
         """Establish if transaction must be rolled back in case of exception.

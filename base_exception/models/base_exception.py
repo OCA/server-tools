@@ -70,6 +70,8 @@ class BaseExceptionModel(models.AbstractModel):
         return False
 
     def action_popup_exceptions(self):
+        # Runs after the rollback, out of the transaction that held the lock.
+        self.exists()._resync_exception_fields()
         if self._must_popup_exception():
             return self._popup_exceptions()
         return {"type": "ir.actions.client", "tag": "soft_reload"}

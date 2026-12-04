@@ -4,6 +4,8 @@
 
 from unittest.mock import patch
 
+import psycopg2
+
 from odoo import SUPERUSER_ID
 from odoo.api import Environment
 from odoo.exceptions import UserError, ValidationError
@@ -232,6 +234,37 @@ class TestBaseException(TransactionCase):
             self.assertTrue(self.po.with_env(new_env).exception_ids)
             self.assertNotEqual(self.po.state, "purchase")
             self.assertNotEqual(self.po.with_env(new_env).state, "purchase")
+
+    def _store_exceptions_on_locked_record(self, rules_to_remove, rules_to_add):
+        """Store the exceptions as if the record were locked by the ongoing
+        transaction: the write through the other cursor cannot go through."""
+        self.registry_enter_test_mode()
+        with (
+            self.registry.cursor() as new_cr,
+            patch.object(
+                type(self.po),
+                "_write_exceptions",
+                side_effect=psycopg2.errors.LockNotAvailable(),
+            ),
+        ):
+            new_env = Environment(new_cr, SUPERUSER_ID, {})
+            self.po._store_exceptions(new_env, rules_to_remove, rules_to_add)
+            # See test_rollback_main_transaction for why this is needed.
+            new_cr._savepoint = None
+        self.po.invalidate_recordset(["exception_ids", "main_exception_id"])
+
+    def test_store_exceptions_on_locked_record(self):
+        self._store_exceptions_on_locked_record({}, {self.exception_rule.id: self.po})
+        self.assertEqual(self.po.exception_ids, self.exception_rule)
+        # Only the relation was written, so the stored field is still behind
+        self.assertFalse(self.po.main_exception_id)
+        self.po._resync_exception_fields()
+        self.assertEqual(self.po.main_exception_id, self.exception_rule)
+
+    def test_store_exceptions_on_locked_record_remove(self):
+        self.po.exception_ids = self.exception_rule
+        self._store_exceptions_on_locked_record({self.exception_rule.id: self.po}, {})
+        self.assertFalse(self.po.exception_ids)
 
     @patch_base_exception_method_env
     def test_no_rollback_context(self):
