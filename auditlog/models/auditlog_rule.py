@@ -871,7 +871,7 @@ class AuditlogRule(models.Model):
             # Remove the shortcut to view logs
             act_window = rule.action_id
             if act_window:
-                act_window.unlink()
+                act_window.sudo().unlink()
         return self.write({"state": "draft"})
 
     @api.model
