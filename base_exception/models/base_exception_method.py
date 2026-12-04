@@ -135,10 +135,7 @@ class BaseExceptionMethod(models.AbstractModel):
             # main_records itself was already resolved above through the
             # current cursor, so only rebinding it to new_env is needed here.
             main_records_new_env = main_records.with_env(new_env)
-            if (
-                rules_to_add
-                or main_records_new_env._must_raise_exception_after_detection()
-            ):
+            if main_records_new_env._must_raise_exception_after_detection(rules_to_add):
                 raise_exception = True
         if raise_exception and must_rollback:
             raise BaseExceptionError(
@@ -165,7 +162,14 @@ class BaseExceptionMethod(models.AbstractModel):
             "target_model": self._name,
         }
 
-    def _must_raise_exception_after_detection(self):
+    def _must_raise_exception_after_detection(self, rules_to_add=None):
+        """Whether the detected exceptions must stop the ongoing action.
+
+        `rules_to_add` are the exceptions detected right now, which a module
+        can take into account to stop only on some of them.
+        """
+        if rules_to_add:
+            return True
         main_records = self._get_main_records()
         all_ignore_exception = all(
             main_records.filtered("exception_ids").mapped("ignore_exception")
