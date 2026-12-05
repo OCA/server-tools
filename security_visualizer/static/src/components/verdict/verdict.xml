@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+
+    <t t-name="security_visualizer.Verdict">
+        <t t-if="props.compact">
+            <i
+                class="oi oi-filled"
+                t-att-class="style.text"
+                t-att-data-icon="style.icon"
+                t-att-title="tooltip"
+            />
+        </t>
+        <t t-else="">
+            <span class="badge" t-att-class="style.badge" t-att-title="tooltip">
+                <i class="oi oi-filled me-1" t-att-data-icon="style.icon" />
+                <t t-out="label" />
+            </span>
+        </t>
+    </t>
+
+</templates>
