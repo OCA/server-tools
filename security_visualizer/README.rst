@@ -297,6 +297,14 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
+.. |maintainer-kobros-tech| image:: https://github.com/kobros-tech.png?size=40px
+    :target: https://github.com/kobros-tech
+    :alt: kobros-tech
+
+Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
+
+|maintainer-kobros-tech| 
+
 This module is part of the `OCA/server-tools <https://github.com/OCA/server-tools/tree/18.0/security_visualizer>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

@@ -3,7 +3,7 @@
 License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <templates xml:space="preserve">
 
-    <t t-name="security_visualizer.RuleExplainer" owl="1">
+    <t t-name="security_visualizer.RuleExplainer">
         <div class="o_security_visualizer_explainer">
             <!-- Analysis Context Banner -->
             <div t-if="context.userName" class="alert alert-primary mb-3">

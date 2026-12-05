@@ -5,6 +5,7 @@
  */
 
 import {useState} from "@odoo/owl";
+import {_t} from "@web/core/l10n/translation";
 
 export const OPERATIONS = ["create", "read", "write", "unlink"];
 
@@ -17,10 +18,9 @@ export const OPERATION_SHORT_LABELS = {
 };
 
 /**
- * @param {Function} _t translation function (``this.env._t``)
  * @returns {Object} translated operation names
  */
-export function getOperationLabels(_t) {
+export function getOperationLabels() {
     return {
         create: _t("Create"),
         read: _t("Read"),
@@ -30,10 +30,9 @@ export function getOperationLabels(_t) {
 }
 
 /**
- * @param {Function} _t translation function (``this.env._t``)
  * @returns {Object} short explanation of the reason codes sent by the server
  */
-export function getReasonLabels(_t) {
+export function getReasonLabels() {
     return {
         granted: _t("Granted by an access rule"),
         not_granted: _t("The access rules applying to the user do not grant it"),

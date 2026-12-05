@@ -5,6 +5,7 @@
  */
 
 import {Component} from "@odoo/owl";
+import {_t} from "@web/core/l10n/translation";
 
 /**
  * Single source of truth for how a verdict looks: every screen of the module
@@ -44,6 +45,14 @@ export function toVerdict(allowed) {
 }
 
 export class Verdict extends Component {
+    static template = "security_visualizer.Verdict";
+    static props = {
+        state: {type: String, validate: (state) => state in VERDICT_STYLES},
+        label: {type: String, optional: true},
+        title: {type: String, optional: true},
+        compact: {type: Boolean, optional: true},
+    };
+
     get style() {
         return VERDICT_STYLES[this.props.state];
     }
@@ -53,10 +62,10 @@ export class Verdict extends Component {
             return this.props.label;
         }
         const labels = {
-            allowed: this.env._t("Allowed"),
-            partial: this.env._t("Partial"),
-            conditional: this.env._t("Conditional"),
-            denied: this.env._t("Denied"),
+            allowed: _t("Allowed"),
+            partial: _t("Partial"),
+            conditional: _t("Conditional"),
+            denied: _t("Denied"),
         };
         return labels[this.props.state];
     }
@@ -65,11 +74,3 @@ export class Verdict extends Component {
         return this.props.title || this.label;
     }
 }
-
-Verdict.template = "security_visualizer.Verdict";
-Verdict.props = {
-    state: {type: String, validate: (state) => state in VERDICT_STYLES},
-    label: {type: String, optional: true},
-    title: {type: String, optional: true},
-    compact: {type: Boolean, optional: true},
-};

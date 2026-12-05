@@ -3,7 +3,7 @@
 License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <templates xml:space="preserve">
 
-    <t t-name="security_visualizer.AccessMatrix" owl="1">
+    <t t-name="security_visualizer.AccessMatrix">
         <div class="o_security_visualizer_matrix">
             <div class="mb-2 text-muted">
                 <i class="fa fa-info-circle me-1" />

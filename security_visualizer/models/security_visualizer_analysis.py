@@ -31,24 +31,24 @@ class SecurityVisualizerAnalysis(models.TransientModel):
 
     # Results (computed/stored as JSON)
     analysis_result = fields.Text("Analysis Result (JSON)", readonly=True)
-    has_access = fields.Boolean(
-        compute="_compute_has_access",
+    access_allowed = fields.Boolean(
+        compute="_compute_access_allowed",
         store=False,
     )
     analysis_summary_html = fields.Html("Analysis Summary", compute="_compute_summary")
 
     @api.depends("analysis_result")
-    def _compute_has_access(self):
+    def _compute_access_allowed(self):
         """Extract has_access from JSON result"""
         for record in self:
             if record.analysis_result:
                 try:
                     result = json.loads(record.analysis_result)
-                    record.has_access = result.get("final_verdict") == "allowed"
+                    record.access_allowed = result.get("final_verdict") == "allowed"
                 except ValueError:
-                    record.has_access = False
+                    record.access_allowed = False
             else:
-                record.has_access = False
+                record.access_allowed = False
 
     @api.depends("analysis_result")
     def _compute_summary(self):

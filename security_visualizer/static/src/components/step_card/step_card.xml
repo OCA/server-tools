@@ -3,7 +3,7 @@
 License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <templates xml:space="preserve">
 
-    <t t-name="security_visualizer.StepCard" owl="1">
+    <t t-name="security_visualizer.StepCard">
         <div class="card mb-3">
             <div
                 class="card-header d-flex align-items-center cursor-pointer user-select-none"

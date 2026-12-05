@@ -11,6 +11,23 @@ import {Component, useState} from "@odoo/owl";
  * visible in the header, and the body as default slot.
  */
 export class StepCard extends Component {
+    static template = "security_visualizer.StepCard";
+    static props = {
+        icon: {type: String, optional: true},
+        open: {type: Boolean, optional: true},
+        slots: {
+            type: Object,
+            shape: {
+                default: Object,
+                title: Object,
+                badges: {type: Object, optional: true},
+            },
+        },
+    };
+    static defaultProps = {
+        open: false,
+    };
+
     setup() {
         this.state = useState({open: this.props.open});
     }
@@ -19,20 +36,3 @@ export class StepCard extends Component {
         this.state.open = !this.state.open;
     }
 }
-
-StepCard.template = "security_visualizer.StepCard";
-StepCard.props = {
-    icon: {type: String, optional: true},
-    open: {type: Boolean, optional: true},
-    slots: {
-        type: Object,
-        shape: {
-            default: Object,
-            title: Object,
-            badges: {type: Object, optional: true},
-        },
-    },
-};
-StepCard.defaultProps = {
-    open: false,
-};
