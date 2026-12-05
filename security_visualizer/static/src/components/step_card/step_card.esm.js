@@ -1,10 +1,8 @@
-/** @odoo-module **/
-
 /** Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {Component, useState} from "@odoo/owl";
+import {Component, proxy} from "@odoo/owl";
 
 /**
  * Collapsible card with a ``title`` slot, an optional ``badges`` slot always
@@ -29,7 +27,7 @@ export class StepCard extends Component {
     };
 
     setup() {
-        this.state = useState({open: this.props.open});
+        this.state = proxy({open: this.props.open});
     }
 
     toggle() {

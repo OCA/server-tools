@@ -84,12 +84,15 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                             </t>
                             <t t-elif="state.isAnalyzing">
                                 <div class="text-center mt-5">
-                                    <i class="fa fa-spinner fa-spin fa-3x" />
+                                    <i
+                                        class="oi oi-spin oi-3x"
+                                        data-icon="progress_activity"
+                                    />
                                 </div>
                             </t>
                             <t t-else="">
                                 <div class="alert alert-info">
-                                    <i class="fa fa-info-circle" />
+                                    <i class="oi" data-icon="info" />
                                     Select a user and a model to see a detailed CRUD security analysis. It is refreshed automatically when you change the selection.
                                 </div>
                             </t>
@@ -104,14 +107,14 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                             <div class="card mb-3">
                                 <div class="card-header">
                                     <h6 class="mb-0">
-                                        <i class="fa fa-filter me-2" />
+                                        <i class="oi me-2" data-icon="filter_alt" />
                                         Matrix Filters
                                     </h6>
                                 </div>
                                 <div class="card-body">
                                     <div class="mb-3">
                                         <label class="form-label fw-bold">
-                                            <i class="fa fa-users me-1" />
+                                            <i class="oi me-1" data-icon="group" />
                                             Select Users to Compare
                                         </label>
                                         <div class="mb-1">
@@ -128,7 +131,10 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 
                                     <div class="mb-0">
                                         <label class="form-label fw-bold">
-                                            <i class="fa fa-cubes me-1" />
+                                            <i
+                                            class="oi me-1"
+                                            data-icon="deployed_code"
+                                        />
                                             Select Models to Compare
                                         </label>
                                         <div class="mb-1">
@@ -156,13 +162,19 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                             </t>
                             <t t-elif="state.isLoadingMatrix">
                                 <div class="text-center mt-5">
-                                    <i class="fa fa-spinner fa-spin fa-3x" />
+                                    <i
+                                        class="oi oi-spin oi-3x"
+                                        data-icon="progress_activity"
+                                    />
                                 </div>
                             </t>
                             <t t-else="">
                                 <div class="card">
                                     <div class="card-body text-center py-5">
-                                        <i class="fa fa-table fa-3x text-muted mb-3" />
+                                        <i
+                                            class="oi oi-3x text-muted mb-3"
+                                            data-icon="table_chart"
+                                        />
                                         <h5>No users or models selected</h5>
                                         <p class="text-muted mb-0">
                                             Add at least one user and one model: the access matrix is generated automatically.

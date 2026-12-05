@@ -3,7 +3,7 @@
 
 {
     "name": "Permissions & Access Rule Visualizer",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Tools",
     "summary": "Visualize and debug Odoo security rules and access permissions",
     "author": "Kobros-Tech, Odoo Community Association (OCA)",
@@ -15,7 +15,7 @@
         "web",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/security_visualizer_views.xml",
         "views/security_visualizer_menus.xml",
     ],

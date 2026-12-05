@@ -377,12 +377,13 @@ ul.auto-toc {
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/server-tools/tree/20.0/security_visualizer"><img alt="OCA/server-tools" src="https://img.shields.io/badge/github-OCA%2Fserver--tools-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/server-tools-20-0/server-tools-20-0-security_visualizer"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/server-tools&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
 <p>This module provides a comprehensive security visualization and
 debugging tool for Odoo. It makes Odoo’s complex security system
-(<tt class="docutils literal">ir.model.access</tt> and <tt class="docutils literal">ir.rule</tt>) understandable and debuggable.</p>
+(<tt class="docutils literal">ir.access</tt>, which replaces <tt class="docutils literal">ir.model.access</tt> and <tt class="docutils literal">ir.rule</tt>)
+understandable and debuggable.</p>
 <p><strong>Problem</strong></p>
 <p>Odoo’s security system is powerful but notoriously difficult to
 understand and debug:</p>
 <ul class="simple">
-<li>Access rules are invisible and complex</li>
+<li>Permissions, restrictions and their domains are invisible and complex</li>
 <li>Debugging security is painful</li>
 <li>Small mistakes cause major data leaks or access blocks</li>
 <li>No clear way to answer “Why can’t user X access record Y?”</li>
@@ -393,10 +394,11 @@ understand and debug:</p>
 <li><strong>Security Analyzer</strong> - Detailed analysis of access decisions</li>
 <li><strong>Access Matrix</strong> - Visual grid showing user × model × operation
 permissions</li>
-<li><strong>Rule Explainer</strong> - Step-by-step breakdown of security checks</li>
+<li><strong>Rule Explainer</strong> - Step-by-step breakdown of security checks
+(permissions, restrictions and their domains)</li>
 <li><strong>Safe Simulation</strong> - Test access as any user without risk</li>
-<li><strong>Multi-Company Analysis</strong> - Understand company-specific security
-rules</li>
+<li><strong>Multi-Company Analysis</strong> - Understand company-specific access
+entries</li>
 <li><strong>Role-Based Access</strong> - Analyze access through user roles (requires
 base_user_role module)</li>
 </ol>
@@ -451,7 +453,7 @@ instance uses multiple companies:</p>
 <li><strong>No additional configuration needed</strong></li>
 <li>Analysis automatically detects models with <tt class="docutils literal">company_id</tt> fields</li>
 <li>Shows which companies each user belongs to</li>
-<li>Identifies company-specific record rules</li>
+<li>Identifies company-specific access entries</li>
 </ul>
 </div>
 <div class="section" id="role-based-access-optional">
@@ -524,21 +526,26 @@ automatically when the filters change</li>
 </div>
 <div class="section" id="understanding-the-analysis">
 <h3><a class="toc-backref" href="#toc-entry-9">Understanding the Analysis</a></h3>
-<p><strong>Step 1: Model-Level Access (ACL)</strong></p>
-<p>Shows the <tt class="docutils literal">ir.model.access</tt> entries that apply to the user:</p>
+<p><strong>Step 1: Model-Level Access (permissions)</strong></p>
+<p>Shows the <tt class="docutils literal">ir.access</tt> permissions (entries with a group) that apply to
+the user:</p>
 <ul class="simple">
-<li>Which entries grant each operation</li>
-<li>Which entries apply but do not grant it. Access rules are additive: an
-entry that does not grant a permission never revokes what another
-entry grants, so this is information, not a conflict</li>
-<li>The operation is denied only when no applicable entry grants it</li>
+<li>Which permissions cover each operation</li>
+<li>Which permissions apply but do not cover it. Permissions are additive:
+a permission that does not cover an operation never revokes what
+another one grants, so this is information, not a conflict</li>
+<li>The operation is denied only when no applicable permission covers it.
+A restriction (entry without group) never grants access</li>
 </ul>
-<p><strong>Step 2: Record Rules</strong></p>
-<p>Shows <tt class="docutils literal">ir.rule</tt> domain filters:</p>
+<p><strong>Step 2: Record-Level Conditions</strong></p>
+<p>Shows the domains of the <tt class="docutils literal">ir.access</tt> entries applying to the
+operation:</p>
 <ul class="simple">
-<li><strong>Global rules</strong> (no groups): ALL must be satisfied - AND logic</li>
-<li><strong>Group rules</strong>: ANY can grant access - OR logic</li>
-<li>Displays actual domain syntax for each rule</li>
+<li><strong>Restrictions</strong> (no group, apply to every user): ALL must be
+satisfied - AND logic</li>
+<li><strong>Permissions</strong> (user’s groups): ANY can grant access - OR logic. A
+permission without domain covers all the records</li>
+<li>Displays the actual domain syntax of each entry</li>
 </ul>
 <p><strong>Step 3: Simulation Result</strong></p>
 <p>If a record ID is provided:</p>
@@ -555,20 +562,20 @@ entry grants, so this is information, not a conflict</li>
 <li>Open <strong>Security Visualizer</strong></li>
 <li>Use the multi-company analysis feature (via RPC methods)</li>
 <li>View which companies a user can access data from</li>
-<li>See company-related record rules</li>
+<li>See company-related access entries</li>
 </ol>
 <p>The analysis shows:</p>
 <ul class="simple">
 <li>User’s assigned companies</li>
 <li>Current active company</li>
 <li>Models with company_id field</li>
-<li>Company-specific record rules</li>
+<li>Company-specific access entries</li>
 <li>Which companies grant access to records</li>
 </ul>
 <p><strong>Company Access Matrix</strong></p>
 <p>For each company and model, the read access to the records of that
-company is evaluated for the user (company membership, access rights and
-record rules), and the records of the company are counted both as they
+company is evaluated for the user (company membership, permissions and
+restrictions), and the records of the company are counted both as they
 exist and as the user sees them, with that company as the only active
 company.</p>
 </div>

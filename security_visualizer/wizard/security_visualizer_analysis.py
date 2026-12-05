@@ -5,7 +5,7 @@ import json
 
 from markupsafe import Markup
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class SecurityVisualizerAnalysis(models.TransientModel):
@@ -59,7 +59,7 @@ class SecurityVisualizerAnalysis(models.TransientModel):
         """
         for record in self:
             if not record.analysis_result:
-                record.analysis_summary_html = Markup("<p>%s</p>") % _(
+                record.analysis_summary_html = Markup("<p>%s</p>") % self.env._(
                     "No analysis performed yet."
                 )
                 continue
@@ -68,7 +68,7 @@ class SecurityVisualizerAnalysis(models.TransientModel):
                 result = json.loads(record.analysis_result)
             except ValueError as e:
                 record.analysis_summary_html = Markup("<p>%s</p>") % (
-                    _("Error parsing analysis: %s") % e
+                    self.env._("Error parsing analysis: %s", e)
                 )
                 continue
 
@@ -81,14 +81,17 @@ class SecurityVisualizerAnalysis(models.TransientModel):
             if model_access:
                 parts.append(
                     Markup("<h4>%s</h4><p>%s</p>")
-                    % (_("Model Access:"), model_access.get("explanation", ""))
+                    % (self.env._("Model Access:"), model_access.get("explanation", ""))
                 )
 
             record_rules = result.get("record_rules")
             if record_rules:
                 parts.append(
                     Markup("<h4>%s</h4><p>%s</p>")
-                    % (_("Record Rules:"), record_rules.get("explanation", ""))
+                    % (
+                        self.env._("Record-Level Conditions:"),
+                        record_rules.get("explanation", ""),
+                    )
                 )
                 if record_rules.get("rules"):
                     parts.append(Markup("<ul>"))
@@ -145,7 +148,7 @@ class SecurityVisualizerAnalysis(models.TransientModel):
     def action_open_analyzer(self):
         """Open the analyzer form (called from menu)"""
         return {
-            "name": _("Security Analyzer"),
+            "name": self.env._("Security Analyzer"),
             "type": "ir.actions.act_window",
             "res_model": self._name,
             "view_mode": "form",

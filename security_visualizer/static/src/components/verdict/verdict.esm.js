@@ -1,5 +1,3 @@
-/** @odoo-module **/
-
 /** Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
@@ -15,25 +13,25 @@ import {_t} from "@web/core/l10n/translation";
  */
 export const VERDICT_STYLES = {
     allowed: {
-        icon: "fa-check-circle",
+        icon: "check_circle",
         text: "text-success",
         badge: "bg-success",
         cell: "table-success",
     },
     partial: {
-        icon: "fa-exclamation-circle",
+        icon: "error",
         text: "text-warning",
         badge: "bg-warning text-dark",
         cell: "table-warning",
     },
     conditional: {
-        icon: "fa-exclamation-circle",
+        icon: "error",
         text: "text-warning",
         badge: "bg-warning text-dark",
         cell: "table-warning",
     },
     denied: {
-        icon: "fa-times-circle",
+        icon: "cancel",
         text: "text-danger",
         badge: "bg-danger",
         cell: "table-danger",

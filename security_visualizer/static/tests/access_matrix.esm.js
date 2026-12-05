@@ -1,10 +1,8 @@
-/** @odoo-module **/
-
 /** Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {Component, useState, xml} from "@odoo/owl";
+import {Component, proxy, xml} from "@odoo/owl";
 import {
     advanceTime,
     animationFrame,
@@ -20,9 +18,9 @@ import {
     patchWithCleanup,
     serverState,
 } from "@web/../tests/web_test_helpers";
-import {user} from "@web/core/user";
 import {AccessMatrix} from "@security_visualizer/components/access_matrix/access_matrix.esm";
 import {SecurityVisualizer} from "@security_visualizer/components/security_visualizer/security_visualizer.esm";
+import {user} from "@web/core/user";
 
 const OPERATIONS = ["create", "read", "write", "unlink"];
 const SHORT_LABELS = ["C", "R", "W", "D"];
@@ -87,7 +85,9 @@ function readTable(target = getFixture()) {
     for (const row of rows) {
         for (const td of row.querySelectorAll("td")) {
             const key = `${row.dataset.userId},${td.dataset.modelId},${td.dataset.operation}`;
-            cells[key] = td.querySelector("i.fa-check-circle") ? "allowed" : "denied";
+            cells[key] = td.querySelector("i[data-icon='check_circle']")
+                ? "allowed"
+                : "denied";
         }
     }
     return {userIds: rows.map((row) => Number(row.dataset.userId)), cells};
@@ -120,7 +120,7 @@ class MatrixHost extends Component {
     static props = {initialData: Object};
 
     setup() {
-        this.state = useState({data: this.props.initialData});
+        this.state = proxy({data: this.props.initialData});
     }
 }
 

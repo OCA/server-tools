@@ -10,10 +10,10 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                 t-on-click="toggle"
             >
                 <i
-                    class="fa fa-fw me-2 text-muted"
-                    t-att-class="state.open ? 'fa-chevron-down' : 'fa-chevron-right'"
+                    class="oi oi-fw me-2 text-muted"
+                    t-att-data-icon="state.open ? 'expand_more' : 'chevron_right'"
                 />
-                <i t-if="props.icon" class="fa me-2" t-att-class="props.icon" />
+                <i t-if="props.icon" class="oi me-2" t-att-data-icon="props.icon" />
                 <h6 class="mb-0">
                     <t t-slot="title" />
                 </h6>

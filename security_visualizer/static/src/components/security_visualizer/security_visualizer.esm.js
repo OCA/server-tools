@@ -1,21 +1,19 @@
-/** @odoo-module **/
-
 /** Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {Component, onWillStart, useState} from "@odoo/owl";
+import {Component, onWillStart, proxy} from "@odoo/owl";
+import {OPERATIONS, useSelection} from "../../utils.esm";
+import {AccessMatrix} from "../access_matrix/access_matrix.esm";
 import {AutoComplete} from "@web/core/autocomplete/autocomplete";
 import {KeepLast} from "@web/core/utils/concurrency";
-import {_t} from "@web/core/l10n/translation";
+import {RuleExplainer} from "../rule_explainer/rule_explainer.esm";
 import {TagsList} from "@web/core/tags_list/tags_list";
+import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
-import {user} from "@web/core/user";
 import {useDebounced} from "@web/core/utils/timing";
 import {useService} from "@web/core/utils/hooks";
-import {AccessMatrix} from "../access_matrix/access_matrix.esm";
-import {RuleExplainer} from "../rule_explainer/rule_explainer.esm";
-import {OPERATIONS, useSelection} from "../../utils.esm";
+import {user} from "@web/core/user";
 
 export class SecurityVisualizer extends Component {
     static template = "security_visualizer.SecurityVisualizer";
@@ -38,7 +36,7 @@ export class SecurityVisualizer extends Component {
         this.analysisRequestId = 0;
         this.matrixRequestId = 0;
 
-        this.state = useState({
+        this.state = proxy({
             currentView: "analyzer",
 
             // Analyzer

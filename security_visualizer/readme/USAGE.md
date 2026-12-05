@@ -24,21 +24,23 @@
 
 ## Understanding the Analysis
 
-**Step 1: Model-Level Access (ACL)**
+**Step 1: Model-Level Access (permissions)**
 
-Shows the `ir.model.access` entries that apply to the user:
-- Which entries grant each operation
-- Which entries apply but do not grant it. Access rules are additive: an entry
-  that does not grant a permission never revokes what another entry grants, so
-  this is information, not a conflict
-- The operation is denied only when no applicable entry grants it
+Shows the `ir.access` permissions (entries with a group) that apply to the user:
+- Which permissions cover each operation
+- Which permissions apply but do not cover it. Permissions are additive: a
+  permission that does not cover an operation never revokes what another one
+  grants, so this is information, not a conflict
+- The operation is denied only when no applicable permission covers it. A
+  restriction (entry without group) never grants access
 
-**Step 2: Record Rules**
+**Step 2: Record-Level Conditions**
 
-Shows `ir.rule` domain filters:
-- **Global rules** (no groups): ALL must be satisfied - AND logic
-- **Group rules**: ANY can grant access - OR logic
-- Displays actual domain syntax for each rule
+Shows the domains of the `ir.access` entries applying to the operation:
+- **Restrictions** (no group, apply to every user): ALL must be satisfied - AND logic
+- **Permissions** (user's groups): ANY can grant access - OR logic. A permission
+  without domain covers all the records
+- Displays the actual domain syntax of each entry
 
 **Step 3: Simulation Result**
 
@@ -54,19 +56,19 @@ If a record ID is provided:
 1. Open **Security Visualizer**
 2. Use the multi-company analysis feature (via RPC methods)
 3. View which companies a user can access data from
-4. See company-related record rules
+4. See company-related access entries
 
 The analysis shows:
 - User's assigned companies
 - Current active company
 - Models with company_id field
-- Company-specific record rules
+- Company-specific access entries
 - Which companies grant access to records
 
 **Company Access Matrix**
 
 For each company and model, the read access to the records of that company is
-evaluated for the user (company membership, access rights and record rules),
+evaluated for the user (company membership, permissions and restrictions),
 and the records of the company are counted both as they exist and as the user
 sees them, with that company as the only active company.
 

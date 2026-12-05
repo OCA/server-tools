@@ -37,36 +37,46 @@ class TestSecurityAnalyzer(TransactionCase):
             company_ids=[(6, 0, cls.main_company.ids)],
         )
 
-        # Two ACL entries on the same model, in two different groups: one
-        # grants "unlink", the other one does not. Odoo ACLs are additive.
+        # Two permissions on the same model, in two different groups: one
+        # covers "unlink" (``d``), the other one only "read" (``r``), with a
+        # domain. Permissions are additive. A restriction (no group) applies
+        # to every user.
         cls.category_model = cls.env["ir.model"]._get("res.partner.category")
         cls.group_grant = cls.env["res.groups"].create({"name": "SV Grants unlink"})
         cls.group_other = cls.env["res.groups"].create({"name": "SV Does not grant"})
-        cls.env["ir.model.access"].create(
+        cls.perm_grant, cls.perm_other = cls.env["ir.access"].create(
             [
                 {
                     "name": "sv grants unlink",
                     "model_id": cls.category_model.id,
                     "group_id": cls.group_grant.id,
-                    "perm_unlink": True,
+                    "operation": "d",
                 },
                 {
                     "name": "sv does not grant",
                     "model_id": cls.category_model.id,
                     "group_id": cls.group_other.id,
-                    "perm_read": True,
-                    "perm_unlink": False,
+                    "operation": "r",
+                    "domain": "[('name', '!=', 'sv hidden')]",
                 },
             ]
+        )
+        cls.restriction = cls.env["ir.access"].create(
+            {
+                "name": "sv restriction",
+                "model_id": cls.category_model.id,
+                "operation": "r",
+                "domain": "[('name', '!=', 'sv forbidden')]",
+            }
         )
         cls.user_both = new_test_user(
             cls.env, login="sv_both_groups", groups="base.group_user"
         )
-        cls.user_both.groups_id |= cls.group_grant | cls.group_other
+        cls.user_both.group_ids |= cls.group_grant | cls.group_other
         cls.user_other_only = new_test_user(
             cls.env, login="sv_other_group", groups="base.group_user"
         )
-        cls.user_other_only.groups_id |= cls.group_other
+        cls.user_other_only.group_ids |= cls.group_other
 
         cls.partner_a = cls.env["res.partner"].create(
             {"name": "SV Partner A", "company_id": cls.main_company.id}
@@ -84,15 +94,15 @@ class TestSecurityAnalyzer(TransactionCase):
         )
 
     def _engine_allows(self, user, model_name, operation):
-        """Ground truth: what Odoo itself decides for the model-level access."""
-        try:
-            self.env[model_name].with_user(user).check_access(operation)
-        except AccessError:
-            return False
-        return True
+        """Ground truth: what Odoo itself decides for the model-level access.
+
+        ``has_access`` on an empty recordset only evaluates the model-level
+        permissions.
+        """
+        return bool(self.env[model_name].with_user(user).browse().has_access(operation))
 
     # ------------------------------------------------------------------
-    # Finding 1: authorization of the public (RPC reachable) methods
+    # Authorization of the public (RPC reachable) methods
     # ------------------------------------------------------------------
 
     def test_public_methods_reject_non_admin(self):
@@ -155,18 +165,18 @@ class TestSecurityAnalyzer(TransactionCase):
             self.analyzer.get_access_matrix(["x"], [self.ir_partner.id])
 
     # ------------------------------------------------------------------
-    # Model access: the analyzer must agree with Odoo's own ACL engine
+    # Model access: the analyzer must agree with Odoo's own access check
     # ------------------------------------------------------------------
 
-    def test_acl_verdicts_match_odoo_engine(self):
+    def test_model_access_verdicts_match_odoo(self):
         model_names = [
             "res.partner",
             "res.partner.category",
+            # inherits from res.partner: the parent permissions matter too
             "res.users",
             "ir.cron",
-            "ir.model.access",
+            "ir.access",
             "ir.ui.view",
-            # transient model: Odoo does not evaluate ACLs for it
             "security.visualizer.analysis",
         ]
         users = (
@@ -207,14 +217,23 @@ class TestSecurityAnalyzer(TransactionCase):
         self.assertTrue(result["has_access"])
         self.assertEqual(result["reason"], "granted")
         self.assertTrue(result["granting_rules"])
-        self.assertTrue(all(r["grants_access"] for r in result["granting_rules"]))
+        for rule in result["granting_rules"]:
+            self.assertTrue(rule["grants_access"])
+            self.assertEqual(rule["kind"], "permission")
+
+    def test_superuser_is_always_allowed(self):
+        result = self.analyzer.analyze_model_access(
+            "ir.cron", self.env.ref("base.user_root").id, "unlink"
+        )
+        self.assertTrue(result["has_access"])
+        self.assertEqual(result["reason"], "implicit_superuser")
 
     # ------------------------------------------------------------------
-    # Finding 2: ACLs are additive, a non granting entry is not a denial
+    # Permissions are additive, a non granting entry is not a denial
     # ------------------------------------------------------------------
 
-    def test_acl_is_additive_not_conflicting(self):
-        """Group A grants unlink, group B does not: the user still can unlink."""
+    def test_permissions_are_additive_not_conflicting(self):
+        """One permission covers unlink, the other one does not: still allowed."""
         result = self.analyzer.analyze_model_access(
             "res.partner.category", self.user_both.id, "unlink"
         )
@@ -241,8 +260,8 @@ class TestSecurityAnalyzer(TransactionCase):
         for row in summary["summary_table"]:
             self.assertNotIn("has_conflict", row)
 
-    def test_no_granting_entry_means_denied(self):
-        """Without any granting entry in the user's groups, access is denied."""
+    def test_no_covering_permission_means_denied(self):
+        """Without any permission covering the operation, access is denied."""
         result = self.analyzer.analyze_model_access(
             "res.partner.category", self.user_other_only.id, "unlink"
         )
@@ -258,6 +277,17 @@ class TestSecurityAnalyzer(TransactionCase):
         )
         if not result["has_access"]:
             self.assertEqual(result["reason"], "not_granted")
+
+    def test_restriction_is_not_a_permission(self):
+        """A restriction never grants access, whatever its domain."""
+        for user in (self.user_both, self.user_other_only, self.internal_user):
+            result = self.analyzer.analyze_model_access(
+                "res.partner.category", user.id, "read"
+            )
+            granting = {r["name"] for r in result["granting_rules"]}
+            non_granting = {r["name"] for r in result["non_granting_rules"]}
+            self.assertNotIn("sv restriction", granting)
+            self.assertNotIn("sv restriction", non_granting)
 
     def test_analyze_crud_summary(self):
         result = self.analyzer.analyze_crud_summary(
@@ -276,27 +306,68 @@ class TestSecurityAnalyzer(TransactionCase):
             self.assertEqual(row["granting_count"] > 0, row["allowed"])
 
     # ------------------------------------------------------------------
-    # Record rules / explanation / simulation
+    # Record level: permission domains (OR) and restrictions (AND)
     # ------------------------------------------------------------------
 
-    def test_analyze_record_rules(self):
+    def test_record_conditions_split_permissions_and_restrictions(self):
         result = self.analyzer.analyze_record_rules(
-            "res.partner", self.internal_user.id, "read"
+            "res.partner.category", self.user_both.id, "read"
         )
         self.assertEqual(
-            result["rules"], result["global_rules"] + result["group_rules"]
+            result["rules"], result["restrictions"] + result["permissions"]
         )
-        self.assertTrue(all(r["global"] for r in result["global_rules"]))
-        self.assertFalse(any(r["global"] for r in result["group_rules"]))
+        self.assertTrue(all(r["kind"] == "restriction" for r in result["restrictions"]))
+        self.assertTrue(all(r["kind"] == "permission" for r in result["permissions"]))
         self.assertTrue(all(r["applies_to_user"] for r in result["rules"]))
+        self.assertTrue(all(r["covers_operation"] for r in result["rules"]))
 
-    def test_explain_access_decision_denied_at_acl_level(self):
+        restrictions = {r["name"]: r for r in result["restrictions"]}
+        permissions = {r["name"]: r for r in result["permissions"]}
+        # The restriction applies to everybody, with its domain
+        self.assertIn("sv restriction", restrictions)
+        self.assertIn("sv forbidden", restrictions["sv restriction"]["domain"])
+        # The permission of the user's group is listed, the one not covering
+        # reading is not
+        self.assertIn("sv does not grant", permissions)
+        self.assertIn("sv hidden", permissions["sv does not grant"]["domain"])
+        self.assertNotIn("sv grants unlink", permissions)
+
+    def test_record_conditions_depend_on_the_user_groups(self):
+        # user_other_only is not in group_grant: only "unlink" differs
+        read = self.analyzer.analyze_record_rules(
+            "res.partner.category", self.internal_user.id, "read"
+        )
+        self.assertNotIn("sv does not grant", {r["name"] for r in read["permissions"]})
+        self.assertIn("sv restriction", {r["name"] for r in read["restrictions"]})
+
+        unlink = self.analyzer.analyze_record_rules(
+            "res.partner.category", self.user_both.id, "unlink"
+        )
+        self.assertIn("sv grants unlink", {r["name"] for r in unlink["permissions"]})
+        # The restriction of the fixture only covers reading
+        self.assertNotIn("sv restriction", {r["name"] for r in unlink["restrictions"]})
+
+    def test_inactive_entries_are_ignored(self):
+        self.restriction.active = False
+        result = self.analyzer.analyze_record_rules(
+            "res.partner.category", self.user_both.id, "read"
+        )
+        self.assertNotIn("sv restriction", {r["name"] for r in result["restrictions"]})
+
+    def test_explain_access_decision_denied_at_model_level(self):
         self.assertFalse(self._engine_allows(self.internal_user, "ir.cron", "write"))
         result = self.analyzer.explain_access_decision(
             "ir.cron", self.internal_user.id, operation="write"
         )
         self.assertEqual(result["final_verdict"], "denied")
         self.assertFalse(result["model_access"]["has_access"])
+
+    def test_explain_access_decision_conditional_without_record(self):
+        # A restriction applies on reading: the records depend on its domain
+        result = self.analyzer.explain_access_decision(
+            "res.partner.category", self.user_both.id, operation="read"
+        )
+        self.assertEqual(result["final_verdict"], "conditional")
 
     def test_explain_access_decision_with_record(self):
         result = self.analyzer.explain_access_decision(
@@ -335,7 +406,7 @@ class TestSecurityAnalyzer(TransactionCase):
                 result = self.analyzer.get_access_matrix(*args)
                 self.assertEqual(result["cells"], {})
 
-    def test_access_matrix_cells_match_odoo_engine(self):
+    def test_access_matrix_cells_match_odoo(self):
         users = self.internal_user | self.portal_user
         result = self.analyzer.get_access_matrix(
             users.ids, [self.ir_partner.id], ["read", "unlink"]
@@ -365,9 +436,17 @@ class TestSecurityAnalyzer(TransactionCase):
             r["model"] for r in self.analyzer.get_user_accessible_models(uid, "unlink")
         }
         self.assertNotIn("ir.cron", unlinkable)
+        # Permissions of a group only count for the users of that group
+        both = {
+            r["model"]
+            for r in self.analyzer.get_user_accessible_models(
+                self.user_both.id, "unlink"
+            )
+        }
+        self.assertIn("res.partner.category", both)
 
     # ------------------------------------------------------------------
-    # Finding 3: company specific access
+    # Company specific access
     # ------------------------------------------------------------------
 
     def test_company_access_matrix_is_company_specific(self):
@@ -410,6 +489,12 @@ class TestSecurityAnalyzer(TransactionCase):
             [c["id"] for c in result["user_companies"]], self.main_company.ids
         )
         self.assertTrue(result["explanation"])
+        # Company related entries are access entries, with their kind
+        for rule in result["company_rules"]:
+            self.assertIn(rule["kind"], ("permission", "restriction"))
+            self.assertTrue(
+                "company_id" in rule["domain"] or "company_ids" in rule["domain"]
+            )
 
     # ------------------------------------------------------------------
     # Roles (optional dependency)
@@ -449,6 +534,10 @@ class TestSecurityAnalyzer(TransactionCase):
         wizard.action_analyze()
         result = json.loads(wizard.analysis_result)
         self.assertTrue(result["model_access"]["has_access"])
+        # ``has_access`` is a model method since Odoo 18: the field is named
+        # ``access_allowed`` so that it does not shadow it.
+        self.assertTrue(wizard.access_allowed)
+        self.assertTrue(callable(wizard.has_access))
         self.assertIn("security_analysis_summary", wizard.analysis_summary_html)
 
     def test_wizard_summary_escapes_html(self):

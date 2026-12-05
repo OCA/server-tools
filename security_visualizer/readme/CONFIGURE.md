@@ -18,7 +18,7 @@ The multi-company analysis feature works automatically if your Odoo instance use
 * **No additional configuration needed**
 * Analysis automatically detects models with `company_id` fields
 * Shows which companies each user belongs to
-* Identifies company-specific record rules
+* Identifies company-specific access entries
 
 ## Role-Based Access (Optional)
 

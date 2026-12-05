@@ -1,11 +1,9 @@
-/** @odoo-module **/
-
 /** Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {useState} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
+import {proxy} from "@odoo/owl";
 
 export const OPERATIONS = ["create", "read", "write", "unlink"];
 
@@ -50,7 +48,7 @@ export function getReasonLabels() {
  * @param {Function} onChange called after each effective change
  */
 export function useSelection(onChange) {
-    const state = useState({items: []});
+    const state = proxy({items: []});
     return {
         get items() {
             return state.items;
