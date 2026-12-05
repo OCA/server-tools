@@ -89,7 +89,7 @@ class SecurityAnalyzer(models.AbstractModel):
     def _clean_ids(self, ids):
         if not ids:
             return []
-        if not isinstance(ids, (list, tuple)) or not all(
+        if not isinstance(ids, list | tuple) or not all(
             isinstance(i, int) and not isinstance(i, bool) for i in ids
         ):
             raise UserError(_("Expected a list of record ids."))
@@ -365,17 +365,21 @@ class SecurityAnalyzer(models.AbstractModel):
                 allowed_company_ids=allowed_company_ids
             )
 
-            try:
-                record_as_user.check_access_rights(operation)
-            except AccessError as e:
+            # Odoo 18: ``has_access`` on an empty recordset only evaluates the
+            # model-level ACL, ``check_access`` then evaluates ACL and record
+            # rules on the record.
+            if not record_as_user.browse().has_access(operation):
                 return {
                     "has_access": False,
-                    "explanation": _("Model-level access denied: %s") % str(e),
+                    "explanation": _(
+                        "Model-level access denied for the '%s' operation."
+                    )
+                    % operation,
                     "error": "model_access_denied",
                 }
 
             try:
-                record_as_user.check_access_rule(operation)
+                record_as_user.check_access(operation)
             except AccessError as e:
                 return {
                     "has_access": False,

@@ -3,7 +3,7 @@
 License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <templates xml:space="preserve">
 
-    <t t-name="security_visualizer.Verdict" owl="1">
+    <t t-name="security_visualizer.Verdict">
         <t t-if="props.compact">
             <i
                 class="fa"

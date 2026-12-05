@@ -14,6 +14,12 @@ import {
 import {VERDICT_STYLES, Verdict, toVerdict} from "../verdict/verdict.esm";
 
 export class AccessMatrix extends Component {
+    static template = "security_visualizer.AccessMatrix";
+    static components = {Verdict};
+    static props = {
+        matrixData: {type: Object},
+    };
+
     get operations() {
         return OPERATIONS;
     }
@@ -23,7 +29,7 @@ export class AccessMatrix extends Component {
     }
 
     get operationLabels() {
-        return getOperationLabels(this.env._t);
+        return getOperationLabels();
     }
 
     /**
@@ -48,12 +54,6 @@ export class AccessMatrix extends Component {
     }
 
     cellTitle(cell) {
-        return getReasonLabels(this.env._t)[cell.reason] || "";
+        return getReasonLabels()[cell.reason] || "";
     }
 }
-
-AccessMatrix.template = "security_visualizer.AccessMatrix";
-AccessMatrix.components = {Verdict};
-AccessMatrix.props = {
-    matrixData: {type: Object},
-};

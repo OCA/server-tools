@@ -85,11 +85,11 @@ class TestSecurityAnalyzer(TransactionCase):
 
     def _engine_allows(self, user, model_name, operation):
         """Ground truth: what Odoo itself decides for the model-level access."""
-        return bool(
-            self.env[model_name]
-            .with_user(user)
-            .check_access_rights(operation, raise_exception=False)
-        )
+        try:
+            self.env[model_name].with_user(user).check_access(operation)
+        except AccessError:
+            return False
+        return True
 
     # ------------------------------------------------------------------
     # Finding 1: authorization of the public (RPC reachable) methods
