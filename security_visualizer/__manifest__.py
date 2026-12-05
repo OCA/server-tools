@@ -22,6 +22,9 @@
         "web.assets_backend": [
             "security_visualizer/static/src/**/*",
         ],
+        "web.assets_unit_tests": [
+            "security_visualizer/static/tests/**/*",
+        ],
     },
     "installable": True,
     "application": True,

@@ -1,4 +1,29 @@
 .o_security_visualizer_matrix {
+    // Many users: the table grows vertically, so it scrolls inside its own
+    // box and keeps its two header rows and its user column in view.
+    .o_security_visualizer_scroll {
+        max-height: 70vh;
+        overflow: auto;
+    }
+
+    thead th {
+        position: sticky;
+        z-index: 2;
+        background-color: #fff;
+    }
+
+    // First header row: model names. Its height is fixed so that the second
+    // row (operations) can stick right below it.
+    thead tr:first-child th {
+        top: 0;
+        height: 3.5rem;
+        vertical-align: middle;
+    }
+
+    thead tr:nth-child(2) th {
+        top: 3.5rem;
+    }
+
     .o_security_visualizer_sticky {
         position: sticky;
         left: 0;
@@ -7,10 +32,24 @@
         background-color: #fff;
     }
 
-    .o_security_visualizer_user {
+    // The top-left cell is sticky in both directions: keep it above the
+    // sticky user column and the sticky header rows.
+    .o_security_visualizer_corner {
+        top: 0;
+        z-index: 3;
+    }
+
+    .o_security_visualizer_user,
+    .o_security_visualizer_model {
         max-width: 200px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+
+    // Visual separation between two models: a thicker line before the first
+    // operation column of each model.
+    .o_security_visualizer_group_start {
+        border-left: 2px solid #adb5bd;
     }
 }

@@ -13,37 +13,45 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                 (C = Create, R = Read, W = Write, D = Delete)
             </div>
 
-            <div class="table-responsive">
+            <!-- One row per user, one column group per model: the operation
+                 columns are declared once per model, so adding a user only
+                 makes the table taller, never wider. -->
+            <div class="table-responsive o_security_visualizer_scroll">
                 <table class="table table-bordered table-sm">
                     <thead>
                         <tr>
                             <th
-                                class="o_security_visualizer_sticky bg-view"
+                                class="o_security_visualizer_sticky o_security_visualizer_corner bg-view"
                                 rowspan="2"
-                            >Model / User</th>
+                            >User / Model</th>
                             <t
-                                t-foreach="props.matrixData.users"
-                                t-as="user"
-                                t-key="user.id"
+                                t-foreach="props.matrixData.models"
+                                t-as="model"
+                                t-key="model.id"
                             >
                                 <th
-                                    class="text-center o_security_visualizer_user"
-                                    colspan="4"
-                                    t-att-title="user.login"
+                                    class="text-center o_security_visualizer_model o_security_visualizer_group_start"
+                                    t-att-colspan="operations.length"
+                                    t-att-title="model.model"
                                 >
-                                    <t t-esc="user.name" />
+                                    <strong><t t-esc="model.name" /></strong>
+                                    <br />
+                                    <small class="text-muted"><t
+                                            t-esc="model.model"
+                                        /></small>
                                 </th>
                             </t>
                         </tr>
                         <tr>
                             <t
-                                t-foreach="props.matrixData.users"
-                                t-as="user"
-                                t-key="user.id"
+                                t-foreach="props.matrixData.models"
+                                t-as="model"
+                                t-key="model.id"
                             >
                                 <t t-foreach="operations" t-as="op" t-key="op">
                                     <th
                                         class="text-center text-muted small"
+                                        t-att-class="{'o_security_visualizer_group_start': op_first}"
                                         t-att-title="operationLabels[op]"
                                     >
                                         <t t-esc="operationShortLabels[op]" />
@@ -54,25 +62,26 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                     </thead>
                     <tbody>
                         <t
-                            t-foreach="props.matrixData.models"
-                            t-as="model"
-                            t-key="model.id"
+                            t-foreach="props.matrixData.users"
+                            t-as="user"
+                            t-key="user.id"
                         >
-                            <tr>
-                                <td
-                                    class="o_security_visualizer_sticky bg-view"
-                                    t-att-title="model.model"
+                            <tr t-att-data-user-id="user.id">
+                                <th
+                                    scope="row"
+                                    class="o_security_visualizer_sticky o_security_visualizer_user bg-view fw-normal"
+                                    t-att-title="user.login"
                                 >
-                                    <strong><t t-esc="model.name" /></strong>
+                                    <strong><t t-esc="user.name" /></strong>
                                     <br />
                                     <small class="text-muted"><t
-                                            t-esc="model.model"
+                                            t-esc="user.login"
                                         /></small>
-                                </td>
+                                </th>
                                 <t
-                                    t-foreach="props.matrixData.users"
-                                    t-as="user"
-                                    t-key="user.id"
+                                    t-foreach="props.matrixData.models"
+                                    t-as="model"
+                                    t-key="model.id"
                                 >
                                     <t t-foreach="operations" t-as="op" t-key="op">
                                         <t
@@ -81,8 +90,10 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                         />
                                         <td
                                             class="text-center align-middle"
-                                            t-att-class="cellClass(cell)"
+                                            t-att-class="cellClass(cell) + (op_first ? ' o_security_visualizer_group_start' : '')"
                                             t-att-title="cellTitle(cell)"
+                                            t-att-data-model-id="model.id"
+                                            t-att-data-operation="op"
                                         >
                                             <Verdict
                                                 state="cellState(cell)"
