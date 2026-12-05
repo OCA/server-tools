@@ -5,12 +5,15 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 
     <t t-name="security_visualizer.RuleExplainer" owl="1">
         <div class="o_security_visualizer_explainer">
-
             <!-- Analysis Context Banner -->
             <div t-if="context.userName" class="alert alert-primary mb-3">
                 <strong>Analyzing:</strong>
-                User <strong><t t-esc="context.userName" /></strong>
-                on model <strong><t t-esc="context.modelName" /></strong>
+                User <strong>
+                <t t-esc="context.userName" />
+            </strong>
+                on model <strong>
+                <t t-esc="context.modelName" />
+            </strong>
             </div>
 
             <!-- Step 1: ACL -->
@@ -56,7 +59,9 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                     />
                                 </td>
                                 <td>
-                                    <small><t t-esc="details.explanation" /></small>
+                                    <small>
+                                        <t t-esc="details.explanation" />
+                                    </small>
                                     <div
                                         t-if="details.granting_groups and details.granting_groups.length"
                                         class="small text-success"
@@ -125,7 +130,9 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                 <div
                                     class="bg-light border-start border-3 border-primary p-2 mt-1 rounded"
                                 >
-                                    <div class="fw-bold"><t t-esc="rule.name" /></div>
+                                    <div class="fw-bold">
+                                        <t t-esc="rule.name" />
+                                    </div>
                                     <pre
                                         class="o_security_visualizer_domain bg-view border rounded p-2 mb-0 small"
                                         t-esc="formatDomain(rule.domain)"
@@ -215,7 +222,6 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                     </table>
                 </div>
             </StepCard>
-
         </div>
     </t>
 
