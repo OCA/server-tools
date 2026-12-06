@@ -45,7 +45,6 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                         <AutoComplete
                                             value="this.state.selectedUser.name"
                                             sources="this.userSources"
-                                            onSelect="(option) => this.onUserSelected(option)"
                                             placeholder="'Search users...'"
                                         />
                                     </div>
@@ -54,7 +53,6 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                         <AutoComplete
                                             value="this.state.selectedModel.label"
                                             sources="this.modelSources"
-                                            onSelect="(option) => this.onModelSelected(option)"
                                             placeholder="'Search models...'"
                                         />
                                     </div>
@@ -134,8 +132,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                         </div>
                                         <AutoComplete
                                             value="''"
-                                            sources="this.userSources"
-                                            onSelect="(option) => this.onMatrixUserSelected(option)"
+                                            sources="this.matrixUserSources"
                                             placeholder="'Search users...'"
                                             resetOnSelect="true"
                                         />
@@ -164,8 +161,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                         </div>
                                         <AutoComplete
                                             value="''"
-                                            sources="this.modelSources"
-                                            onSelect="(option) => this.onMatrixModelSelected(option)"
+                                            sources="this.matrixModelSources"
                                             placeholder="'Search models...'"
                                             resetOnSelect="true"
                                         />

@@ -65,13 +65,32 @@ export class SecurityVisualizer extends Component {
         this.userSources = [
             {
                 placeholder: _t("Loading..."),
-                options: this.searchUsers.bind(this),
+                options: (request) =>
+                    this.searchUsers(request, this.onUserSelected.bind(this)),
             },
         ];
+
         this.modelSources = [
             {
                 placeholder: _t("Loading..."),
-                options: this.searchModels.bind(this),
+                options: (request) =>
+                    this.searchModels(request, this.onModelSelected.bind(this)),
+            },
+        ];
+
+        this.matrixUserSources = [
+            {
+                placeholder: _t("Loading..."),
+                options: (request) =>
+                    this.searchUsers(request, this.onMatrixUserSelected.bind(this)),
+            },
+        ];
+
+        this.matrixModelSources = [
+            {
+                placeholder: _t("Loading..."),
+                options: (request) =>
+                    this.searchModels(request, this.onMatrixModelSelected.bind(this)),
             },
         ];
 
@@ -100,38 +119,52 @@ export class SecurityVisualizer extends Component {
         ];
     }
 
-    async searchUsers(request) {
+    async searchUsers(request, onSelect) {
         const results = await this.orm.call("res.users", "name_search", [], {
             name: request,
             limit: 8,
         });
+
         return this.withNoResult(
-            results.map(([id, name]) => ({
-                userId: id,
-                name,
-                label: name,
-            }))
+            results.map(([id, name]) => {
+                const option = {
+                    userId: id,
+                    name,
+                    label: name,
+                };
+                return {
+                    ...option,
+                    onSelect: () => onSelect(option),
+                };
+            })
         );
     }
 
-    async searchModels(request) {
-        // Search both on the label and on the technical name (sale.order)
+    async searchModels(request, onSelect) {
         const domain = request
             ? ["|", ["name", "ilike", request], ["model", "ilike", request]]
             : [];
+
         const models = await this.orm.searchRead(
             "ir.model",
             domain,
             ["name", "model"],
             {limit: 8, order: "name"}
         );
+
         return this.withNoResult(
-            models.map((model) => ({
-                modelId: model.id,
-                name: model.name,
-                technical: model.model,
-                label: `${model.name} (${model.model})`,
-            }))
+            models.map((model) => {
+                const option = {
+                    modelId: model.id,
+                    name: model.name,
+                    technical: model.model,
+                    label: `${model.name} (${model.model})`,
+                };
+                return {
+                    ...option,
+                    onSelect: () => onSelect(option),
+                };
+            })
         );
     }
 
