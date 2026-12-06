@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+
+    <t t-name="security_visualizer.SecurityVisualizer">
+        <div class="o_action">
+            <div class="o_content p-3">
+                <!-- Header with navigation tabs -->
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h2 class="mb-2">Security Visualizer</h2>
+                        <ul class="nav nav-tabs card-header-tabs">
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link"
+                                    href="#"
+                                    t-att-class="{active: this.state.currentView === 'analyzer'}"
+                                    t-on-click.prevent="() => this.switchView('analyzer')"
+                                >Analyzer</a>
+                            </li>
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link"
+                                    href="#"
+                                    t-att-class="{active: this.state.currentView === 'matrix'}"
+                                    t-on-click.prevent="() => this.switchView('matrix')"
+                                >Access Matrix</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Analyzer View (hidden via d-none, not destroyed) -->
+                <div t-att-class="{'d-none': this.state.currentView !== 'analyzer'}">
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Analysis Parameters</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">User:</label>
+                                        <AutoComplete
+                                            value="this.state.selectedUser.name"
+                                            sources="this.userSources"
+                                            placeholder="'Search users...'"
+                                        />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Model:</label>
+                                        <AutoComplete
+                                            value="this.state.selectedModel.label"
+                                            sources="this.modelSources"
+                                            placeholder="'Search models...'"
+                                        />
+                                    </div>
+                                    <div class="mb-0">
+                                        <label
+                                            class="form-label fw-bold"
+                                        >Record ID (optional):</label>
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            class="form-control"
+                                            placeholder="Leave empty for model-level analysis"
+                                            t-on-input="this.onRecordIdInput"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <t t-if="this.state.analysisResult">
+                                <div
+                                    t-att-class="{'opacity-50': this.state.isAnalyzing}"
+                                >
+                                    <RuleExplainer
+                                        analysisResult="this.state.analysisResult"
+                                    />
+                                </div>
+                            </t>
+                            <t t-elif="this.state.isAnalyzing">
+                                <div class="text-center mt-5">
+                                    <i
+                                        class="oi oi-spin oi-3x"
+                                        data-icon="progress_activity"
+                                    />
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="alert alert-info">
+                                    <i class="oi" data-icon="info" />
+                                    Select a user and a model to see a detailed CRUD security analysis. It is refreshed automatically when you change the selection.
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Access Matrix View (hidden via d-none, not destroyed) -->
+                <div t-att-class="{'d-none': this.state.currentView !== 'matrix'}">
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-header">
+                                    <h6 class="mb-0">
+                                        <i class="oi me-2" data-icon="filter_alt" />
+                                        Matrix Filters
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">
+                                            <i class="oi me-1" data-icon="group" />
+                                            Select Users to Compare
+                                        </label>
+                                        <div class="mb-1">
+                                            <TagsList
+                                                tags="this.matrixUserTags"
+                                                tagLimit="5"
+                                                t-slot-scope="tag"
+                                            >
+                                                <BadgeTag
+                                                    text="tag.text"
+                                                    color="tag.colorIndex"
+                                                    onDelete="tag.onDelete"
+                                                />
+                                            </TagsList>
+                                        </div>
+                                        <AutoComplete
+                                            value="''"
+                                            sources="this.matrixUserSources"
+                                            placeholder="'Search users...'"
+                                            resetOnSelect="true"
+                                        />
+                                    </div>
+
+                                    <div class="mb-0">
+                                        <label class="form-label fw-bold">
+                                            <i
+                                            class="oi me-1"
+                                            data-icon="deployed_code"
+                                        />
+                                            Select Models to Compare
+                                        </label>
+                                        <div class="mb-1">
+                                            <TagsList
+                                                tags="this.matrixModelTags"
+                                                tagLimit="5"
+                                                t-slot-scope="tag"
+                                            >
+                                                <BadgeTag
+                                                    text="tag.text"
+                                                    color="tag.colorIndex"
+                                                    onDelete="tag.onDelete"
+                                                />
+                                            </TagsList>
+                                        </div>
+                                        <AutoComplete
+                                            value="''"
+                                            sources="this.matrixModelSources"
+                                            placeholder="'Search models...'"
+                                            resetOnSelect="true"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <t t-if="this.state.matrixData">
+                                <div
+                                    t-att-class="{'opacity-50': this.state.isLoadingMatrix}"
+                                >
+                                    <AccessMatrix matrixData="this.state.matrixData" />
+                                </div>
+                            </t>
+                            <t t-elif="this.state.isLoadingMatrix">
+                                <div class="text-center mt-5">
+                                    <i
+                                        class="oi oi-spin oi-3x"
+                                        data-icon="progress_activity"
+                                    />
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <i
+                                            class="oi oi-3x text-muted mb-3"
+                                            data-icon="table_chart"
+                                        />
+                                        <h5>No users or models selected</h5>
+                                        <p class="text-muted mb-0">
+                                            Add at least one user and one model: the access matrix is generated automatically.
+                                        </p>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>
