@@ -7,8 +7,8 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
         <div class="o_security_visualizer_matrix">
             <div class="mb-2 text-muted">
                 <i class="oi me-1" data-icon="info" />
-                Showing <t t-out="props.matrixData.users.length" /> users x
-                <t t-out="props.matrixData.models.length" /> models
+                Showing <t t-out="this.props.matrixData.users.length" /> users x
+                <t t-out="this.props.matrixData.models.length" /> models
                 (C = Create, R = Read, W = Write, D = Delete)
             </div>
 
@@ -24,13 +24,13 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                 rowspan="2"
                             >User / Model</th>
                             <t
-                                t-foreach="props.matrixData.models"
+                                t-foreach="this.props.matrixData.models"
                                 t-as="model"
                                 t-key="model.id"
                             >
                                 <th
                                     class="text-center o_security_visualizer_model o_security_visualizer_group_start"
-                                    t-att-colspan="operations.length"
+                                    t-att-colspan="this.operations.length"
                                     t-att-title="model.model"
                                 >
                                     <strong>
@@ -45,17 +45,17 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                         </tr>
                         <tr>
                             <t
-                                t-foreach="props.matrixData.models"
+                                t-foreach="this.props.matrixData.models"
                                 t-as="model"
                                 t-key="model.id"
                             >
-                                <t t-foreach="operations" t-as="op" t-key="op">
+                                <t t-foreach="this.operations" t-as="op" t-key="op">
                                     <th
                                         class="text-center text-muted small"
                                         t-att-class="{'o_security_visualizer_group_start': op_first}"
-                                        t-att-title="operationLabels[op]"
+                                        t-att-title="this.operationLabels[op]"
                                     >
-                                        <t t-out="operationShortLabels[op]" />
+                                        <t t-out="this.operationShortLabels[op]" />
                                     </th>
                                 </t>
                             </t>
@@ -63,7 +63,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                     </thead>
                     <tbody>
                         <t
-                            t-foreach="props.matrixData.users"
+                            t-foreach="this.props.matrixData.users"
                             t-as="user"
                             t-key="user.id"
                         >
@@ -82,26 +82,26 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                     </small>
                                 </th>
                                 <t
-                                    t-foreach="props.matrixData.models"
+                                    t-foreach="this.props.matrixData.models"
                                     t-as="model"
                                     t-key="model.id"
                                 >
-                                    <t t-foreach="operations" t-as="op" t-key="op">
+                                    <t t-foreach="this.operations" t-as="op" t-key="op">
                                         <t
                                             t-set="cell"
-                                            t-value="getCellData(user.id, model.id, op)"
+                                            t-value="this.getCellData(user.id, model.id, op)"
                                         />
                                         <td
                                             class="text-center align-middle"
-                                            t-att-class="cellClass(cell) + (op_first ? ' o_security_visualizer_group_start' : '')"
-                                            t-att-title="cellTitle(cell)"
+                                            t-att-class="this.cellClass(cell) + (op_first ? ' o_security_visualizer_group_start' : '')"
+                                            t-att-title="this.cellTitle(cell)"
                                             t-att-data-model-id="model.id"
                                             t-att-data-operation="op"
                                         >
                                             <Verdict
-                                                state="cellState(cell)"
+                                                state="this.cellState(cell)"
                                                 compact="true"
-                                                title="cellTitle(cell)"
+                                                title="this.cellTitle(cell)"
                                             />
                                         </td>
                                     </t>

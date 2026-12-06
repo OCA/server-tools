@@ -15,7 +15,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                 <a
                                     class="nav-link"
                                     href="#"
-                                    t-att-class="{active: state.currentView === 'analyzer'}"
+                                    t-att-class="{active: this.state.currentView === 'analyzer'}"
                                     t-on-click.prevent="() => this.switchView('analyzer')"
                                 >Analyzer</a>
                             </li>
@@ -23,7 +23,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                 <a
                                     class="nav-link"
                                     href="#"
-                                    t-att-class="{active: state.currentView === 'matrix'}"
+                                    t-att-class="{active: this.state.currentView === 'matrix'}"
                                     t-on-click.prevent="() => this.switchView('matrix')"
                                 >Access Matrix</a>
                             </li>
@@ -32,7 +32,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                 </div>
 
                 <!-- Analyzer View (hidden via d-none, not destroyed) -->
-                <div t-att-class="{'d-none': state.currentView !== 'analyzer'}">
+                <div t-att-class="{'d-none': this.state.currentView !== 'analyzer'}">
                     <div class="row mt-3">
                         <div class="col-md-4">
                             <div class="card">
@@ -43,18 +43,18 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                     <div class="mb-3">
                                         <label class="form-label fw-bold">User:</label>
                                         <AutoComplete
-                                            value="state.selectedUser.name"
-                                            sources="userSources"
-                                            onSelect.bind="onUserSelected"
+                                            value="this.state.selectedUser.name"
+                                            sources="this.userSources"
+                                            onSelect="(option) => this.onUserSelected(option)"
                                             placeholder="'Search users...'"
                                         />
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label fw-bold">Model:</label>
                                         <AutoComplete
-                                            value="state.selectedModel.label"
-                                            sources="modelSources"
-                                            onSelect.bind="onModelSelected"
+                                            value="this.state.selectedModel.label"
+                                            sources="this.modelSources"
+                                            onSelect="(option) => this.onModelSelected(option)"
                                             placeholder="'Search models...'"
                                         />
                                     </div>
@@ -67,7 +67,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                             min="1"
                                             class="form-control"
                                             placeholder="Leave empty for model-level analysis"
-                                            t-on-input="onRecordIdInput"
+                                            t-on-input="this.onRecordIdInput"
                                         />
                                     </div>
                                 </div>
@@ -75,14 +75,16 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                         </div>
 
                         <div class="col-md-8">
-                            <t t-if="state.analysisResult">
-                                <div t-att-class="{'opacity-50': state.isAnalyzing}">
+                            <t t-if="this.state.analysisResult">
+                                <div
+                                    t-att-class="{'opacity-50': this.state.isAnalyzing}"
+                                >
                                     <RuleExplainer
-                                        analysisResult="state.analysisResult"
+                                        analysisResult="this.state.analysisResult"
                                     />
                                 </div>
                             </t>
-                            <t t-elif="state.isAnalyzing">
+                            <t t-elif="this.state.isAnalyzing">
                                 <div class="text-center mt-5">
                                     <i
                                         class="oi oi-spin oi-3x"
@@ -101,7 +103,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                 </div>
 
                 <!-- Access Matrix View (hidden via d-none, not destroyed) -->
-                <div t-att-class="{'d-none': state.currentView !== 'matrix'}">
+                <div t-att-class="{'d-none': this.state.currentView !== 'matrix'}">
                     <div class="row mt-3">
                         <div class="col-md-4">
                             <div class="card mb-3">
@@ -118,12 +120,22 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                             Select Users to Compare
                                         </label>
                                         <div class="mb-1">
-                                            <TagsList tags="matrixUserTags" />
+                                            <TagsList
+                                                tags="this.matrixUserTags"
+                                                tagLimit="5"
+                                                t-slot-scope="tag"
+                                            >
+                                                <BadgeTag
+                                                    text="tag.text"
+                                                    color="tag.colorIndex"
+                                                    onDelete="tag.onDelete"
+                                                />
+                                            </TagsList>
                                         </div>
                                         <AutoComplete
                                             value="''"
-                                            sources="userSources"
-                                            onSelect.bind="onMatrixUserSelected"
+                                            sources="this.userSources"
+                                            onSelect="(option) => this.onMatrixUserSelected(option)"
                                             placeholder="'Search users...'"
                                             resetOnSelect="true"
                                         />
@@ -138,12 +150,22 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                             Select Models to Compare
                                         </label>
                                         <div class="mb-1">
-                                            <TagsList tags="matrixModelTags" />
+                                            <TagsList
+                                                tags="this.matrixModelTags"
+                                                tagLimit="5"
+                                                t-slot-scope="tag"
+                                            >
+                                                <BadgeTag
+                                                    text="tag.text"
+                                                    color="tag.colorIndex"
+                                                    onDelete="tag.onDelete"
+                                                />
+                                            </TagsList>
                                         </div>
                                         <AutoComplete
                                             value="''"
-                                            sources="modelSources"
-                                            onSelect.bind="onMatrixModelSelected"
+                                            sources="this.modelSources"
+                                            onSelect="(option) => this.onMatrixModelSelected(option)"
                                             placeholder="'Search models...'"
                                             resetOnSelect="true"
                                         />
@@ -153,14 +175,14 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                         </div>
 
                         <div class="col-md-8">
-                            <t t-if="state.matrixData">
+                            <t t-if="this.state.matrixData">
                                 <div
-                                    t-att-class="{'opacity-50': state.isLoadingMatrix}"
+                                    t-att-class="{'opacity-50': this.state.isLoadingMatrix}"
                                 >
-                                    <AccessMatrix matrixData="state.matrixData" />
+                                    <AccessMatrix matrixData="this.state.matrixData" />
                                 </div>
                             </t>
-                            <t t-elif="state.isLoadingMatrix">
+                            <t t-elif="this.state.isLoadingMatrix">
                                 <div class="text-center mt-5">
                                     <i
                                         class="oi oi-spin oi-3x"

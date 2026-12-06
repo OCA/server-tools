@@ -2,7 +2,7 @@
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {Component, proxy, xml} from "@odoo/owl";
+import {Component, proxy, types as t, useProps, xml} from "@odoo/owl";
 import {
     advanceTime,
     animationFrame,
@@ -115,9 +115,10 @@ function expectedCells(userIds, modelIds, grants = GRANTS) {
  * observe how the table is patched.
  */
 class MatrixHost extends Component {
-    static template = xml`<AccessMatrix matrixData="state.data" />`;
+    static template = xml`<AccessMatrix matrixData="this.state.data" />`;
     static components = {AccessMatrix};
-    static props = {initialData: Object};
+
+    props = useProps({initialData: t.object()});
 
     setup() {
         this.state = proxy({data: this.props.initialData});

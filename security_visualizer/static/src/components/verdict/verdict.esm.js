@@ -2,7 +2,7 @@
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {Component} from "@odoo/owl";
+import {Component, types as t, useProps} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 
 /**
@@ -44,12 +44,13 @@ export function toVerdict(allowed) {
 
 export class Verdict extends Component {
     static template = "security_visualizer.Verdict";
-    static props = {
-        state: {type: String, validate: (state) => state in VERDICT_STYLES},
-        label: {type: String, optional: true},
-        title: {type: String, optional: true},
-        compact: {type: Boolean, optional: true},
-    };
+
+    props = useProps({
+        state: t.string(),
+        label: t.string().optional(),
+        title: t.string().optional(),
+        compact: t.boolean().optional(),
+    });
 
     get style() {
         return VERDICT_STYLES[this.props.state];

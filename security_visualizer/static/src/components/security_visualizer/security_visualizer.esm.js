@@ -2,17 +2,19 @@
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {Component, onWillStart, proxy} from "@odoo/owl";
+import {Component, onWillStart, proxy, usePlugin} from "@odoo/owl";
 import {OPERATIONS, useSelection} from "../../utils.esm";
 import {AccessMatrix} from "../access_matrix/access_matrix.esm";
 import {AutoComplete} from "@web/core/autocomplete/autocomplete";
+import {BadgeTag} from "@web/core/tags_list/badge_tag";
 import {KeepLast} from "@web/core/utils/concurrency";
+import {NotificationPlugin} from "@web/core/notifications/notification_plugin";
+import {ORM} from "@web/core/orm_plugin";
 import {RuleExplainer} from "../rule_explainer/rule_explainer.esm";
 import {TagsList} from "@web/core/tags_list/tags_list";
 import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
 import {useDebounced} from "@web/core/utils/timing";
-import {useService} from "@web/core/utils/hooks";
 import {user} from "@web/core/user";
 
 export class SecurityVisualizer extends Component {
@@ -20,14 +22,16 @@ export class SecurityVisualizer extends Component {
     static components = {
         AutoComplete,
         TagsList,
+        BadgeTag,
         RuleExplainer,
         AccessMatrix,
     };
 
-    setup() {
-        this.orm = useService("orm");
-        this.notification = useService("notification");
+    // Odoo 20: plugins replace the services
+    orm = usePlugin(ORM);
+    notification = usePlugin(NotificationPlugin);
 
+    setup() {
         // Only the answer of the latest request is kept, so that quickly
         // changing the filters can never display an outdated result.
         this.analysisKeepLast = new KeepLast();

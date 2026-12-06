@@ -6,13 +6,13 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
     <t t-name="security_visualizer.RuleExplainer">
         <div class="o_security_visualizer_explainer">
             <!-- Analysis Context Banner -->
-            <div t-if="context.userName" class="alert alert-primary mb-3">
+            <div t-if="this.context.userName" class="alert alert-primary mb-3">
                 <strong>Analyzing:</strong>
                 User <strong>
-                <t t-out="context.userName" />
+                <t t-out="this.context.userName" />
             </strong>
                 on model <strong>
-                <t t-out="context.modelName" />
+                <t t-out="this.context.modelName" />
             </strong>
             </div>
 
@@ -21,7 +21,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                 <t t-set-slot="title">Step 1: Model-Level Access (permissions)</t>
                 <t t-set-slot="badges">
                     <Verdict
-                        t-foreach="aclBadges"
+                        t-foreach="this.aclBadges"
                         t-as="badge"
                         t-key="badge.operation"
                         state="badge.state"
@@ -41,20 +41,20 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                         </thead>
                         <tbody>
                             <tr
-                                t-foreach="summaryTable"
+                                t-foreach="this.summaryTable"
                                 t-as="row"
                                 t-key="row.operation"
                             >
                                 <t
                                     t-set="details"
-                                    t-value="getOperationDetails(row.operation)"
+                                    t-value="this.getOperationDetails(row.operation)"
                                 />
                                 <td class="fw-bold">
                                     <t t-out="row.operation_display" />
                                 </td>
                                 <td class="text-center">
                                     <Verdict
-                                        state="toVerdict(row.allowed)"
+                                        state="this.toVerdict(row.allowed)"
                                         label="row.verdict"
                                     />
                                 </td>
@@ -69,7 +69,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                         <i class="oi me-1" data-icon="check" />
                                         <span>Granted by:</span>
                                         <t
-                                            t-out="formatEntries(details.granting_groups)"
+                                            t-out="this.formatEntries(details.granting_groups)"
                                         />
                                     </div>
                                     <div
@@ -79,7 +79,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                         <i class="oi me-1" data-icon="remove" />
                                         <span>Applies but does not grant:</span>
                                         <t
-                                            t-out="formatEntries(details.non_granting_groups)"
+                                            t-out="this.formatEntries(details.non_granting_groups)"
                                         />
                                     </div>
                                 </td>
@@ -88,13 +88,16 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                     </table>
                 </div>
 
-                <div t-if="crudSummary.additive_note" class="alert alert-info mb-2">
+                <div
+                    t-if="this.crudSummary.additive_note"
+                    class="alert alert-info mb-2"
+                >
                     <i class="oi me-1" data-icon="info" />
-                    <t t-out="crudSummary.additive_note" />
+                    <t t-out="this.crudSummary.additive_note" />
                 </div>
                 <div
                     class="small text-muted o_security_visualizer_logic"
-                    t-out="crudSummary.odoo_logic_explanation"
+                    t-out="this.crudSummary.odoo_logic_explanation"
                 />
             </StepCard>
 
@@ -103,15 +106,15 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                 <t t-set-slot="title">Step 2: Record-Level Conditions (ir.access)</t>
                 <t t-set-slot="badges">
                     <span class="badge bg-info">
-                        <t t-out="totalRecordRules" /> entry(ies)
+                        <t t-out="this.totalRecordRules" /> entry(ies)
                     </span>
                 </t>
 
-                <t t-foreach="operations" t-as="op" t-key="op">
-                    <t t-if="hasRulesForOp(op)">
-                        <t t-set="opRules" t-value="getRulesForOp(op)" />
+                <t t-foreach="this.operations" t-as="op" t-key="op">
+                    <t t-if="this.hasRulesForOp(op)">
+                        <t t-set="opRules" t-value="this.getRulesForOp(op)" />
                         <h6 class="mt-3 mb-2 border-bottom pb-1">
-                            <t t-out="operationLabels[op]" />
+                            <t t-out="this.operationLabels[op]" />
                         </h6>
 
                         <div
@@ -135,7 +138,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                     </div>
                                     <pre
                                         class="o_security_visualizer_domain bg-view border rounded p-2 mb-0 small"
-                                        t-out="formatDomain(rule.domain)"
+                                        t-out="this.formatDomain(rule.domain)"
                                     />
                                 </div>
                             </t>
@@ -165,7 +168,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                                     </div>
                                     <pre
                                         class="o_security_visualizer_domain bg-view border rounded p-2 mb-0 small"
-                                        t-out="formatDomain(rule.domain)"
+                                        t-out="this.formatDomain(rule.domain)"
                                     />
                                 </div>
                             </t>
@@ -173,18 +176,18 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                     </t>
                 </t>
 
-                <div t-if="totalRecordRules === 0" class="alert alert-info mb-0">
+                <div t-if="this.totalRecordRules === 0" class="alert alert-info mb-0">
                     <i class="oi me-1" data-icon="info" />
                     No permission or restriction applies to this model and operation.
                 </div>
             </StepCard>
 
             <!-- Step 3: Simulation (only when a record ID was provided) -->
-            <StepCard t-if="simulations" icon="'science'" open="true">
+            <StepCard t-if="this.simulations" icon="'science'" open="true">
                 <t t-set-slot="title">Step 3: Record Simulation</t>
                 <t t-set-slot="badges">
                     <Verdict
-                        t-foreach="simulationBadges"
+                        t-foreach="this.simulationBadges"
                         t-as="badge"
                         t-key="badge.operation"
                         state="badge.state"
@@ -203,18 +206,18 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
                             </tr>
                         </thead>
                         <tbody>
-                            <t t-foreach="operations" t-as="op" t-key="op">
-                                <tr t-if="simulations[op]">
+                            <t t-foreach="this.operations" t-as="op" t-key="op">
+                                <tr t-if="this.simulations[op]">
                                     <td class="fw-bold">
-                                        <t t-out="operationLabels[op]" />
+                                        <t t-out="this.operationLabels[op]" />
                                     </td>
                                     <td class="text-center">
                                         <Verdict
-                                            state="toVerdict(simulations[op].has_access)"
+                                            state="this.toVerdict(this.simulations[op].has_access)"
                                         />
                                     </td>
                                     <td>
-                                        <t t-out="simulations[op].explanation" />
+                                        <t t-out="this.simulations[op].explanation" />
                                     </td>
                                 </tr>
                             </t>

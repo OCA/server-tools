@@ -2,7 +2,7 @@
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
-import {Component, proxy} from "@odoo/owl";
+import {Component, proxy, types as t, useProps} from "@odoo/owl";
 
 /**
  * Collapsible card with a ``title`` slot, an optional ``badges`` slot always
@@ -10,21 +10,14 @@ import {Component, proxy} from "@odoo/owl";
  */
 export class StepCard extends Component {
     static template = "security_visualizer.StepCard";
-    static props = {
-        icon: {type: String, optional: true},
-        open: {type: Boolean, optional: true},
-        slots: {
-            type: Object,
-            shape: {
-                default: Object,
-                title: Object,
-                badges: {type: Object, optional: true},
-            },
-        },
-    };
-    static defaultProps = {
-        open: false,
-    };
+
+    // ``slots`` is declared because the template checks whether the optional
+    // ``badges`` slot was given.
+    props = useProps({
+        icon: t.string().optional(),
+        open: t.boolean().optional(false),
+        slots: t.object(),
+    });
 
     setup() {
         this.state = proxy({open: this.props.open});

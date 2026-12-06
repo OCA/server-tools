@@ -2,6 +2,7 @@
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
+import {Component, types as t, useProps} from "@odoo/owl";
 import {
     OPERATIONS,
     OPERATION_SHORT_LABELS,
@@ -9,14 +10,14 @@ import {
     getReasonLabels,
 } from "../../utils.esm";
 import {VERDICT_STYLES, Verdict, toVerdict} from "../verdict/verdict.esm";
-import {Component} from "@odoo/owl";
 
 export class AccessMatrix extends Component {
     static template = "security_visualizer.AccessMatrix";
     static components = {Verdict};
-    static props = {
-        matrixData: {type: Object},
-    };
+
+    props = useProps({
+        matrixData: t.object(),
+    });
 
     get operations() {
         return OPERATIONS;

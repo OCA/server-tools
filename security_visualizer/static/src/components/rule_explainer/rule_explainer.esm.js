@@ -2,18 +2,19 @@
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
  */
 
+import {Component, types as t, useProps} from "@odoo/owl";
 import {OPERATIONS, OPERATION_SHORT_LABELS, getOperationLabels} from "../../utils.esm";
 import {Verdict, toVerdict} from "../verdict/verdict.esm";
-import {Component} from "@odoo/owl";
 import {StepCard} from "../step_card/step_card.esm";
 import {_t} from "@web/core/l10n/translation";
 
 export class RuleExplainer extends Component {
     static template = "security_visualizer.RuleExplainer";
     static components = {StepCard, Verdict};
-    static props = {
-        analysisResult: {type: Object},
-    };
+
+    props = useProps({
+        analysisResult: t.object(),
+    });
 
     formatDomain(domain) {
         if (!domain) {
