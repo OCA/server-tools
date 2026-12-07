@@ -77,6 +77,21 @@ class TestTrackingManager(TransactionCase):
         self.partner.image_1920 = PNG
         self.flush_tracking()
 
+    def test_new_untrackable_field_not_tracked(self):
+        self.partner_model.automatic_custom_tracking = True
+        new_fields = self.env["ir.model.fields"].create(
+            [
+                {
+                    "name": f"x_{ttype}",
+                    "ttype": ttype,
+                    "model_id": self.partner_model.id,
+                    "state": "manual",
+                }
+                for ttype in ("binary", "char")
+            ]
+        )
+        self.assertEqual(new_fields.mapped("custom_tracking"), [False, True])
+
     def test_untrackable_type_tracked_by_hand(self):
         self._get_fields(["image_1920"]).custom_tracking = True
         self.partner.image_1920 = PNG

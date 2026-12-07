@@ -38,7 +38,9 @@ class IrModelFields(models.Model):
         for record in self:
             if record.model_id.automatic_custom_tracking:
                 domain = literal_eval(record.model_id.automatic_custom_tracking_domain)
-                record.custom_tracking = bool(record.filtered_domain(domain))
+                record.custom_tracking = record.trackable and bool(
+                    record.filtered_domain(domain)
+                )
             else:
                 record.custom_tracking = record.native_tracking
 
