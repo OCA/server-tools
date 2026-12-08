@@ -195,7 +195,6 @@ class RestrictFieldAccessMixin(models.AbstractModel):
 
         Implementations may mutate list domains in place for backward
         compatibility, or return a new domain object/list."""
-        pass
 
     @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
