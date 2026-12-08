@@ -5,6 +5,7 @@
 
 import logging
 import re
+import sys
 
 from odoo import http
 from odoo.http import router
@@ -28,3 +29,9 @@ if config.get("proxy_mode") and "dbfilter_from_header" in config.get(
     _logger = logging.getLogger(__name__)
     _logger.info("monkey patching http.router.db_filter")
     router.db_filter = db_filter
+    # Since Odoo 20, some modules bind the function at import time
+    # (``from odoo.http.router import db_filter``, e.g. web.controllers.session)
+    # and are loaded before this server wide module: patch them as well.
+    for module in list(sys.modules.values()):
+        if getattr(module, "__dict__", {}).get("db_filter") is db_filter_org:
+            module.db_filter = db_filter
