@@ -9,6 +9,8 @@ from odoo.api import SUPERUSER_ID
 from odoo.exceptions import AccessError
 from odoo.fields import Domain
 
+_logger = logging.getLogger(__name__)
+
 
 class RestrictFieldAccessMixin(models.AbstractModel):
     """Mixin to restrict access to fields on record level"""
@@ -98,7 +100,7 @@ class RestrictFieldAccessMixin(models.AbstractModel):
                 if fname not in self._fields:
                     continue
                 if not rec._restrict_field_access_is_field_accessible(fname):
-                    logging.warning(
+                    _logger.warning(
                         "User %s accessed field %s of record %s[%s] which should be "
                         "restricted",
                         self.env.user.id,
