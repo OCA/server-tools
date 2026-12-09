@@ -205,8 +205,9 @@ class BaseExceptionMethod(models.AbstractModel):
         cannot see them, like the ``ignore_exception`` set by the exception
         wizard. Extend it when an override reads other fields.
         """
+        field = self._fields["ignore_exception"]
         for record, current in zip(records_new_env, self, strict=True):
-            record._cache["ignore_exception"] = current.ignore_exception
+            field._update_cache(record, current.ignore_exception)
 
     def _must_raise_exception_after_detection(self):
         main_records = self._get_main_records()
