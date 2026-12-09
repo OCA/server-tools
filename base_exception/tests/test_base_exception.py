@@ -215,6 +215,30 @@ class TestBaseException(TransactionCase):
             self.assertNotEqual(self.po.state, "purchase")
             self.assertNotEqual(self.po.with_env(new_env).state, "purchase")
 
+    def _detect_exceptions_environment_kwargs(self, po):
+        """Run detect_exceptions and return the kwargs used to build the new env."""
+        with patch(
+            "odoo.addons.base_exception.models.base_exception_method.Environment",
+            return_value=self.env,
+        ) as mocked_env:
+            with self.assertRaises(BaseExceptionError):
+                po.detect_exceptions()
+        mocked_env.assert_called_once()
+        return mocked_env.call_args.kwargs
+
+    def test_detect_exceptions_keeps_su(self):
+        """The environment bound to the second cursor keeps the caller's su."""
+        # e.g. portal/public flows that run in sudo mode
+        kwargs = self._detect_exceptions_environment_kwargs(self.po.sudo())
+        self.assertTrue(kwargs.get("su"))
+
+    def test_detect_exceptions_without_su(self):
+        """A non-sudo caller does not get elevated rights on the second cursor."""
+        po = self.po.with_user(self.env.ref("base.user_admin"))
+        self.assertFalse(po.env.su)
+        kwargs = self._detect_exceptions_environment_kwargs(po)
+        self.assertFalse(kwargs.get("su"))
+
     @patch_base_exception_method_env
     def test_no_rollback_context(self):
         po = self.po.with_context(
