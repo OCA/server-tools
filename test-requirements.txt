@@ -1,0 +1,1 @@
+odoo-addon-auditlog @ git+https://github.com/OCA/server-tools.git@refs/pull/3771/head#subdirectory=auditlog

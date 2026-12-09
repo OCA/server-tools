@@ -5,14 +5,15 @@ from odoo.addons.auditlog.tests.common import AuditLogRuleCommon
 
 @tagged("post_install", "-at_install")
 class TestAccountAuditlog(AuditLogRuleCommon):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.account_model_id = cls.env.ref("account.model_account_account").id
-        cls.rule = cls.create_rule(
+    def setUp(self):
+        # Subscribe the rule here, not in setUpClass: patched methods are
+        # reverted after each test (see AuditLogRuleCommon).
+        super().setUp()
+        self.account_model_id = self.env.ref("account.model_account_account").id
+        self.rule = self.create_rule(
             {
                 "name": "Account Audit Rule",
-                "model_id": cls.account_model_id,
+                "model_id": self.account_model_id,
                 "log_create": True,
                 "log_write": True,
                 "log_read": True,
@@ -20,7 +21,7 @@ class TestAccountAuditlog(AuditLogRuleCommon):
                 "log_type": "full",
             }
         )
-        cls.rule.set_to_confirmed()
+        self.rule.set_to_confirmed()
 
     def test_write_code_reentrancy(self):
         """This test verifies the infinite recursion scenario
