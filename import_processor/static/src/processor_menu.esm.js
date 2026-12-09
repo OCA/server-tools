@@ -1,5 +1,6 @@
 import {Component} from "@odoo/owl";
 import {DropdownItem} from "@web/core/dropdown/dropdown_item";
+import { exprToBoolean } from "@web/core/utils/strings";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
 import {_t} from "@web/core/l10n/translation";
@@ -49,8 +50,8 @@ export const importerItem = {
             !isSmall &&
             config.actionType === "ir.actions.act_window" &&
             ["kanban", "list"].includes(config.viewType) &&
-            Boolean(JSON.parse(config.viewArch.getAttribute("import") || "1")) &&
-            Boolean(JSON.parse(config.viewArch.getAttribute("create") || "1"))
+            exprToBoolean(config.viewArch.getAttribute("import"), true) &&
+            exprToBoolean(config.viewArch.getAttribute("create"), true)
         );
     },
 };
