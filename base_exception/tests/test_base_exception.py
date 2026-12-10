@@ -317,8 +317,7 @@ class TestBaseException(TransactionCase):
         for callback in callbacks:
             postrollback.remove(callback)
         # Once rolled back, a new transaction writes them again.
-        self.registry.enter_test_mode(self.cr)
-        self.addCleanup(self.registry.leave_test_mode)
+        self.registry_enter_test_mode()
         callbacks[0]()
         self.po.invalidate_recordset()
         self.assertEqual(self.po.exception_ids, self.exception_rule)
@@ -328,8 +327,7 @@ class TestBaseException(TransactionCase):
         self.env.flush_all()
         # Not flushed yet: the second cursor reads False from the database.
         self.po.ignore_exception = True
-        self.registry.enter_test_mode(self.cr)
-        self.addCleanup(self.registry.leave_test_mode)
+        self.registry_enter_test_mode()
         with (
             self.registry.cursor() as new_cr,
             patch.object(type(self.po), "_get_exceptions", return_value=([], {}, {})),
