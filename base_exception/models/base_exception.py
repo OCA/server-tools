@@ -65,17 +65,22 @@ class BaseExceptionModel(models.AbstractModel):
             else:
                 rec.exceptions_summary = False
 
+    def _must_popup_exception(self):
+        """Hook to redefine if the exception pop up must be shown"""
+        return False
+
+    def action_popup_exceptions(self):
+        if self._must_popup_exception():
+            return self._popup_exceptions()
+        return {"type": "ir.actions.client", "tag": "soft_reload"}
+
     def _popup_exceptions(self):
         """This method is used to show the popup action view.
         Used in several dependent modules."""
-        record = self._get_popup_action()
-        action = record.sudo().read()[0]
-        action = {
-            field: value
-            for field, value in action.items()
-            if field in record._get_readable_fields()
-        }
-        action.update(
+        # TODO: When migrating, use _for_xml_id instead of this
+        action = self._get_popup_action()
+        action_dict = action.sudo()._get_action_dict()
+        action_dict.update(
             {
                 "context": {
                     "active_id": self.ids[0],
@@ -84,7 +89,7 @@ class BaseExceptionModel(models.AbstractModel):
                 }
             }
         )
-        return action
+        return action_dict
 
     @api.model
     def _get_popup_action(self):
@@ -112,7 +117,17 @@ class BaseExceptionModel(models.AbstractModel):
         """
         if not self.env.context.get("check_exception", True):  # pragma: no cover
             return True
-        exception_ids = self.detect_exceptions()
+        # The constraint runs after the records were written: a second cursor
+        # would wait forever on their row lock, and the ValidationError below
+        # already rolls back the ongoing transaction.
+        main_records = self._get_main_records()
+        no_rollback = dict(self.env.context.get("base_exception_no_rollback") or {})
+        no_rollback[main_records._name] = list(
+            set(no_rollback.get(main_records._name, ())) | set(main_records.ids)
+        )
+        exception_ids = self.with_context(
+            base_exception_no_rollback=no_rollback
+        ).detect_exceptions()
         if exception_ids and self.env.context.get("raise_exception", True):
             exceptions = self.env["exception.rule"].browse(exception_ids)
             raise ValidationError("\n".join(exceptions.mapped("name")))
