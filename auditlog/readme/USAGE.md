@@ -13,6 +13,9 @@ Get the details:
 
 ![image](../static/description/log.png)
 
+Binary fields (files, images) are logged with their size instead of their
+content.
+
 A scheduled action exists to delete logs older than 6 months (180 days)
 periodically but is not enabled by default. To activate it and/or
 change the delay, go to the Configuration / Technical / Automation /
