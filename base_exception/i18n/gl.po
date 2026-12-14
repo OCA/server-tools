@@ -9,57 +9,67 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-05-01 10:38+0000\n"
-"PO-Revision-Date: 2017-05-01 10:38+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 18:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "<code>self</code>: Record on which the rule is evaluated."
-msgstr ""
+msgstr "<code>self</code>: Rexistro sobre o que se avalía a regra."
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__model
+#, fuzzy
 msgid "Apply on"
-msgstr ""
+msgstr "Aplicar en"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "As well as all the libraries provided in safe_eval."
-msgstr ""
+msgstr "Ademais de todas as bibliotecas proporcionadas en safe_eval."
 
 #. module: base_exception
 #: model:ir.model.fields.selection,name:base_exception.selection__exception_rule__exception_type__by_domain
+#, fuzzy
 msgid "By domain"
-msgstr ""
+msgstr "Por dominio"
 
 #. module: base_exception
 #: model:ir.model.fields.selection,name:base_exception.selection__exception_rule__exception_type__by_method
+#, fuzzy
 msgid "By method"
-msgstr ""
+msgstr "Por método"
 
 #. module: base_exception
 #: model:ir.model.fields.selection,name:base_exception.selection__exception_rule__exception_type__by_py_code
+#, fuzzy
 msgid "By python code"
-msgstr ""
+msgstr "Por código de Python"
 
 #. module: base_exception
 #: model:ir.model.fields,help:base_exception.field_exception_rule__exception_type
+#, fuzzy
 msgid ""
 "By python code: allow to define any arbitrary check\n"
 "By domain: limited to a selection by an odoo domain:\n"
@@ -67,11 +77,17 @@ msgid ""
 "with several records\n"
 "By method: allow to select an existing check method"
 msgstr ""
+"Por código python: permite definir calquera comprobación arbitraria\n"
+"Por dominio: limitado a unha selección por un dominio odoo:\n"
+"           o rendemento pode ser mellor cando as excepcións se avalían con "
+"varios rexistros\n"
+"Por método: permite seleccionar un método de comprobación existente"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_confirm
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__create_uid
@@ -90,29 +106,38 @@ msgstr "Descrición"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__domain
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "Dominio"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid ""
 "Enter Python code here. Help about Python expression is available in the "
 "help tab of this document."
 msgstr ""
+"Introduza código Python aquí. Axuda dispoñible sobre expresións Python na "
+"pestana de axuda deste documento."
 
 #. module: base_exception
 #. odoo-python
 #: code:addons/base_exception/models/base_exception_method.py:0
+#, fuzzy
 msgid ""
 "Error when evaluating the exception.rule rule:\n"
 " %(rule_name)s \n"
 "(%(error)s)"
 msgstr ""
+"Erro ao avaliar a regra de exception.rule:\n"
+" %(rule_name)s \n"
+"(%(error)s)"
 
 #. module: base_exception
 #: model:ir.model,name:base_exception.model_base_exception
@@ -122,49 +147,58 @@ msgstr "Descrición"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__name
+#, fuzzy
 msgid "Exception Name"
-msgstr ""
+msgstr "Nome da excepción"
 
 #. module: base_exception
 #: model:ir.model,name:base_exception.model_exception_rule
+#, fuzzy
 msgid "Exception Rule"
-msgstr ""
+msgstr "Regra de excepción"
 
 #. module: base_exception
 #: model:ir.model,name:base_exception.model_exception_rule_confirm
+#, fuzzy
 msgid "Exception Rule Confirm Wizard"
-msgstr ""
+msgstr "Asistente para confirmar a regra de excepción"
 
 #. module: base_exception
 #: model:ir.model,name:base_exception.model_base_exception_method
+#, fuzzy
 msgid "Exception Rule Methods"
-msgstr ""
+msgstr "Métodos da regra de excepción"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "Exception Rule Setup"
-msgstr ""
+msgstr "Configuración da regra de excepción"
 
 #. module: base_exception
 #: model:ir.actions.act_window,name:base_exception.action_exception_rule_list
 #: model:ir.ui.menu,name:base_exception.menu_action_exception
+#, fuzzy
 msgid "Exception Rules"
-msgstr ""
+msgstr "Regras de excepción"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__exception_type
+#, fuzzy
 msgid "Exception Type"
-msgstr ""
+msgstr "Tipo de excepción"
 
 #. module: base_exception
 #: model:res.groups,name:base_exception.group_exception_rule_manager
+#, fuzzy
 msgid "Exception manager"
-msgstr ""
+msgstr "Xestor de excepción"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__exception_ids
+#, fuzzy
 msgid "Exceptions"
-msgstr ""
+msgstr "Excepcións"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__exceptions_summary
@@ -174,23 +208,27 @@ msgstr "Descrición"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__exception_ids
+#, fuzzy
 msgid "Exceptions to resolve"
-msgstr ""
+msgstr "Excepcións por resolver"
 
 #. module: base_exception
 #: model:ir.model.fields,help:base_exception.field_exception_rule__sequence
+#, fuzzy
 msgid "Gives the sequence order when applying the test"
-msgstr ""
+msgstr "Dá a orde de secuencia ao aplicar a proba"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "Help"
-msgstr ""
+msgstr "Axuda"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "Help with Python expressions"
-msgstr ""
+msgstr "Axuda con expresións Python"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__id
@@ -200,13 +238,15 @@ msgstr "ID"
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__ignore_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__ignore
+#, fuzzy
 msgid "Ignore Exceptions"
-msgstr ""
+msgstr "Ignorar excepcións"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__is_blocking
+#, fuzzy
 msgid "Is Blocking"
-msgstr ""
+msgstr "Está bloqueando"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__write_uid
@@ -220,42 +260,51 @@ msgstr "Última actualización en"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__main_exception_id
+#, fuzzy
 msgid "Main Exception"
-msgstr ""
+msgstr "Excepción principal"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__method
+#, fuzzy
 msgid "Method"
-msgstr ""
+msgstr "Método"
 
 #. module: base_exception
 #. odoo-python
 #: code:addons/base_exception/wizard/base_exception_confirm.py:0
+#, fuzzy
 msgid "Only 1 ID accepted, got %r."
-msgstr ""
+msgstr "Só 1 ID aceptado, obtivéronse %r."
 
 #. module: base_exception
 #: model:ir.actions.act_window,name:base_exception.action_exception_rule_confirm
+#, fuzzy
 msgid "Outstanding exceptions to manage"
-msgstr ""
+msgstr "Excepcións pendentes de xestión"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_confirm
+#, fuzzy
 msgid "Outstanding exceptions to manager"
-msgstr ""
+msgstr "Excepcións pendentes de xestionar"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__code
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "Python Code"
-msgstr ""
+msgstr "Código Python"
 
 #. module: base_exception
 #: model:ir.model.fields,help:base_exception.field_exception_rule__code
+#, fuzzy
 msgid ""
 "Python code executed to check if the exception apply or not. Use failed = "
 "True to block the exception"
 msgstr ""
+"Código de Python executado para verificar se a excepción se aplica ou non. "
+"Utilice failed = True para bloquear a excepción"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__related_model_id
@@ -265,47 +314,59 @@ msgstr "Creado en"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: base_exception
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__smart_search
 #: model:ir.model.fields,field_description:base_exception.field_base_exception_method__smart_search
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__smart_search
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: base_exception
 #. odoo-python
 #: code:addons/base_exception/models/base_exception.py:0
+#, fuzzy
 msgid "The exceptions can not be ignored, because some of them are blocking."
 msgstr ""
+"As excepcións non se poden ignorar, porque algunhas delas están bloqueando."
 
 #. module: base_exception
 #. odoo-python
 #: code:addons/base_exception/models/exception_rule.py:0
+#, fuzzy
 msgid ""
 "There is a problem of configuration, python code, domain or method is "
 "missing to match the exception type."
 msgstr ""
+"Hai un problema de configuración: falta código python, dominio ou método "
+"para que coincida co tipo de excepción."
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid "To block the exception use: <code>failed = True</code>"
-msgstr ""
+msgstr "Para bloquear a excepción utilice: <code>failed = True</code>"
 
 #. module: base_exception
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
+#, fuzzy
 msgid ""
 "Various fields may use Python code or Python expressions. The following "
 "variables can be used:"
 msgstr ""
+"Varios campos poden usar código Python ou expresións Python. Pódense usar as "
+"seguintes variables:"
 
 #. module: base_exception
 #: model:ir.model.fields,help:base_exception.field_exception_rule__is_blocking
+#, fuzzy
 msgid "When checked the exception can not be ignored"
-msgstr ""
+msgstr "Cando está marcada, a excepción non se pode ignorar"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Última modificación"
