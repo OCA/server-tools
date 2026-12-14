@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 8.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-10-26 03:03+0000\n"
-"PO-Revision-Date: 2026-05-23 04:18+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -18,97 +18,114 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_form
+#, fuzzy
 msgid ""
 "# `vals` is the dictionary to be passed to create/write, and you have access "
 "to `env`, `_id`, `remote`"
 msgstr ""
+"# `vals` é o dicionario que se pasa a create/write, e ten acceso a `env`, "
+"`_id`, `remote`"
 
 #. module: base_import_odoo
 #: model:ir.model,name:base_import_odoo.model_import_odoo_database_field
+#, fuzzy
 msgid "A field mapping for records in the remote database"
 msgstr ""
+"Unha correspondencia de campos para os rexistros da base de datos remota"
 
 #. module: base_import_odoo
 #: model:ir.model,name:base_import_odoo.model_import_odoo_database_model
+#, fuzzy
 msgid "A model to import from a remote database"
-msgstr ""
+msgstr "Un modelo para importar desde unha base de datos remota"
 
 #. module: base_import_odoo
 #: model:ir.model,name:base_import_odoo.model_import_odoo_database
+#, fuzzy
 msgid "An Odoo database to import"
-msgstr ""
+msgstr "Unha base de datos de Odoo que importar"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__assigned_attachment_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__assigned_attachment_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__assigned_attachment_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: base_import_odoo
 #: model:ir.model.fields.selection,name:base_import_odoo.selection__import_odoo_database_field__mapping_type__by_field
+#, fuzzy
 msgid "Based on equal fields"
-msgstr ""
+msgstr "Baseado en campos iguais"
 
 #. module: base_import_odoo
 #: model:ir.model.fields.selection,name:base_import_odoo.selection__import_odoo_database_field__mapping_type__by_reference
+#, fuzzy
 msgid "By reference"
-msgstr ""
+msgstr "Por referencia"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database__ssl_bypass
+#, fuzzy
 msgid "Bypass SSL certificate check"
-msgstr ""
+msgstr "Omitir a comprobación do certificado SSL"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__changeset_change_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__changeset_change_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__changeset_change_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__changeset_change_ids
+#, fuzzy
 msgid "Changeset Changes"
-msgstr ""
+msgstr "Cambios do conxunto de cambios"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__changeset_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__changeset_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__changeset_ids
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__changeset_ids
+#, fuzzy
 msgid "Changesets"
-msgstr ""
+msgstr "Conxuntos de cambios"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_model__extra_fields
+#, fuzzy
 msgid "Comma-separated list of extra fields to query for"
-msgstr ""
+msgstr "Lista de campos adicionais que consultar, separados por comas"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__count_changesets
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__count_changesets
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__count_changesets
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__count_changesets
+#, fuzzy
 msgid "Count Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__count_pending_changeset_changes
+#, fuzzy
 msgid "Count Pending Changeset Changes"
-msgstr ""
+msgstr "Contar os cambios pendentes do conxunto de cambios"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__count_pending_changesets
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__count_pending_changesets
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__count_pending_changesets
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__count_pending_changesets
+#, fuzzy
 msgid "Count Pending Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios pendentes"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__create_uid
@@ -126,8 +143,9 @@ msgstr "Creado en"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__cronjob_running
+#, fuzzy
 msgid "Cronjob Running"
-msgstr ""
+msgstr "Traballo cron en execución"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__database
@@ -138,8 +156,9 @@ msgstr "Base de datos"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__defaults
+#, fuzzy
 msgid "Defaults"
-msgstr ""
+msgstr "Valores predeterminados"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__display_name
@@ -155,13 +174,15 @@ msgstr "Dominio"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__duplicates
+#, fuzzy
 msgid "Duplicate handling"
-msgstr ""
+msgstr "Xestión de duplicados"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__extra_fields
+#, fuzzy
 msgid "Extra Fields"
-msgstr ""
+msgstr "Campos adicionais"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__field_ids
@@ -170,8 +191,9 @@ msgstr "Campo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__import_field_mappings
+#, fuzzy
 msgid "Field mappings"
-msgstr ""
+msgstr "Mapeos de campos"
 
 #. module: base_import_odoo
 #: model:ir.model.fields.selection,name:base_import_odoo.selection__import_odoo_database_field__mapping_type__fixed
@@ -180,8 +202,9 @@ msgstr "Fixo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__import_database_id
+#, fuzzy
 msgid "From remote database"
-msgstr ""
+msgstr "Da base de datos remota"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__id
@@ -192,53 +215,66 @@ msgstr "ID"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__id_field_id
+#, fuzzy
 msgid "ID field"
-msgstr ""
+msgstr "Campo ID"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_field__field_ids
+#, fuzzy
 msgid "If set, the mapping is only effective when setting said field"
-msgstr ""
+msgstr "Se está definido, a asignación só é efectiva ao definir ese campo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_field__local_id
+#, fuzzy
 msgid ""
 "If you leave this empty, a new record will be created in the local database "
 "when this field is set on the remote database"
 msgstr ""
+"Se deixa isto baleiro, crearase un novo rexistro na base de datos local "
+"cando este campo se defina na base de datos remota"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_field__remote_id
+#, fuzzy
 msgid ""
 "If you leave this empty, every (set) field value will be mapped to the local "
 "ID"
 msgstr ""
+"Se deixa isto baleiro, todos os valores de campo (definidos) asignaranse ao "
+"ID local"
 
 #. module: base_import_odoo
 #: model:ir.actions.act_window,name:base_import_odoo.action_import_odoo_database
 #: model:ir.ui.menu,name:base_import_odoo.menu_import_odoo_database
+#, fuzzy
 msgid "Import configurations"
-msgstr ""
+msgstr "Configuracións de importación"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__cronjob_id
+#, fuzzy
 msgid "Import job"
-msgstr ""
+msgstr "Traballo de importación"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__import_line_ids
+#, fuzzy
 msgid "Import models"
-msgstr ""
+msgstr "Importar modelos"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_qweb
+#, fuzzy
 msgid "Import progress"
-msgstr ""
+msgstr "Progreso da importación"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_qweb
+#, fuzzy
 msgid "Import results"
-msgstr ""
+msgstr "Resultados da importación"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database____last_update
@@ -263,8 +299,9 @@ msgstr "Última actualización en"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__local_id
+#, fuzzy
 msgid "Local ID"
-msgstr ""
+msgstr "ID local"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__model_id
@@ -274,50 +311,62 @@ msgstr "Modelo"
 
 #. module: base_import_odoo
 #: model:ir.model,name:base_import_odoo.model_ir_model_data
+#, fuzzy
 msgid "Model Data"
-msgstr ""
+msgstr "Datos do modelo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__model_field_id
+#, fuzzy
 msgid "Model field"
-msgstr ""
+msgstr "Campo do modelo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__model
+#, fuzzy
 msgid "Model name"
-msgstr ""
+msgstr "Nome do modelo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__null_password
+#, fuzzy
 msgid "Null Password"
-msgstr ""
+msgstr "Contrasinal nulo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_model__defaults
+#, fuzzy
 msgid "Optional defaults dict to avoid empty values"
 msgstr ""
+"Dicionario de valores predeterminados opcional para evitar valores baleiros"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_model__domain
+#, fuzzy
 msgid "Optional filter to import only a subset"
-msgstr ""
+msgstr "Filtro opcional para importar só un subconxunto"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_model__postprocess
+#, fuzzy
 msgid ""
 "Optional python code for postprocessing. Your code has access to `vals` "
 "which is the dictionary passed to create/write, and `env`."
 msgstr ""
+"Código Python opcional para o posprocesamento. O seu código ten acceso a "
+"`vals`, que é o dicionario que se pasa a create/write, e a `env`."
 
 #. module: base_import_odoo
 #: model:ir.model.fields.selection,name:base_import_odoo.selection__import_odoo_database__duplicates__overwrite_empty
+#, fuzzy
 msgid "Overwrite empty fields"
-msgstr ""
+msgstr "Sobrescribir campos baleiros"
 
 #. module: base_import_odoo
 #: model:ir.model.fields.selection,name:base_import_odoo.selection__import_odoo_database__duplicates__overwrite
+#, fuzzy
 msgid "Overwrite existing"
-msgstr ""
+msgstr "Sobrescribir os existentes"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__password
@@ -327,61 +376,77 @@ msgstr "Contrasinal"
 #. module: base_import_odoo
 #. odoo-python
 #: code:addons/base_import_odoo/models/import_odoo_database.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Please install the \"odoorpc\" libary in your environment"
-msgstr ""
+msgstr "Instale a biblioteca \"odoorpc\" no seu contorno"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__postprocess
+#, fuzzy
 msgid "Postprocess"
-msgstr ""
+msgstr "Posprocesamento"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_form
+#, fuzzy
 msgid "Refresh"
-msgstr ""
+msgstr "Actualizar"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__remote_id
+#, fuzzy
 msgid "Remote ID"
-msgstr ""
+msgstr "ID remoto"
 
 #. module: base_import_odoo
 #: model:ir.ui.menu,name:base_import_odoo.menu_main
+#, fuzzy
 msgid "Remote Odoo import"
-msgstr ""
+msgstr "Importación remota de Odoo"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__import_database_record_id
+#, fuzzy
 msgid "Remote database ID"
-msgstr ""
+msgstr "ID da base de datos remota"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_form
+#, fuzzy
 msgid "Run import"
-msgstr ""
+msgstr "Executar importación"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_field_form
+#, fuzzy
 msgid ""
 "Select fields for which to generate unique values during import. You'll need "
 "this for res.users#login for example."
 msgstr ""
+"Seleccione os campos para os que xerar valores únicos durante a importación. "
+"Precisará isto para res.users#login, por exemplo."
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_field_form
+#, fuzzy
 msgid ""
 "Select fields which must be equal to treat a pair of remote and local "
 "records of this model as being equal."
 msgstr ""
+"Seleccione os campos que deben ser iguais para considerar iguais un par de "
+"rexistros remotos e locais deste modelo."
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_field_form
+#, fuzzy
 msgid ""
 "Select the field that stores the model name and the one that stores the "
 "linked ID. The IDs for previously imported records will be mapped to the "
 "local ID, for unknown models or IDs, the fields are set to NULL."
 msgstr ""
+"Seleccione o campo que almacena o nome do modelo e o que almacena o ID "
+"ligado. Os IDs dos rexistros importados anteriormente asignaranse ao ID "
+"local; para modelos ou IDs descoñecidos, os campos establécese a NULL."
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__sequence
@@ -391,26 +456,30 @@ msgstr "Secuencia"
 
 #. module: base_import_odoo
 #: model:ir.model.fields.selection,name:base_import_odoo.selection__import_odoo_database__duplicates__skip
+#, fuzzy
 msgid "Skip existing"
-msgstr ""
+msgstr "Omitir os existentes"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__smart_search
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__smart_search
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__smart_search
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__ssl
+#, fuzzy
 msgid "Ssl"
-msgstr ""
+msgstr "SSL"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__ssl_bypass
+#, fuzzy
 msgid "Ssl Bypass"
-msgstr ""
+msgstr "Omisión de SSL"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__status_data
@@ -419,47 +488,58 @@ msgstr "Estado"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__status_html
+#, fuzzy
 msgid "Status Html"
-msgstr ""
+msgstr "Estado HTML"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_qweb
+#, fuzzy
 msgid ""
 "The following remote ids don't have a mapping but have to be imported "
 "anyways due to not null constraints."
 msgstr ""
+"Os seguintes IDs remotos non teñen unha asignación pero deben importarse de "
+"todos os xeitos debido a restricións de non nulo."
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_field__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_model__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_import_odoo.field_ir_model_data__count_pending_changeset_changes
+#, fuzzy
 msgid "The number of pending changes of this record"
-msgstr ""
+msgstr "O número de cambios pendentes deste rexistro"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database__count_pending_changesets
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_field__count_pending_changesets
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_model__count_pending_changesets
 #: model:ir.model.fields,help:base_import_odoo.field_ir_model_data__count_pending_changesets
+#, fuzzy
 msgid "The number of pending changesets of this record"
-msgstr ""
+msgstr "O número de conxuntos de cambios pendentes deste rexistro"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database__count_changesets
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_field__count_changesets
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database_model__count_changesets
 #: model:ir.model.fields,help:base_import_odoo.field_ir_model_data__count_changesets
+#, fuzzy
 msgid "The overall number of changesets of this record"
-msgstr ""
+msgstr "O número total de conxuntos de cambios deste rexistro"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_qweb
+#, fuzzy
 msgid ""
 "To fix this, create mappings for the remote ids listed, or if this is not "
 "feasible, map the whole model. You might also have a too specific domain on "
 "your import model definition."
 msgstr ""
+"Para solucionar isto, cree asignacións para os IDs remotos enumerados ou, se "
+"isto non é viable, asigne o modelo completo. Tamén pode ter un dominio "
+"demasiado específico na definición do seu modelo de importación."
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__mapping_type
@@ -469,21 +549,22 @@ msgstr "Tipo"
 #. module: base_import_odoo
 #. odoo-python
 #: code:addons/base_import_odoo/models/import_odoo_database.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unhandled field type %s"
-msgstr ""
+msgstr "Tipo de campo non xestionado %s"
 
 #. module: base_import_odoo
 #: model:ir.model.fields.selection,name:base_import_odoo.selection__import_odoo_database_field__mapping_type__unique
+#, fuzzy
 msgid "Unique"
-msgstr ""
+msgstr "Único"
 
 #. module: base_import_odoo
 #. odoo-python
 #: code:addons/base_import_odoo/models/import_odoo_database.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unknown mapping"
-msgstr ""
+msgstr "Asignación descoñecida"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__url
@@ -492,8 +573,9 @@ msgstr "Url"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,help:base_import_odoo.field_import_odoo_database__ssl
+#, fuzzy
 msgid "Use HTTPS"
-msgstr ""
+msgstr "Usar HTTPS"
 
 #. module: base_import_odoo
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database__user
@@ -505,19 +587,26 @@ msgstr "Usuario"
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_field__user_can_see_changeset
 #: model:ir.model.fields,field_description:base_import_odoo.field_import_odoo_database_model__user_can_see_changeset
 #: model:ir.model.fields,field_description:base_import_odoo.field_ir_model_data__user_can_see_changeset
+#, fuzzy
 msgid "User Can See Changeset"
-msgstr ""
+msgstr "O usuario pode ver o conxunto de cambios"
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_field_form
+#, fuzzy
 msgid ""
 "When a record of this model is imported, it will be replaced with the record "
 "you select as local ID. If you select a field and/or a remote ID, this "
 "replacement is only effective when setting the specified field and/or when "
 "the remote value is the specified record."
 msgstr ""
+"Cando se importa un rexistro deste modelo, substitúese polo rexistro que "
+"seleccione como ID local. Se selecciona un campo e/ou un ID remoto, esta "
+"substitución só é efectiva ao estabelecer o campo especificado e/ou cando o "
+"valor remoto é o rexistro especificado."
 
 #. module: base_import_odoo
 #: model_terms:ir.ui.view,arch_db:base_import_odoo.view_import_odoo_database_qweb
+#, fuzzy
 msgid "done"
-msgstr ""
+msgstr "feito"
