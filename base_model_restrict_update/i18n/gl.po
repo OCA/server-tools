@@ -6,170 +6,200 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_model_restrict_update
 #: model_terms:ir.ui.view,arch_db:base_model_restrict_update.view_users_form
+#, fuzzy
 msgid "<span style=\"padding: 0 10px;\">Read-only</span>"
-msgstr ""
+msgstr "<span style=\"padding: 0 10px;\">Só lectura</span>"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__changeset_change_ids
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model_access__changeset_change_ids
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__changeset_change_ids
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__changeset_change_ids
+#, fuzzy
 msgid "Changeset Changes"
-msgstr ""
+msgstr "Cambios do conxunto de cambios"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__changeset_ids
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model_access__changeset_ids
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__changeset_ids
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__changeset_ids
+#, fuzzy
 msgid "Changesets"
-msgstr ""
+msgstr "Conxuntos de cambios"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__count_changesets
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model_access__count_changesets
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__count_changesets
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__count_changesets
+#, fuzzy
 msgid "Count Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model_access__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__count_pending_changeset_changes
+#, fuzzy
 msgid "Count Pending Changeset Changes"
-msgstr ""
+msgstr "Contar os cambios pendentes do conxunto de cambios"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__count_pending_changesets
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model_access__count_pending_changesets
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__count_pending_changesets
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__count_pending_changesets
+#, fuzzy
 msgid "Count Pending Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios pendentes"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__excluded_models_from_readonly
+#, fuzzy
 msgid "Excluded Models from Read-only"
-msgstr ""
+msgstr "Modelos excluídos de só lectura"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_ir_model_access
+#, fuzzy
 msgid "Model Access"
-msgstr ""
+msgstr "Acceso ao modelo"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_ir_model
+#, fuzzy
 msgid "Models"
-msgstr ""
+msgstr "Modelos"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__is_readonly_user
+#, fuzzy
 msgid "Read-only User"
-msgstr ""
+msgstr "Usuario de só lectura"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_users__is_readonly_user
+#, fuzzy
 msgid ""
 "Select this option to prevent the user from updating any business records."
 msgstr ""
+"Seleccione esta opción para impedir que o usuario actualice ningún rexistro "
+"de negocio."
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__smart_search
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model_access__smart_search
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__smart_search
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_config_settings__excluded_models_from_readonly
 #: model_terms:ir.ui.view,arch_db:base_model_restrict_update.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Specified models, separated by commas, will be exempt from the read-only "
 "restriction for read-only users."
 msgstr ""
+"Os modelos indicados, separados por comas, quedarán exentos da restrición de "
+"só lectura para os usuarios de só lectura."
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model_access__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_config_settings__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_users__count_pending_changeset_changes
+#, fuzzy
 msgid "The number of pending changes of this record"
-msgstr ""
+msgstr "O número de cambios pendentes deste rexistro"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model__count_pending_changesets
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model_access__count_pending_changesets
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_config_settings__count_pending_changesets
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_users__count_pending_changesets
+#, fuzzy
 msgid "The number of pending changesets of this record"
-msgstr ""
+msgstr "O número de conxuntos de cambios pendentes deste rexistro"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model__count_changesets
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model_access__count_changesets
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_config_settings__count_changesets
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_users__count_changesets
+#, fuzzy
 msgid "The overall number of changesets of this record"
-msgstr ""
+msgstr "O número total de conxuntos de cambios deste rexistro"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__restrict_update
+#, fuzzy
 msgid "Update Restrict Model"
-msgstr ""
+msgstr "Actualizar o modelo de restricións"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__update_allowed_group_ids
+#, fuzzy
 msgid "Update-Allowed Groups"
-msgstr ""
+msgstr "Grupos con permiso de actualización"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_res_users
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__user_can_see_changeset
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model_access__user_can_see_changeset
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__user_can_see_changeset
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__user_can_see_changeset
+#, fuzzy
 msgid "User Can See Changeset"
-msgstr ""
+msgstr "O usuario pode ver o conxunto de cambios"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model__restrict_update
+#, fuzzy
 msgid ""
 "When selected, the model is restricted to read-only unless the user belongs "
 "to an Update-Allowed Group."
 msgstr ""
+"Cando se selecciona, o modelo restrínxese a só lectura a non ser que o "
+"usuario pertenza a un grupo con permiso de actualización."
 
 #. module: base_model_restrict_update
 #. odoo-python
 #: code:addons/base_model_restrict_update/models/ir_model_access.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You are only allowed to read this record. (%(model)s - %(mode)s)"
-msgstr ""
+msgstr "Só pode ler este rexistro. (%(model)s - %(mode)s)"
 
 #. module: base_model_restrict_update
 #. odoo-python
 #: code:addons/base_model_restrict_update/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You cannot make the admin user read-only."
-msgstr ""
+msgstr "Non pode facer que o usuario administrador sexa de só lectura."
