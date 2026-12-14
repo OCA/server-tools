@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:35+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__instance_method_name
@@ -33,6 +33,7 @@ msgstr "Base"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_resolver__python_code
+#, fuzzy
 msgid ""
 "Compute the result from 'value' by setting the variable 'result'.\n"
 "\n"
@@ -50,6 +51,21 @@ msgid ""
 "To achieve this, simply return a dict like: \n"
 "{'result': {'_value': $value, '_json_key': $new_json_key}}"
 msgstr ""
+"Calcule o resultado a partir de «value» estabelecendo a variable «result».\n"
+"\n"
+"Para os resolvedores de campos:\n"
+":param record: o rexistro\n"
+":param name: nome do campo\n"
+":param value: valor do campo\n"
+":param field_type: tipo do campo\n"
+"\n"
+"Para os resolvedores globais:\n"
+":param value: dicionario JSON\n"
+":param record: o rexistro\n"
+"\n"
+"En ambos os dous tipos, pode substituír a clave json final.\n"
+"Para iso, simplemente devolva un dicionario como: \n"
+"{'result': {'_value': $value, '_json_key': $new_json_key}}"
 
 #. module: jsonifier
 #: model_terms:ir.ui.view,arch_db:jsonifier.view_ir_exports
@@ -230,12 +246,15 @@ msgstr ""
 #. module: jsonifier
 #. odoo-python
 #: code:addons/jsonifier/models/models.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The method %(method)s of %(model)s cannot be used as a jsonify function "
 "because a parser may only name public methods. Use a public method or a "
 "callable instead."
 msgstr ""
+"O método %(method)s de %(model)s non se pode usar como función jsonify "
+"porque un analizador só pode nomear métodos públicos. Use un método público "
+"ou un invocable no seu lugar."
 
 #. module: jsonifier
 #. odoo-python
