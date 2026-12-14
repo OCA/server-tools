@@ -9,104 +9,126 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-02-18 02:29+0000\n"
-"PO-Revision-Date: 2017-02-18 02:29+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2016\n"
+"PO-Revision-Date: 2026-12-14 18:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "/home/odoo/.ssh/id_rsa"
-msgstr ""
+msgstr "p. ex. /home/odoo/.ssh/id_rsa"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__folder
+#, fuzzy
 msgid "Absolute path for storing the backups"
-msgstr ""
+msgstr "Ruta absoluta para almacenar as copias de seguridade"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: auto_backup
 #: model:ir.actions.act_window,name:auto_backup.action_backup_conf_form
 #: model:ir.ui.menu,name:auto_backup.backup_conf_menu
+#, fuzzy
 msgid "Automated Backups"
-msgstr ""
+msgstr "Copias de seguridade automatizadas"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Automatic backups of the database can be scheduled as follows:"
 msgstr ""
+"As copias de seguridade automáticas da base de datos pódense programar da "
+"seguinte maneira:"
 
 #. module: auto_backup
 #: model:mail.message.subtype,name:auto_backup.mail_message_subtype_failure
+#, fuzzy
 msgid "Backup Failed"
-msgstr ""
+msgstr "Erro de copia de seguridade"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__backup_format
+#, fuzzy
 msgid "Backup Format"
-msgstr ""
+msgstr "Formato de copia de seguridade"
 
 #. module: auto_backup
 #: model:ir.actions.server,name:auto_backup.ir_cron_backup_scheduler_0_ir_actions_server
+#, fuzzy
 msgid "Backup Scheduler"
-msgstr ""
+msgstr "Planificador de copia de seguridade"
 
 #. module: auto_backup
 #: model:mail.message.subtype,name:auto_backup.mail_message_subtype_success
+#, fuzzy
 msgid "Backup Successful"
-msgstr ""
+msgstr "Copia de seguridade con éxito"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__days_to_keep
+#, fuzzy
 msgid ""
 "Backups older than this will be deleted automatically. Set 0 to disable "
 "autodeletion."
 msgstr ""
+"As copias de seguridade máis antigas ca esta eliminaranse automaticamente. "
+"Establecer a 0 para desactivar o borrado automático."
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Basic backup configuration"
-msgstr ""
+msgstr "Configuración básica da copia de seguridade"
 
 #. module: auto_backup
 #: model:ir.model.constraint,message:auto_backup.constraint_db_backup_name_unique
+#, fuzzy
 msgid "Cannot duplicate a configuration."
-msgstr ""
+msgstr "Non se pode duplicar unha configuración."
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__backup_format
+#, fuzzy
 msgid "Choose the format for this backup."
-msgstr ""
+msgstr "Escolla o formato para esta copia de seguridade."
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__method
+#, fuzzy
 msgid "Choose the storage method for this backup."
-msgstr ""
+msgstr "Escolla o método de almacenamento para esta copia de seguridade."
 
 #. module: auto_backup
 #. odoo-python
 #: code:addons/auto_backup/models/db_backup.py:0
+#, fuzzy
 msgid "Connection Test Failed!"
-msgstr ""
+msgstr "Erro na proba de conexión!"
 
 #. module: auto_backup
 #. odoo-python
 #: code:addons/auto_backup/models/db_backup.py:0
+#, fuzzy
 msgid "Connection Test Succeeded!"
-msgstr ""
+msgstr "Proba de conexión correcta!"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__create_uid
@@ -120,82 +142,101 @@ msgstr "Creada en"
 
 #. module: auto_backup
 #: model:ir.model,name:auto_backup.model_db_backup
+#, fuzzy
 msgid "Database Backup"
-msgstr ""
+msgstr "Copia de seguridade da base de datos"
 
 #. module: auto_backup
 #: model:mail.message.subtype,description:auto_backup.mail_message_subtype_failure
+#, fuzzy
 msgid "Database backup failed."
-msgstr ""
+msgstr "A copia de seguridade da base de datos fallou."
 
 #. module: auto_backup
 #. odoo-python
 #: code:addons/auto_backup/models/db_backup.py:0
 #: model:mail.message.subtype,description:auto_backup.mail_message_subtype_success
+#, fuzzy
 msgid "Database backup succeeded."
-msgstr ""
+msgstr "A copia de seguridade da base de datos realizouse correctamente."
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__days_to_keep
+#, fuzzy
 msgid "Days To Keep"
-msgstr ""
+msgstr "Días para gardar"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: auto_backup
 #. odoo-python
 #: code:addons/auto_backup/models/db_backup.py:0
+#, fuzzy
 msgid ""
 "Do not save backups on your filestore, or you will backup your backups too!"
 msgstr ""
+"Non garde as copias de seguridade no seu almacén de ficheiros, ou acabará "
+"facendo copia de seguridade das súas propias copias!"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Execute backup"
-msgstr ""
+msgstr "Executar copia de seguridade"
 
 #. module: auto_backup
 #: model:ir.actions.server,name:auto_backup.action_server_backup
+#, fuzzy
 msgid "Execute backup(s)"
-msgstr ""
+msgstr "Executar copia(s) de seguridade"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__folder
+#, fuzzy
 msgid "Folder"
-msgstr ""
+msgstr "Cartafol"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Go to Settings / Technical / Automation / Scheduled Actions."
-msgstr ""
+msgstr "Ir a Axustes / Técnico / Automatización / Accións planificadas."
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Help"
-msgstr ""
+msgstr "Axuda"
 
 #. module: auto_backup
 #: model:ir.model.constraint,message:auto_backup.constraint_db_backup_days_to_keep_positive
+#, fuzzy
 msgid "I cannot remove backups from the future. Ask Doc for that."
 msgstr ""
+"Non podo eliminar as copias de seguridade desde o futuro. Consulte a "
+"documentación para iso."
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__id
@@ -204,18 +245,21 @@ msgstr "ID"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__write_uid
@@ -229,23 +273,27 @@ msgstr "Última actualización"
 
 #. module: auto_backup
 #: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__method__local
+#, fuzzy
 msgid "Local disk"
-msgstr ""
+msgstr "Disco local"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__method
+#, fuzzy
 msgid "Method"
-msgstr ""
+msgstr "Método"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__name
@@ -254,158 +302,199 @@ msgstr "Nome"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__sftp_private_key
+#, fuzzy
 msgid ""
 "Path to the private key file. Only the Odoo user should have read "
 "permissions for that file."
 msgstr ""
+"Ruta do ficheiro de clave privada. Só o usuario de Odoo debe ter permisos de "
+"lectura para ese ficheiro."
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__sftp_private_key
+#, fuzzy
 msgid "Private key location"
-msgstr ""
+msgstr "Localización da clave privada"
 
 #. module: auto_backup
 #: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__method__sftp
+#, fuzzy
 msgid "Remote SFTP server"
-msgstr ""
+msgstr "Servidor remoto SFTP"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__sftp_password
+#, fuzzy
 msgid "SFTP Password"
-msgstr ""
+msgstr "Contrasinal SFTP"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__sftp_port
+#, fuzzy
 msgid "SFTP Port"
-msgstr ""
+msgstr "Porto SFTP"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__sftp_host
+#, fuzzy
 msgid "SFTP Server"
-msgstr ""
+msgstr "Servidor SFTP"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "SFTP Settings"
-msgstr ""
+msgstr "Configuración de SFTP"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Search the action named 'Backup scheduler'."
-msgstr ""
+msgstr "Buscar a acción chamada 'Backup sheduler'."
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid ""
 "Set the scheduler to active and fill in how often you want backups generated."
 msgstr ""
+"Axuste o programador para activalo e indicar con que frecuencia desexa que "
+"se xeren as copias de seguridade."
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__name
+#, fuzzy
 msgid "Summary of this backup process"
-msgstr ""
+msgstr "Resumo deste proceso de copia de seguridade"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Test SFTP Connection"
-msgstr ""
+msgstr "Proba de conexión SFTP"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__sftp_host
+#, fuzzy
 msgid ""
 "The host name or IP address from your remote server. For example 192.168.0.1"
 msgstr ""
+"O nome do host ou o enderezo IP do seu servidor remoto. Por exemplo "
+"192.168.0.1"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__sftp_password
+#, fuzzy
 msgid ""
 "The password for the SFTP connection. If you specify a private key file, "
 "then this is the password to decrypt it."
 msgstr ""
+"O contrasinal para a conexión SFTP. Se se especifica un ficheiro de clave "
+"privada, entón este é o contrasinal para descifralo."
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__sftp_port
+#, fuzzy
 msgid "The port on the FTP server that accepts SSH/SFTP calls."
-msgstr ""
+msgstr "O porto no servidor FTP que acepta chamadas de SSH/SFTP."
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__sftp_user
+#, fuzzy
 msgid ""
 "The username where the SFTP connection should be made with. This is the user "
 "on the external server."
 msgstr ""
+"O nome de usuario co que se debe facer a conexión SFTP. Este é o usuario no "
+"servidor externo."
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid ""
 "Use SFTP with caution! This writes files to external servers under the path "
 "you specify."
 msgstr ""
+"Utilizar SFTP con precaución! Escribe ficheiros a servidores externos na "
+"ruta que especifique."
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__sftp_user
+#, fuzzy
 msgid "Username in the SFTP Server"
-msgstr ""
+msgstr "Nome do usuario no servidor SFTP"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "Warning:"
-msgstr ""
+msgstr "Advertencia:"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "john"
-msgstr ""
+msgstr "john"
 
 #. module: auto_backup
 #: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__backup_format__dump
+#, fuzzy
 msgid "pg_dump custom format (without filestore)"
-msgstr ""
+msgstr "pg_dump formato personalizado (sen almacén de ficheiros)"
 
 #. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
+#, fuzzy
 msgid "sftp.example.com"
-msgstr ""
+msgstr "sftp.example.com"
 
 #. module: auto_backup
 #: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__backup_format__zip
+#, fuzzy
 msgid "zip (includes filestore)"
-msgstr ""
+msgstr "zip (inclúe almacén de ficheiros)"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
