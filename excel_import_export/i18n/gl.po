@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:35+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
@@ -67,30 +67,32 @@ msgstr ""
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Field Cond.</b>: Python code in <code>$</code><code>{...}</code> to "
 "manipulate field value, e.g., if field = product_id, <code>value</code> will"
 " represent product object, e.g., <code>$</code><code>{value and "
 "value.uom_id.name or \"\"}</code>"
 msgstr ""
-"<b>Cond. de campo</b>: código Python en <code>$</code><code>{...}</code> "
-"para manipular o valor do campo, por exemplo, se campo = product_id, <code>"
-"valor </code> representará o obxecto do produto, por exemplo, <code>$</code>"
-"<code>{value e value.uom_id.name ou \"\"}</code>"
+"<b>Cond. do campo</b>: código Python en <code>$</code><code>{...}</code> "
+"para manipular o valor do campo; por exemplo, se o campo é product_id, <code>"
+"value</code> representará o obxecto do produto, por exemplo, <code>$</code>"
+"<code>{value and value.uom_id.name or \"\"}</code>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Field Cond.</b>: Python code in <code>$</code><code>{...}</code> value "
 "will represent data from excel cell, e.g., if A1 = 'ABC', <code>value</code>"
 " will represent 'ABC', e.g., <code>$</code><code>{value == \"ABC\" and \"X\""
 " or \"Y\"}</code> thus can change from cell value to other value for import."
 msgstr ""
-"<b>Cond. de campo</b>: o código Python no valor <code>$</code><code>{...}</"
-"code> representará datos da cela de Excel, por exemplo, se A1 = 'ABC' , "
+"<b>Cond. do campo</b>: o valor do código Python en <code>$</code><code>{...}"
+"</code> representará os datos da cela de Excel; por exemplo, se A1 = 'ABC', "
 "<code>value</code> representará 'ABC', por exemplo, <code>$</code><code>"
-"{value == \"ABC\" e \"X\" ou \"E\"}</code>, polo que pode cambie do valor de "
-"cela a outro valor para importar."
+"{value == \"ABC\" and \"X\" or \"Y\"}</code>, polo que pode cambiar do valor "
+"da cela a outro valor para a importación."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
@@ -159,14 +161,15 @@ msgstr ""
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Style w/Cond.</b>: Conditional style by python code in "
 "<code>#?...?</code>, e.g., apply style for specific product, "
 "<code>#?value.name == \"ABC\" and #{font=bold;fill=red} or None?</code>"
 msgstr ""
-"<b>Estilo con Cond.</b>: Estilo condicional por código Python en <code>"
-"#?...?</code>, por exemplo, aplicar estilo para un produto específico, <code>"
-"#?value.name = = \"ABC\" e #{font=bold;fill=rede} ou Ningún?</code>"
+"<b>Estilo con Cond.</b>: estilo condicional mediante código Python en <code>"
+"#?...?</code>, por exemplo, aplicar un estilo a un produto específico, <code>"
+"#?value.name == \"ABC\" and #{font=bold;fill=red} or None?</code>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
@@ -187,6 +190,7 @@ msgstr ""
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<code class=\"oe_grey\">\n"
 "{\n"
@@ -220,34 +224,36 @@ msgid ""
 msgstr ""
 "<code class=\"oe_grey\">\n"
 "{\n"
-"    '__EXPORTAR__': {\n"
-"        'sae_order': {# folla pode ser nomee (cadea) ou índice (enteiro)\n"
-"            '_CABEZA_': {\n"
-"                'B2': 'partner_id.display_name<span>$</span>{valor ou \"\"}#"
+"    '__EXPORT__': {\n"
+"        'sale_order': {  # a folla pode ser un nome (cadea) ou un índice "
+"(enteiro)\n"
+"            '_HEAD_': {\n"
+"                'B2': 'partner_id.display_name<span>$</span>{value or \"\"}#"
 "{align=left;style=text}',\n"
-"                'B3': 'nome<span>$</span>{valor ou \"\"}#"
+"                'B3': 'name<span>$</span>{value or \"\"}#"
 "{align=left;style=text}',\n"
 "            },\n"
-"            'line_ids': { # prefixo con _CONT_ para continuar filas do campo "
-"de fila anterior\n"
-"                'A6': 'product_id.display_name<span>$</span>{valor ou \"\"}#"
+"            'line_ids': {  # prefixe con _CONT_ para continuar as filas "
+"desde o campo de fila anterior\n"
+"                'A6': 'product_id.display_name<span>$</span>{value or \"\"}#"
 "{style=text}',\n"
-"                'C6': 'product_uom_qty<span>$</span>{valor ou 0}#"
-"{estilo=número}',\n"
-"                'E6': 'prezo_unidade<span>$</span>{valor ou 0}#"
-"{estilo=número}',\n"
-"                'G6': 'prezo_subtotal<span>$</span>{valor ou 0}#"
-"{estilo=número}',\n"
+"                'C6': 'product_uom_qty<span>$</span>{value or 0}#"
+"{style=number}',\n"
+"                'E6': 'price_unit<span>$</span>{value or 0}#{style=number}"
+"',\n"
+"                'G6': 'price_subtotal<span>$</span>{value or 0}#"
+"{style=number}',\n"
 "            },\n"
 "        },\n"
 "    },\n"
-"    '__IMPORTAR__': {\n"
-"        'sae_order': {# folla pode ser nomee (cadea) ou índice (enteiro)\n"
-"            'order_line': { # prefixo con _NODEL_ para non eliminar filas "
-"antes da importación\n"
-"                'A6': 'ide_produto',\n"
+"    '__IMPORT__': {\n"
+"        'sale_order': {  # a folla pode ser un nome (cadea) ou un índice "
+"(enteiro)\n"
+"            'order_line': {  # prefixe con _NODEL_ para non eliminar as "
+"filas antes da importación\n"
+"                'A6': 'product_id',\n"
 "                'C6': 'product_uom_qty',\n"
-"                'E6': 'prezo_unidade<span>$</span>{valor &gt; 0 e valor ou 0}"
+"                'E6': 'price_unit<span>$</span>{value &gt; 0 and value or 0}"
 "',\n"
 "            },\n"
 "        },\n"
@@ -410,8 +416,9 @@ msgstr "Cela"
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__changeset_change_ids
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__changeset_change_ids
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__changeset_change_ids
+#, fuzzy
 msgid "Changeset Changes"
-msgstr ""
+msgstr "Cambios do conxunto de cambios"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__changeset_ids
@@ -425,8 +432,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__changeset_ids
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__changeset_ids
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__changeset_ids
+#, fuzzy
 msgid "Changesets"
-msgstr ""
+msgstr "Conxuntos de cambios"
 
 #. module: excel_import_export
 #: model:ir.model.fields.selection,name:excel_import_export.selection__export_xlsx_wizard__state__choose
@@ -496,8 +504,9 @@ msgstr "Converter a CSV?"
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__count_changesets
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__count_changesets
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__count_changesets
+#, fuzzy
 msgid "Count Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__count_pending_changeset_changes
@@ -511,8 +520,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__count_pending_changeset_changes
+#, fuzzy
 msgid "Count Pending Changeset Changes"
-msgstr ""
+msgstr "Contar os cambios pendentes do conxunto de cambios"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__count_pending_changesets
@@ -526,8 +536,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__count_pending_changesets
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__count_pending_changesets
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__count_pending_changesets
+#, fuzzy
 msgid "Count Pending Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios pendentes"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__create_uid
@@ -936,12 +947,13 @@ msgstr "Importación exitosa!"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "In header section part, map data fields (e.g., number, partner_id.name) into"
 " cells (e.g., B1, B2)."
 msgstr ""
-"Na parte da sección do encabezado, asigne os campos de datos (por exemplo, "
-"número, partner_id.nome) a celas (por exemplo, B1, B2)."
+"Na parte da sección de cabeceira, asignar os campos de datos (por exemplo, "
+"número, partner_id.name) ás celas (por exemplo, B1, B2)."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
@@ -1410,8 +1422,9 @@ msgstr "O obxecto da base de datos ao que se anexará este anexo."
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__count_pending_changeset_changes
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_export__count_pending_changeset_changes
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_import__count_pending_changeset_changes
+#, fuzzy
 msgid "The number of pending changes of this record"
-msgstr ""
+msgstr "O número de cambios pendentes deste rexistro"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_export_xlsx_wizard__count_pending_changesets
@@ -1425,8 +1438,9 @@ msgstr ""
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__count_pending_changesets
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_export__count_pending_changesets
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_import__count_pending_changesets
+#, fuzzy
 msgid "The number of pending changesets of this record"
-msgstr ""
+msgstr "O número de conxuntos de cambios pendentes deste rexistro"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_export_xlsx_wizard__count_changesets
@@ -1440,8 +1454,9 @@ msgstr ""
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__count_changesets
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_export__count_changesets
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_import__count_changesets
+#, fuzzy
 msgid "The overall number of changesets of this record"
-msgstr ""
+msgstr "O número total de conxuntos de cambios deste rexistro"
 
 #. module: excel_import_export
 #. odoo-python
@@ -1466,12 +1481,15 @@ msgstr ""
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The value for the '%(field)s' field is expected to be in cell "
 "%(cell_position)s, but no column exists for that cell in the Excel sheet. "
 "Please check your Excel file."
 msgstr ""
+"Agárdase que o valor do campo '%(field)s' estea na cela %(cell_position)s, "
+"pero non existe ningunha columna para esa cela na folla de Excel. Comprobe o "
+"seu ficheiro de Excel."
 
 #. module: excel_import_export
 #. odoo-python
@@ -1514,8 +1532,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__user_can_see_changeset
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__user_can_see_changeset
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__user_can_see_changeset
+#, fuzzy
 msgid "User Can See Changeset"
-msgstr ""
+msgstr "O usuario pode ver o conxunto de cambios"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__result_model_id
