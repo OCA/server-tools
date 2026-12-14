@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:35+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,78 +14,96 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__seen__all
+#, fuzzy
 msgid "After Processing"
-msgstr ""
+msgstr "Despois do procesamento"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__archive_path
+#, fuzzy
 msgid "Archive Folder"
-msgstr ""
+msgstr "Cartafol de arquivo"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__assigned_attachment_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__assigned_attachment_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__assigned_attachment_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/wizard/attach_mail_manually.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Attach emails manually"
-msgstr ""
+msgstr "Adxuntar correos electrónicos manualmente"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_attach_mail_manually
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Attach mail manually"
-msgstr ""
+msgstr "Adxuntar correo manualmente"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model,name:fetchmail_attach_from_folder.model_fetchmail_attach_mail_manually
+#, fuzzy
 msgid "Attach mail to selected documents."
-msgstr ""
+msgstr "Adxuntar correo aos documentos seleccionados."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model,name:fetchmail_attach_from_folder.model_fetchmail_attach_mail_manually_mail
+#, fuzzy
 msgid "Attach single mail to selected documents."
-msgstr ""
+msgstr "Adxuntar un único correo aos documentos seleccionados."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__folders_available
+#, fuzzy
 msgid "Available folders"
-msgstr ""
+msgstr "Cartafoles dispoñibles"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__body
+#, fuzzy
 msgid "Body"
-msgstr ""
+msgstr "Contido"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__fetch_last_day_only
+#, fuzzy
 msgid ""
 "By default, all emails in the folder are searched. Enable this option to "
 "only fetch emails received in the last 24 hours. This helps avoid "
 "reprocessing emails if they are not deleted after processing."
 msgstr ""
+"De forma predeterminada, búscase en todos os correos electrónicos do "
+"cartafol. Active esta opción para obter só os correos electrónicos recibidos "
+"nas últimas 24 horas. Isto axuda a evitar reprocesar correos electrónicos se "
+"non se eliminan despois do procesamento."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__fetch_unseen_only
+#, fuzzy
 msgid ""
 "By default, all undeleted emails are retrieved. Enable this option to fetch "
 "only unread emails."
 msgstr ""
+"De forma predeterminada, obtéñense todos os correos electrónicos non "
+"eliminados. Active esta opción para obter só os correos electrónicos non "
+"lidos."
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_attach_mail_manually
@@ -97,87 +115,97 @@ msgstr "Cancelar"
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__changeset_change_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__changeset_change_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__changeset_change_ids
+#, fuzzy
 msgid "Changeset Changes"
-msgstr ""
+msgstr "Cambios do conxunto de cambios"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__changeset_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__changeset_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__changeset_ids
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__changeset_ids
+#, fuzzy
 msgid "Changesets"
-msgstr ""
+msgstr "Conxuntos de cambios"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server.py:0
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Confirm connection first."
-msgstr ""
+msgstr "Confirme primeiro a conexión."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__state__done
+#, fuzzy
 msgid "Confirmed"
-msgstr ""
+msgstr "Confirmado"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server_folder.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not create archive folder %(folder)s on server %(server)s"
 msgstr ""
+"Non se puido crear o cartafol de arquivo %(folder)s no servidor %(server)s"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server_folder.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Could not fetch %(message_uid)s in folder %(folder)s on server %(server)s"
 msgstr ""
+"Non se puido obter %(message_uid)s no cartafol %(folder)s no servidor %"
+"(server)s"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server_folder.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not open folder %(folder)s on server %(server)s"
-msgstr ""
+msgstr "Non se puido abrir o cartafol %(folder)s no servidor %(server)s"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server_folder.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not search folder %(folder)s on server %(server)s"
-msgstr ""
+msgstr "Non se puido buscar no cartafol %(folder)s no servidor %(server)s"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__count_changesets
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__count_changesets
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__count_changesets
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__count_changesets
+#, fuzzy
 msgid "Count Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__count_pending_changeset_changes
+#, fuzzy
 msgid "Count Pending Changeset Changes"
-msgstr ""
+msgstr "Contar os cambios pendentes do conxunto de cambios"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__count_pending_changesets
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__count_pending_changesets
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__count_pending_changesets
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__count_pending_changesets
+#, fuzzy
 msgid "Count Pending Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios pendentes"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__object_id
+#, fuzzy
 msgid "Create a New Record"
-msgstr ""
+msgstr "Crear un novo rexistro"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__create_uid
@@ -195,131 +223,163 @@ msgstr "Creado en"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__date
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__domain
+#, fuzzy
 msgid "Define a search filter to narrow down objects for email matching."
 msgstr ""
+"Defina un filtro de busca para reducir os obxectos que coinciden cos correos "
+"electrónicos."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model,name:fetchmail_attach_from_folder.model_fetchmail_server_folder
+#, fuzzy
 msgid "Define folders (IMAP mailboxes) from which to fetch mail."
-msgstr ""
+msgstr "Defina os cartafoles (buzóns de IMAP) dos que obter o correo."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__delete_matching
+#, fuzzy
 msgid "Delete Matched Emails"
-msgstr ""
+msgstr "Eliminar os correos electrónicos coincidentes"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__display_name
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__display_name
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__match_algorithm__email_domain
+#, fuzzy
 msgid "Domain of Email Address"
-msgstr ""
+msgstr "Dominio do enderezo de correo electrónico"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__mail_field
+#, fuzzy
 msgid "Email Field"
-msgstr ""
+msgstr "Campo de correo electrónico"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Email Post-Processing Actions"
-msgstr ""
+msgstr "Accións posteriores ao procesamento de correos electrónicos"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__mail_ids
+#, fuzzy
 msgid "Emails"
-msgstr ""
+msgstr "Correos electrónicos"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__delete_matching
+#, fuzzy
 msgid ""
 "Enable this option to delete emails after they are successfully processed "
 "and matched."
 msgstr ""
+"Active esta opción para eliminar os correos electrónicos despois de que se "
+"procesen e coincidan correctamente."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server__folders_only
+#, fuzzy
 msgid ""
 "Enable this option to ignore the default IMAP inbox processing and retrieve "
 "emails only from the specified folders."
 msgstr ""
+"Active esta opción para ignorar o procesamento predeterminado da caixa de "
+"entrada IMAP e obter correos electrónicos só dos cartafoles especificados."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__flag_nonmatching
+#, fuzzy
 msgid ""
 "Enable this option to mark emails as important if they do not match any "
 "object in Odoo."
 msgstr ""
+"Active esta opción para marcar os correos electrónicos como importantes se "
+"non coinciden con ningún obxecto de Odoo."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__match_algorithm__email_exact
+#, fuzzy
 msgid "Exact Email Address"
-msgstr ""
+msgstr "Enderezo de correo electrónico exacto"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__fetch_last_day_only
+#, fuzzy
 msgid "Fetch Last 24 Hours Only"
-msgstr ""
+msgstr "Obter só as últimas 24 horas"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Fetch Options"
-msgstr ""
+msgstr "Opcións de obtención"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__fetch_unseen_only
+#, fuzzy
 msgid "Fetch Unseen Only"
-msgstr ""
+msgstr "Obter só os non vistos"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Fetch folder now"
-msgstr ""
+msgstr "Obter o cartafol agora"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__path
+#, fuzzy
 msgid "Fetch from Folder"
-msgstr ""
+msgstr "Obter do cartafol"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__flag_nonmatching
+#, fuzzy
 msgid "Flag Non-Matching Emails"
-msgstr ""
+msgstr "Marcar os correos electrónicos non coincidentes"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__folder_id
+#, fuzzy
 msgid "Folder"
-msgstr ""
+msgstr "Cartafol"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__folder_ids
+#, fuzzy
 msgid "Folders"
-msgstr ""
+msgstr "Cartafoles"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Folders available on server"
-msgstr ""
+msgstr "Cartafoles dispoñibles no servidor"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Folders to monitor"
-msgstr ""
+msgstr "Cartafoles que vixiar"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__email_from
+#, fuzzy
 msgid "From"
-msgstr ""
+msgstr "Desde"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__id
@@ -330,39 +390,46 @@ msgstr "ID"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "INBOX.subfolder1"
-msgstr ""
+msgstr "INBOX.subfolder1"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__match_first
+#, fuzzy
 msgid ""
 "If there are multiple matches, use the first one. If disabled, multiple "
 "matches will be considered as no match."
 msgstr ""
+"Se hai varias coincidencias, utilícese a primeira. Se está desactivado, as "
+"varias coincidencias consideraranse como ningunha coincidencia."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__seen__on_fetch
+#, fuzzy
 msgid "Immediately on Fetch"
-msgstr ""
+msgstr "Inmediatamente ao obter"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model,name:fetchmail_attach_from_folder.model_fetchmail_server
+#, fuzzy
 msgid "Incoming Mail Server"
-msgstr ""
+msgstr "Servidor de correo de entrada"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server_folder.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Invalid folder %s!"
-msgstr ""
+msgstr "Cartafol %s non válido!"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually____last_update
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail____last_update
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__write_uid
@@ -380,63 +447,75 @@ msgstr "Última actualización en"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__seen
+#, fuzzy
 msgid "Mark email as seen"
-msgstr ""
+msgstr "Marcar o correo electrónico como visto"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__match_algorithm
+#, fuzzy
 msgid "Matching Algorithm"
-msgstr ""
+msgstr "Algoritmo de coincidencia"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__domain
+#, fuzzy
 msgid "Matching Domain"
-msgstr ""
+msgstr "Dominio correspondente"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Matching Options"
-msgstr ""
+msgstr "Opcións de coincidencia"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__message_uid
+#, fuzzy
 msgid "Message id"
-msgstr ""
+msgstr "ID da mensaxe"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__msg_state
+#, fuzzy
 msgid "Message state"
-msgstr ""
+msgstr "Estado da mensaxe"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__model_field
+#, fuzzy
 msgid "Model Field"
-msgstr ""
+msgstr "Campo do modelo"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__model_order
+#, fuzzy
 msgid "Model Order"
-msgstr ""
+msgstr "Orde do modelo"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Model Post-Processing Actions"
-msgstr ""
+msgstr "Accións de posprocesamento do modelo"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__seen__none
+#, fuzzy
 msgid "Never"
-msgstr ""
+msgstr "Nunca"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__state__draft
+#, fuzzy
 msgid "Not Confirmed"
-msgstr ""
+msgstr "Non confirmado"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__object_id
@@ -445,223 +524,284 @@ msgstr "Obxecto"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__match_algorithm__odoo_standard
+#, fuzzy
 msgid "Odoo Standard"
-msgstr ""
+msgstr "Odoo estándar"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__folders_only
+#, fuzzy
 msgid "Process Only Specified Folders"
-msgstr ""
+msgstr "Procesar só os cartafoles especificados"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server__object_id
+#, fuzzy
 msgid ""
 "Process each incoming mail as part of a conversation corresponding to this "
 "document type. This will create new documents for new conversations, or "
 "attach follow-up emails to the existing conversations (documents)."
 msgstr ""
+"Procese cada correo entrante como parte dunha conversa correspondente a este "
+"tipo de documento. Isto creará novos documentos para novas conversas ou "
+"anexará correos electrónicos de seguimento ás conversas existentes "
+"(documentos)."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__msg_state__received
+#, fuzzy
 msgid "Received"
-msgstr ""
+msgstr "Recibido"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Reset Confirmation"
-msgstr ""
+msgstr "Restablecer confirmación"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_attach_mail_manually
+#, fuzzy
 msgid "Save"
-msgstr ""
+msgstr "Gardar"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__match_algorithm
+#, fuzzy
 msgid "Select the algorithm used to determine which object an email matches."
 msgstr ""
+"Seleccione o algoritmo usado para determinar a que obxecto coincide un "
+"correo electrónico."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__msg_state__sent
+#, fuzzy
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__server_id
+#, fuzzy
 msgid "Server"
-msgstr ""
+msgstr "Servidor"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__action_id
+#, fuzzy
 msgid "Server Action"
-msgstr ""
+msgstr "Acción de servidor"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__server_type
+#, fuzzy
 msgid "Server Type"
-msgstr ""
+msgstr "Tipo de servidor"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__server_type_env_default
+#, fuzzy
 msgid "Server Type Env Default"
-msgstr ""
+msgstr "Predeterminado da contorna para o tipo de servidor"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__smart_search
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__smart_search
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__smart_search
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__action_id
+#, fuzzy
 msgid ""
 "Specify an optional custom server action to trigger for each incoming email."
 " The action will run on the record that was created or updated by this "
 "email."
 msgstr ""
+"Especifique unha acción de servidor personalizada opcional que se activará "
+"para cada correo electrónico entrante. A acción executarase no rexistro "
+"creado ou actualizado por este correo."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__path
+#, fuzzy
 msgid ""
 "Specify the IMAP folder path to retrieve emails from. Typically, this would "
 "be something like 'INBOX.myfolder'."
 msgstr ""
+"Especifique a ruta do cartafol IMAP desde a que recuperar os correos "
+"electrónicos. Normalmente sería algo como «INBOX.myfolder»."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__mail_field
+#, fuzzy
 msgid ""
 "Specify the field in the email used for matching. Typically, this is 'to', "
 "'from' or 'reply_to'."
 msgstr ""
+"Especifique o campo do correo electrónico usado para a coincidencia. "
+"Normalmente é «to», «from» ou «reply_to»."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__model_field
+#, fuzzy
 msgid ""
 "Specify the field in the model that will be used for email matching.\n"
 "Examples:\n"
 "- 'email' if your model is res.partner\n"
 "- 'partner_id.email' if matching sale orders."
 msgstr ""
+"Especifique o campo do modelo que se utilizará para a coincidencia de "
+"correos electrónicos.\n"
+"Exemplos:\n"
+"- «email» se o seu modelo é res.partner\n"
+"- «partner_id.email» se coincide con pedidos de venda."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__model_order
+#, fuzzy
 msgid ""
 "Specify the field(s) to order by when matching emails. This is mostly useful"
 " in conjunction with 'Use 1st Match'."
 msgstr ""
+"Especifique o campo ou os campos polos que ordenar ao coincidir correos "
+"electrónicos. Isto é útil sobre todo xunto coa opción Usar a primeira "
+"coincidencia."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__archive_path
+#, fuzzy
 msgid ""
 "Specify the folder where successfully retrieved emails will be moved after "
 "processing. If left empty, emails will remain in the original folder."
 msgstr ""
+"Especifique o cartafol ao que se moverán os correos recuperados "
+"correctamente despois do procesamento. Se se deixa baleiro, os correos "
+"permanecerán no cartafol orixinal."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__state
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__subject
+#, fuzzy
 msgid "Subject"
-msgstr ""
+msgstr "Asunto"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__model_id
+#, fuzzy
 msgid "Target Model"
-msgstr ""
+msgstr "Modelo de destino"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "Test & Confirm"
-msgstr ""
+msgstr "Probar e confirmar"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__model_id
+#, fuzzy
 msgid "The model to attach emails to"
-msgstr ""
+msgstr "O modelo ao que anexar os correos electrónicos"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__count_pending_changeset_changes
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__count_pending_changeset_changes
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server__count_pending_changeset_changes
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__count_pending_changeset_changes
+#, fuzzy
 msgid "The number of pending changes of this record"
-msgstr ""
+msgstr "O número de cambios pendentes deste rexistro"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__count_pending_changesets
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__count_pending_changesets
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server__count_pending_changesets
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__count_pending_changesets
+#, fuzzy
 msgid "The number of pending changesets of this record"
-msgstr ""
+msgstr "O número de conxuntos de cambios pendentes deste rexistro"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__count_changesets
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__count_changesets
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server__count_changesets
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__count_changesets
+#, fuzzy
 msgid "The overall number of changesets of this record"
-msgstr ""
+msgstr "O número total de conxuntos de cambios deste rexistro"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,help:fetchmail_attach_from_folder.field_fetchmail_server_folder__msg_state
+#, fuzzy
 msgid "The state messages fetched from this folder should be assigned in Odoo"
 msgstr ""
+"O estado que se debe asignar en Odoo ás mensaxes recuperadas deste cartafol"
 
 #. module: fetchmail_attach_from_folder
 #. odoo-python
 #: code:addons/fetchmail_attach_from_folder/models/fetchmail_server.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unable to retrieve folders."
-msgstr ""
+msgstr "Non foi posible recuperar os cartafoles."
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__match_first
+#, fuzzy
 msgid "Use First Match"
-msgstr ""
+msgstr "Usar a primeira coincidencia"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually__user_can_see_changeset
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__user_can_see_changeset
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server__user_can_see_changeset
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_server_folder__user_can_see_changeset
+#, fuzzy
 msgid "User Can See Changeset"
-msgstr ""
+msgstr "O usuario pode ver o conxunto de cambios"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields.selection,name:fetchmail_attach_from_folder.selection__fetchmail_server_folder__seen__matching
+#, fuzzy
 msgid "When matching"
-msgstr ""
+msgstr "Ao coincidir"
 
 #. module: fetchmail_attach_from_folder
 #: model:ir.model.fields,field_description:fetchmail_attach_from_folder.field_fetchmail_attach_mail_manually_mail__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "[('state', '=', 'open')]"
-msgstr ""
+msgstr "[('state', '=', 'open')]"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "email"
-msgstr ""
+msgstr "correo electrónico"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "name asc"
-msgstr ""
+msgstr "name asc"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_attach_mail_manually
@@ -670,5 +810,6 @@ msgstr "ou"
 
 #. module: fetchmail_attach_from_folder
 #: model_terms:ir.ui.view,arch_db:fetchmail_attach_from_folder.view_email_server_form
+#, fuzzy
 msgid "to,from"
-msgstr ""
+msgstr "to,from"
