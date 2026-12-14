@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-03-03 10:08+0000\n"
-"PO-Revision-Date: 2026-05-23 04:18+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,21 +17,24 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_attachment__attachment_id
+#, fuzzy
 msgid "Attachment"
-msgstr ""
+msgstr "Anexo"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_attachments.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Attachment storage is not 'file'. Purge of orphaned attachments only works "
 "with file storage."
 msgstr ""
+"O almacenamento de anexos non é 'file'. A purga de anexos orfos só funciona "
+"co almacenamento en ficheiros."
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_create_indexes_line
@@ -40,8 +43,9 @@ msgstr "Limpar a Liña de Creación de índices"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_attachment
+#, fuzzy
 msgid "Cleanup Purge Line Attachment"
-msgstr ""
+msgstr "Liña de purga de anexos de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_column
@@ -214,8 +218,9 @@ msgstr "Propiedade baleira por defecto"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_attachment__error_message
+#, fuzzy
 msgid "Error Message"
-msgstr ""
+msgstr "Mensaxe de erro"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__field_id
@@ -230,13 +235,15 @@ msgstr "Campos"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_field__purge_line_ids
+#, fuzzy
 msgid "Fields to purge"
-msgstr ""
+msgstr "Campos a limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields.selection,name:database_cleanup.selection__cleanup_purge_line_attachment__reason__missing_file
+#, fuzzy
 msgid "File missing in filestore"
-msgstr ""
+msgstr "Ficheiro non atopado no almacén de ficheiros"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__id
@@ -357,8 +364,9 @@ msgstr "Datos do Modelo"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_field__model_name
+#, fuzzy
 msgid "Model Technical Name"
-msgstr ""
+msgstr "Nome técnico do modelo"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_ir_model
@@ -407,9 +415,9 @@ msgstr "Non se atoparon módulos a limpar"
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_attachments.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No orphaned attachment entries found"
-msgstr ""
+msgstr "Non se atoparon rexistros de anexos orfos"
 
 #. module: database_cleanup
 #. odoo-python
@@ -428,9 +436,9 @@ msgstr "Non se atoparon entradas de datos orfos"
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_fields.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No orphaned fields found"
-msgstr ""
+msgstr "Non se atoparon campos orfos"
 
 #. module: database_cleanup
 #. odoo-python
@@ -506,8 +514,9 @@ msgstr "Limpar todos"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_attachment
+#, fuzzy
 msgid "Purge attachments"
-msgstr ""
+msgstr "Purgar anexos"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_columns
@@ -528,8 +537,9 @@ msgstr "Limpar entradas de datos que se refiren a recursos ausentes"
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_field
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_field
+#, fuzzy
 msgid "Purge fields"
-msgstr ""
+msgstr "Limpar campos"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_menus
@@ -562,8 +572,9 @@ msgstr "Limpar entradas de datos obsoletos"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_fields
+#, fuzzy
 msgid "Purge obsolete fields"
-msgstr ""
+msgstr "Limpar campos obsoletos"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_menus
@@ -593,8 +604,9 @@ msgstr "Limpar táboas obsoletas"
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_attachments
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_attachments
+#, fuzzy
 msgid "Purge orphaned attachments"
-msgstr ""
+msgstr "Purgar anexos orfos"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_property
@@ -640,13 +652,15 @@ msgstr "Razón"
 
 #. module: database_cleanup
 #: model:ir.model.fields.selection,name:database_cleanup.selection__cleanup_purge_line_table__table_type__base
+#, fuzzy
 msgid "SQL Table"
-msgstr ""
+msgstr "Táboa SQL"
 
 #. module: database_cleanup
 #: model:ir.model.fields.selection,name:database_cleanup.selection__cleanup_purge_line_table__table_type__view
+#, fuzzy
 msgid "SQL View"
-msgstr ""
+msgstr "Vista SQL"
 
 #. module: database_cleanup
 #: model:ir.model.fields.selection,name:database_cleanup.selection__cleanup_purge_line_property__reason__reason_default
@@ -667,8 +681,9 @@ msgstr "Seleccione liñas a limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_table__table_type
+#, fuzzy
 msgid "Table Type"
-msgstr ""
+msgstr "Tipo de táboa"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_table__purge_line_ids
@@ -677,8 +692,9 @@ msgstr "Táboas a limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,help:database_cleanup.field_cleanup_purge_line_field__model_id
+#, fuzzy
 msgid "The model this field belongs to"
-msgstr ""
+msgstr "O modelo ao que pertence este campo."
 
 #. module: database_cleanup
 #: model:ir.model.fields.selection,name:database_cleanup.selection__cleanup_purge_line_property__reason__reason_unknown_model
