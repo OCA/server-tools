@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:35+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,17 +14,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: rpc_helper
 #: model:ir.model.fields,field_description:rpc_helper.field_ir_model__changeset_change_ids
+#, fuzzy
 msgid "Changeset Changes"
-msgstr ""
+msgstr "Cambios do conxunto de cambios"
 
 #. module: rpc_helper
 #: model:ir.model.fields,field_description:rpc_helper.field_ir_model__changeset_ids
+#, fuzzy
 msgid "Changesets"
-msgstr ""
+msgstr "Conxuntos de cambios"
 
 #. module: rpc_helper
 #: model:ir.model.fields,help:rpc_helper.field_ir_model__rpc_config_edit
@@ -40,18 +42,21 @@ msgstr ""
 
 #. module: rpc_helper
 #: model:ir.model.fields,field_description:rpc_helper.field_ir_model__count_changesets
+#, fuzzy
 msgid "Count Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios"
 
 #. module: rpc_helper
 #: model:ir.model.fields,field_description:rpc_helper.field_ir_model__count_pending_changeset_changes
+#, fuzzy
 msgid "Count Pending Changeset Changes"
-msgstr ""
+msgstr "Contar os cambios pendentes do conxunto de cambios"
 
 #. module: rpc_helper
 #: model:ir.model.fields,field_description:rpc_helper.field_ir_model__count_pending_changesets
+#, fuzzy
 msgid "Count Pending Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios pendentes"
 
 #. module: rpc_helper
 #: model:ir.model,name:rpc_helper.model_ir_model
@@ -94,20 +99,24 @@ msgstr "Procura intelixente"
 
 #. module: rpc_helper
 #: model:ir.model.fields,help:rpc_helper.field_ir_model__count_pending_changeset_changes
+#, fuzzy
 msgid "The number of pending changes of this record"
-msgstr ""
+msgstr "O número de cambios pendentes deste rexistro"
 
 #. module: rpc_helper
 #: model:ir.model.fields,help:rpc_helper.field_ir_model__count_pending_changesets
+#, fuzzy
 msgid "The number of pending changesets of this record"
-msgstr ""
+msgstr "O número de conxuntos de cambios pendentes deste rexistro"
 
 #. module: rpc_helper
 #: model:ir.model.fields,help:rpc_helper.field_ir_model__count_changesets
+#, fuzzy
 msgid "The overall number of changesets of this record"
-msgstr ""
+msgstr "O número total de conxuntos de cambios deste rexistro"
 
 #. module: rpc_helper
 #: model:ir.model.fields,field_description:rpc_helper.field_ir_model__user_can_see_changeset
+#, fuzzy
 msgid "User Can See Changeset"
-msgstr ""
+msgstr "O usuario pode ver o conxunto de cambios"
