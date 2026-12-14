@@ -6,59 +6,72 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_changeset
 #: model:ir.model.constraint,message:base_changeset.constraint_changeset_field_rule_model_field_uniq
+#, fuzzy
 msgid "A rule already exists for this field."
-msgstr ""
+msgstr "Xa existe unha regra para este campo."
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__action
+#, fuzzy
 msgid "Action"
-msgstr ""
+msgstr "Acción"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: base_changeset
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_form
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_tree
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_form
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_tree
+#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. module: base_changeset
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_form
+#, fuzzy
 msgid "Apply pending changes"
-msgstr ""
+msgstr "Aplicar os cambios pendentes"
 
 #. module: base_changeset
 #: model:ir.model.fields.selection,name:base_changeset.selection__record_changeset_change__state__done
+#, fuzzy
 msgid "Approved"
-msgstr ""
+msgstr "Aprobado"
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field_changeset_field_rule__action
+#, fuzzy
 msgid ""
 "Auto: always apply a change.\n"
 "Validate: manually applied by an administrator.\n"
 "Never: change never applied."
 msgstr ""
+"Auto: aplica sempre un cambio.\n"
+"Validar: aplícao manualmente un administrador.\n"
+"Nunca: o cambio nunca se aplica."
 
 #. module: base_changeset
 #: model:ir.model,name:base_changeset.model_base
+#, fuzzy
 msgid "Base"
-msgstr ""
+msgstr "Base"
 
 #. module: base_changeset
 #. odoo-python
@@ -67,14 +80,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__change_ids
 #: model:ir.ui.menu,name:base_changeset.menu_record_changeset_change
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_form
-#, python-format
+#, fuzzy, python-format
 msgid "Changes"
-msgstr ""
+msgstr "Cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__changeset_id
+#, fuzzy
 msgid "Changeset"
-msgstr ""
+msgstr "Conxunto de cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field__unknown__changeset_change_ids
@@ -535,28 +549,33 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_changeset.field_web_editor_converter_test_sub__changeset_change_ids
 #: model:ir.model.fields,field_description:base_changeset.field_web_tour_tour__changeset_change_ids
 #: model:ir.model.fields,field_description:base_changeset.field_wizard_ir_model_menu_create__changeset_change_ids
+#, fuzzy
 msgid "Changeset Changes"
-msgstr ""
+msgstr "Cambios do conxunto de cambios"
 
 #. module: base_changeset
 #: model:res.groups,name:base_changeset.group_changeset_manager
+#, fuzzy
 msgid "Changeset Configuration"
-msgstr ""
+msgstr "Configuración dos conxuntos de cambios"
 
 #. module: base_changeset
 #: model:ir.model,name:base_changeset.model_changeset_field_rule
+#, fuzzy
 msgid "Changeset Field Rules"
-msgstr ""
+msgstr "Regras de campos dos conxuntos de cambios"
 
 #. module: base_changeset
 #: model:ir.actions.act_window,name:base_changeset.action_changeset_field_rule_view
+#, fuzzy
 msgid "Changeset Fields Rules"
-msgstr ""
+msgstr "Regras de campos dos conxuntos de cambios"
 
 #. module: base_changeset
 #: model:res.groups,name:base_changeset.group_changeset_user
+#, fuzzy
 msgid "Changeset Validations"
-msgstr ""
+msgstr "Validacións dos conxuntos de cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field__unknown__changeset_ids
@@ -1018,14 +1037,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_changeset.field_web_tour_tour__changeset_ids
 #: model:ir.model.fields,field_description:base_changeset.field_wizard_ir_model_menu_create__changeset_ids
 #: model:ir.ui.menu,name:base_changeset.menu_record_changeset
+#, fuzzy
 msgid "Changesets"
-msgstr ""
+msgstr "Conxuntos de cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__company_id
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field__unknown__count_changesets
@@ -1486,8 +1507,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_changeset.field_web_editor_converter_test_sub__count_changesets
 #: model:ir.model.fields,field_description:base_changeset.field_web_tour_tour__count_changesets
 #: model:ir.model.fields,field_description:base_changeset.field_wizard_ir_model_menu_create__count_changesets
+#, fuzzy
 msgid "Count Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field__unknown__count_pending_changeset_changes
@@ -1948,8 +1970,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_changeset.field_web_editor_converter_test_sub__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_changeset.field_web_tour_tour__count_pending_changeset_changes
 #: model:ir.model.fields,field_description:base_changeset.field_wizard_ir_model_menu_create__count_pending_changeset_changes
+#, fuzzy
 msgid "Count Pending Changeset Changes"
-msgstr ""
+msgstr "Contar os cambios pendentes do conxunto de cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field__unknown__count_pending_changesets
@@ -2410,379 +2433,450 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_changeset.field_web_editor_converter_test_sub__count_pending_changesets
 #: model:ir.model.fields,field_description:base_changeset.field_web_tour_tour__count_pending_changesets
 #: model:ir.model.fields,field_description:base_changeset.field_wizard_ir_model_menu_create__count_pending_changesets
+#, fuzzy
 msgid "Count Pending Changesets"
-msgstr ""
+msgstr "Contar conxuntos de cambios pendentes"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__create_uid
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__create_uid
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__create_date
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__create_date
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__display_name
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__display_name
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: base_changeset
 #: model:ir.model.fields.selection,name:base_changeset.selection__record_changeset__state__done
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_search
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_search
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__expression
+#, fuzzy
 msgid "Expression"
-msgstr ""
+msgstr "Expresión"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__field_id
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__field_id
+#, fuzzy
 msgid "Field"
-msgstr ""
+msgstr "Campo"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__field_name
+#, fuzzy
 msgid "Field Name"
-msgstr ""
+msgstr "Nome de campo"
 
 #. module: base_changeset
 #: model:ir.ui.menu,name:base_changeset.menu_changeset_field_rule
+#, fuzzy
 msgid "Field Rules"
-msgstr ""
+msgstr "Regras de campos"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__field_type
+#, fuzzy
 msgid "Field Type"
-msgstr ""
+msgstr "Tipo de campo"
 
 #. module: base_changeset
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_changeset_field_rule_search
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_search
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__id
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__id
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field_changeset_field_rule__source_model_id
+#, fuzzy
 msgid ""
 "If a source model is defined, the rule will be applied only when the change is made from this origin.  Rules without source model are global and applies to all backends.\n"
 "Rules with a source model have precedence over global rules, but if a field has no rule with a source model, the global rule is used."
 msgstr ""
+"Se se define un modelo de orixe, a regra aplicarase só cando o cambio se "
+"realice desde esta orixe. As regras sen modelo de orixe son globais e "
+"aplícanse a todos os sistemas.\n"
+"As regras cun modelo de orixe teñen precedencia sobre as globais, pero se un "
+"campo non ten ningunha regra cun modelo de orixe, emprégase a regra global."
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule____last_update
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset____last_update
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__write_uid
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__write_uid
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__write_date
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__write_date
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__model_id
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__model
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_changeset_field_rule_search
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__model
+#, fuzzy
 msgid "Model Name"
-msgstr ""
+msgstr "Nome do modelo"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__modified_by_id
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__modified_by_id
+#, fuzzy
 msgid "Modified By"
-msgstr ""
+msgstr "Modificado por"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__date
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__date
+#, fuzzy
 msgid "Modified on"
-msgstr ""
+msgstr "Modificado o"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_display
+#, fuzzy
 msgid "New"
-msgstr ""
+msgstr "Novo"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_boolean
+#, fuzzy
 msgid "New Value Boolean"
-msgstr ""
+msgstr "Novo valor booleano"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_char
+#, fuzzy
 msgid "New Value Char"
-msgstr ""
+msgstr "Novo valor de carácter"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_date
+#, fuzzy
 msgid "New Value Date"
-msgstr ""
+msgstr "Novo valor de data"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_datetime
+#, fuzzy
 msgid "New Value Datetime"
-msgstr ""
+msgstr "Novo valor de data e hora"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_float
+#, fuzzy
 msgid "New Value Float"
-msgstr ""
+msgstr "Novo valor de coma flotante"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_integer
+#, fuzzy
 msgid "New Value Integer"
-msgstr ""
+msgstr "Novo valor de número enteiro"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_monetary
+#, fuzzy
 msgid "New Value Monetary"
-msgstr ""
+msgstr "Novo valor monetario"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_reference
+#, fuzzy
 msgid "New Value Reference"
-msgstr ""
+msgstr "Novo valor de referencia"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__new_value_text
+#, fuzzy
 msgid "New Value Text"
-msgstr ""
+msgstr "Novo valor de texto"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__note
+#, fuzzy
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_boolean
+#, fuzzy
 msgid "Old Value Boolean"
-msgstr ""
+msgstr "Valor anterior booleano"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_char
+#, fuzzy
 msgid "Old Value Char"
-msgstr ""
+msgstr "Valor antigo de carácter"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_date
+#, fuzzy
 msgid "Old Value Date"
-msgstr ""
+msgstr "Valor anterior de data"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_datetime
+#, fuzzy
 msgid "Old Value Datetime"
-msgstr ""
+msgstr "Valor anterior de data e hora"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_float
+#, fuzzy
 msgid "Old Value Float"
-msgstr ""
+msgstr "Valor antigo de coma flotante"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_integer
+#, fuzzy
 msgid "Old Value Integer"
-msgstr ""
+msgstr "Valor antigo do enteiro"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_monetary
+#, fuzzy
 msgid "Old Value Monetary"
-msgstr ""
+msgstr "Valor monetario antigo"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_reference
+#, fuzzy
 msgid "Old Value Reference"
-msgstr ""
+msgstr "Valor anterior de referencia"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__old_value_text
+#, fuzzy
 msgid "Old Value Text"
-msgstr ""
+msgstr "Valor antigo de texto"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_boolean
+#, fuzzy
 msgid "Origin Value Boolean"
-msgstr ""
+msgstr "Valor de orixe booleano"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_char
+#, fuzzy
 msgid "Origin Value Char"
-msgstr ""
+msgstr "Valor de orixe Char"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_date
+#, fuzzy
 msgid "Origin Value Date"
-msgstr ""
+msgstr "Valor de orixe de data"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_datetime
+#, fuzzy
 msgid "Origin Value Datetime"
-msgstr ""
+msgstr "Valor de orixe de data e hora"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_float
+#, fuzzy
 msgid "Origin Value Float"
-msgstr ""
+msgstr "Valor de orixe decimal"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_integer
+#, fuzzy
 msgid "Origin Value Integer"
-msgstr ""
+msgstr "Valor de orixe enteiro"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_monetary
+#, fuzzy
 msgid "Origin Value Monetary"
-msgstr ""
+msgstr "Valor de orixe monetario"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_reference
+#, fuzzy
 msgid "Origin Value Reference"
-msgstr ""
+msgstr "Valor de orixe de referencia"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_text
+#, fuzzy
 msgid "Origin Value Text"
-msgstr ""
+msgstr "Valor de orixe de texto"
 
 #. module: base_changeset
 #: model:ir.model.fields.selection,name:base_changeset.selection__record_changeset__state__draft
 #: model:ir.model.fields.selection,name:base_changeset.selection__record_changeset_change__state__draft
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_search
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_search
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__prevent_self_validation
+#, fuzzy
 msgid "Prevent Self Validation"
-msgstr ""
+msgstr "Impedir a autovalidación"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__origin_value_display
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_form
+#, fuzzy
 msgid "Previous"
-msgstr ""
+msgstr "Anterior"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__record_id
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__record_id
+#, fuzzy
 msgid "Record"
-msgstr ""
+msgstr "Rexistro"
 
 #. module: base_changeset
 #. odoo-python
 #: code:addons/base_changeset/models/base.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Record Changes"
-msgstr ""
+msgstr "Cambios de rexistro"
 
 #. module: base_changeset
 #: model:ir.actions.act_window,name:base_changeset.action_record_changeset_view
 #: model:ir.model,name:base_changeset.model_record_changeset
+#, fuzzy
 msgid "Record Changeset"
-msgstr ""
+msgstr "Conxunto de cambios do rexistro"
 
 #. module: base_changeset
 #: model:ir.model,name:base_changeset.model_record_changeset_change
+#, fuzzy
 msgid "Record Changeset Change"
-msgstr ""
+msgstr "Cambio do conxunto de cambios do rexistro"
 
 #. module: base_changeset
 #: model:ir.ui.menu,name:base_changeset.menu_changeset
+#, fuzzy
 msgid "Record Changesets"
-msgstr ""
+msgstr "Conxuntos de cambios dos rexistros"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__res_id
+#, fuzzy
 msgid "Record ID"
-msgstr ""
+msgstr "ID de rexistro"
 
 #. module: base_changeset
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_form
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_tree
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_form
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_tree
+#, fuzzy
 msgid "Reject"
-msgstr ""
+msgstr "Rexeitar"
 
 #. module: base_changeset
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_form
+#, fuzzy
 msgid "Reject pending changes"
-msgstr ""
+msgstr "Rexeitar os cambios pendentes"
 
 #. module: base_changeset
 #: model:ir.model.fields.selection,name:base_changeset.selection__record_changeset_change__state__cancel
+#, fuzzy
 msgid "Rejected"
-msgstr ""
+msgstr "Rexeitado"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__rule_id
+#, fuzzy
 msgid "Rule"
-msgstr ""
+msgstr "Regra"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__smart_search
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__smart_search
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__source_model_id
+#, fuzzy
 msgid "Source Model"
-msgstr ""
+msgstr "Modelo de orixe"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__source
+#, fuzzy
 msgid "Source of the change"
-msgstr ""
+msgstr "Orixe do cambio"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset__state
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__state
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_change_search
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_record_changeset_search
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field_changeset_field_rule__model_id
+#, fuzzy
 msgid "The model this field belongs to"
-msgstr ""
+msgstr "O modelo ao que pertence este campo."
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field__unknown__count_pending_changeset_changes
@@ -3243,8 +3337,9 @@ msgstr ""
 #: model:ir.model.fields,help:base_changeset.field_web_editor_converter_test_sub__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_changeset.field_web_tour_tour__count_pending_changeset_changes
 #: model:ir.model.fields,help:base_changeset.field_wizard_ir_model_menu_create__count_pending_changeset_changes
+#, fuzzy
 msgid "The number of pending changes of this record"
-msgstr ""
+msgstr "O número de cambios pendentes deste rexistro"
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field__unknown__count_pending_changesets
@@ -3705,8 +3800,9 @@ msgstr ""
 #: model:ir.model.fields,help:base_changeset.field_web_editor_converter_test_sub__count_pending_changesets
 #: model:ir.model.fields,help:base_changeset.field_web_tour_tour__count_pending_changesets
 #: model:ir.model.fields,help:base_changeset.field_wizard_ir_model_menu_create__count_pending_changesets
+#, fuzzy
 msgid "The number of pending changesets of this record"
-msgstr ""
+msgstr "O número de conxuntos de cambios pendentes deste rexistro"
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field__unknown__count_changesets
@@ -4167,52 +4263,64 @@ msgstr ""
 #: model:ir.model.fields,help:base_changeset.field_web_editor_converter_test_sub__count_changesets
 #: model:ir.model.fields,help:base_changeset.field_web_tour_tour__count_changesets
 #: model:ir.model.fields,help:base_changeset.field_wizard_ir_model_menu_create__count_changesets
+#, fuzzy
 msgid "The overall number of changesets of this record"
-msgstr ""
+msgstr "O número total de conxuntos de cambios deste rexistro"
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field_record_changeset_change__model
+#, fuzzy
 msgid "The technical name of the model this field belongs to"
-msgstr ""
+msgstr "O nome técnico do modelo ao que pertence este campo."
 
 #. module: base_changeset
 #: model:res.groups,comment:base_changeset.group_changeset_user
+#, fuzzy
 msgid "The user will be able to apply or reject changes."
-msgstr ""
+msgstr "O usuario poderá aplicar ou rexeitar os cambios."
 
 #. module: base_changeset
 #: model:res.groups,comment:base_changeset.group_changeset_manager
+#, fuzzy
 msgid ""
 "The user will have an access to the configuration of the changeset rules."
 msgstr ""
+"O usuario terá acceso á configuración das regras dos conxuntos de cambios."
 
 #. module: base_changeset
 #. odoo-python
 #: code:addons/base_changeset/models/record_changeset_change.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "This change cannot be applied because a previous changeset for the same record is pending.\n"
 "Apply all the anterior changesets before applying this one."
 msgstr ""
+"Este cambio non se pode aplicar porque hai un conxunto de cambios anterior "
+"para o mesmo rexistro pendente.\n"
+"Aplique todos os conxuntos de cambios anteriores antes de aplicar este."
 
 #. module: base_changeset
 #. odoo-python
 #: code:addons/base_changeset/models/record_changeset_change.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "This change has already be applied."
-msgstr ""
+msgstr "Este cambio xa se aplicou."
 
 #. module: base_changeset
 #: model_terms:ir.ui.view,arch_db:base_changeset.view_changeset_field_rule_form
+#, fuzzy
 msgid "True"
-msgstr ""
+msgstr "Verdadeiro"
 
 #. module: base_changeset
 #: model:ir.model.fields,help:base_changeset.field_changeset_field_rule__expression
+#, fuzzy
 msgid ""
 "Use this rule only on records where this is true. Available variables: "
 "object, user"
 msgstr ""
+"Utilice esta regra só nos rexistros nos que isto sexa certo. Variables "
+"dispoñibles: object, user"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field__unknown__user_can_see_changeset
@@ -4673,39 +4781,44 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_changeset.field_web_editor_converter_test_sub__user_can_see_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_web_tour_tour__user_can_see_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_wizard_ir_model_menu_create__user_can_see_changeset
+#, fuzzy
 msgid "User Can See Changeset"
-msgstr ""
+msgstr "O usuario pode ver o conxunto de cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__user_can_validate_changeset
+#, fuzzy
 msgid "User Can Validate Changeset"
-msgstr ""
+msgstr "O usuario pode validar o conxunto de cambios"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_changeset_field_rule__validator_group_ids
+#, fuzzy
 msgid "Validator Groups"
-msgstr ""
+msgstr "Grupos de validación"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__verified_by_id
+#, fuzzy
 msgid "Verified By"
-msgstr ""
+msgstr "Verificado por"
 
 #. module: base_changeset
 #: model:ir.model.fields,field_description:base_changeset.field_record_changeset_change__verified_on_date
+#, fuzzy
 msgid "Verified on"
-msgstr ""
+msgstr "Verificado o"
 
 #. module: base_changeset
 #. odoo-python
 #: code:addons/base_changeset/models/record_changeset_change.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You don't have the rights to apply the changes."
-msgstr ""
+msgstr "Non ten permisos para aplicar os cambios."
 
 #. module: base_changeset
 #. odoo-python
 #: code:addons/base_changeset/models/record_changeset_change.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You don't have the rights to reject the changes."
-msgstr ""
+msgstr "Non ten permisos para rexeitar os cambios."
