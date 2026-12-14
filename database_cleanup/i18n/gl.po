@@ -9,54 +9,63 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-03-03 10:08+0000\n"
-"PO-Revision-Date: 2018-03-03 10:08+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2018\n"
+"PO-Revision-Date: 2026-12-14 18:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_create_indexes_line
+#, fuzzy
 msgid "Cleanup Create Indexes line"
-msgstr ""
+msgstr "Liña de creación de índices de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_column
+#, fuzzy
 msgid "Cleanup Purge Line Column"
-msgstr ""
+msgstr "Columna da liña de purga de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_data
+#, fuzzy
 msgid "Cleanup Purge Line Data"
-msgstr ""
+msgstr "Datos da liña de purga de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_menu
+#, fuzzy
 msgid "Cleanup Purge Line Menu"
-msgstr ""
+msgstr "Menú da liña de purga de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_model
+#, fuzzy
 msgid "Cleanup Purge Line Model"
-msgstr ""
+msgstr "Modelo da liña de purga de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_module
+#, fuzzy
 msgid "Cleanup Purge Line Module"
-msgstr ""
+msgstr "Módulo da liña de purga de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_table
+#, fuzzy
 msgid "Cleanup Purge Line Table"
-msgstr ""
+msgstr "Táboa da liña de purga de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_column__purge_line_ids
+#, fuzzy
 msgid "Columns to purge"
-msgstr ""
+msgstr "Columnas a limpar"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.cleanup_create_indexes_line_action
@@ -66,29 +75,34 @@ msgstr "Crear"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.cleanup_create_indexes_wizard_view_form
+#, fuzzy
 msgid "Create all"
-msgstr ""
+msgstr "Crear todos"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_create_indexes_wizard
+#, fuzzy
 msgid "Create indexes"
-msgstr ""
+msgstr "Crear índices"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.cleanup_create_indexes_wizard_action
 #: model:ir.ui.menu,name:database_cleanup.menu_create_indexes
+#, fuzzy
 msgid "Create missing indexes"
-msgstr ""
+msgstr "Crear índices faltantes"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.cleanup_create_indexes_line_view_tree
+#, fuzzy
 msgid "Create this index"
-msgstr ""
+msgstr "Crear este índice"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__purged
+#, fuzzy
 msgid "Created"
-msgstr ""
+msgstr "Creado"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__create_uid
@@ -132,18 +146,21 @@ msgstr "Creado en"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_data__data_id
+#, fuzzy
 msgid "Data entry"
-msgstr ""
+msgstr "Entrada de datos"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_data__purge_line_ids
+#, fuzzy
 msgid "Data to purge"
-msgstr ""
+msgstr "Datos a limpar"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_database_cleanup
+#, fuzzy
 msgid "Database cleanup"
-msgstr ""
+msgstr "Limpeza da base de datos"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__display_name
@@ -162,24 +179,28 @@ msgstr ""
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_model__display_name
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_module__display_name
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_table__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__field_id
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_field__field_id
+#, fuzzy
 msgid "Field"
-msgstr ""
+msgstr "Campo"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_ir_model_fields
+#, fuzzy
 msgid "Fields"
-msgstr ""
+msgstr "Campos"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_field__purge_line_ids
+#, fuzzy
 msgid "Fields to purge"
-msgstr ""
+msgstr "Campos a limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__id
@@ -243,44 +264,52 @@ msgstr "Última actualización en"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_menu__menu_id
+#, fuzzy
 msgid "Menu entry"
-msgstr ""
+msgstr "Entrada de menú"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_menu__purge_line_ids
+#, fuzzy
 msgid "Menus to purge"
-msgstr ""
+msgstr "Menús a limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_column__model_id
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_field__model_id
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_ir_model_data
+#, fuzzy
 msgid "Model Data"
-msgstr ""
+msgstr "Datos do modelo"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_field__model_name
+#, fuzzy
 msgid "Model Technical Name"
-msgstr ""
+msgstr "Nome técnico do modelo"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_ir_model
+#, fuzzy
 msgid "Models"
-msgstr ""
+msgstr "Modelos"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_model__purge_line_ids
+#, fuzzy
 msgid "Models to purge"
-msgstr ""
+msgstr "Modelos a limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_module__purge_line_ids
+#, fuzzy
 msgid "Modules to purge"
-msgstr ""
+msgstr "Módulos a limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__name
@@ -298,49 +327,57 @@ msgstr "Nome"
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_menus.py:0
+#, fuzzy
 msgid "No dangling menu entries found"
-msgstr ""
+msgstr "Non se atoparon entradas de menú colgantes"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_modules.py:0
+#, fuzzy
 msgid "No modules found to purge"
-msgstr ""
+msgstr "Non se atoparon módulos a limpar"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_columns.py:0
+#, fuzzy
 msgid "No orphaned columns found"
-msgstr ""
+msgstr "Non se atoparon columnas orfas"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_data.py:0
+#, fuzzy
 msgid "No orphaned data entries found"
-msgstr ""
+msgstr "Non se atoparon entradas de datos orfas"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_fields.py:0
+#, fuzzy
 msgid "No orphaned fields found"
-msgstr ""
+msgstr "Non se atoparon campos orfos"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_models.py:0
+#, fuzzy
 msgid "No orphaned models found"
-msgstr ""
+msgstr "Non se atoparon modelos orfos"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_tables.py:0
+#, fuzzy
 msgid "No orphaned tables found"
-msgstr ""
+msgstr "Non se atoparon táboas orfas"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.form_purge_wizard
+#, fuzzy
 msgid "Nothing found to clean up."
-msgstr ""
+msgstr "Non hai nada que limpar."
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_column_line
@@ -351,19 +388,22 @@ msgstr ""
 #: model:ir.actions.server,name:database_cleanup.action_purge_module_line
 #: model:ir.actions.server,name:database_cleanup.action_purge_table_line
 #: model_terms:ir.ui.view,arch_db:database_cleanup.form_purge_wizard
+#, fuzzy
 msgid "Purge"
-msgstr ""
+msgstr "Limpar"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line
+#, fuzzy
 msgid "Purge Column Abstract Wizard"
-msgstr ""
+msgstr "Asistente para limpar columnas abstractas"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_wizard__purge_line_ids
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard__purge_line_ids
+#, fuzzy
 msgid "Purge Line"
-msgstr ""
+msgstr "Liña de limpeza"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_column__wizard_id
@@ -373,135 +413,160 @@ msgstr ""
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_model__wizard_id
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_module__wizard_id
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_table__wizard_id
+#, fuzzy
 msgid "Purge Wizard"
-msgstr ""
+msgstr "Asistente de limpeza"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.form_purge_wizard
+#, fuzzy
 msgid "Purge all"
-msgstr ""
+msgstr "Limpar todos"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_columns
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_column
+#, fuzzy
 msgid "Purge columns"
-msgstr ""
+msgstr "Limpar columnas"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_data
+#, fuzzy
 msgid "Purge data"
-msgstr ""
+msgstr "Limpar datos"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_data
+#, fuzzy
 msgid "Purge data entries that refer to missing resources"
-msgstr ""
+msgstr "Limpar entradas de datos que se refiren a recursos ausentes"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_line_field
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_field
+#, fuzzy
 msgid "Purge fields"
-msgstr ""
+msgstr "Limpar campos"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_menus
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_menu
+#, fuzzy
 msgid "Purge menus"
-msgstr ""
+msgstr "Limpar menús"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_fields
 #: model:ir.actions.server,name:database_cleanup.action_purge_models
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_model
+#, fuzzy
 msgid "Purge models"
-msgstr ""
+msgstr "Limpar modelos"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_modules
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_module
+#, fuzzy
 msgid "Purge modules"
-msgstr ""
+msgstr "Limpar módulos"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_columns
+#, fuzzy
 msgid "Purge obsolete columns"
-msgstr ""
+msgstr "Limpar columnas obsoletas"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_data
+#, fuzzy
 msgid "Purge obsolete data entries"
-msgstr ""
+msgstr "Limpar entradas de datos obsoletas"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_fields
+#, fuzzy
 msgid "Purge obsolete fields"
-msgstr ""
+msgstr "Limpar campos obsoletos"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_menus
+#, fuzzy
 msgid "Purge obsolete menu entries"
-msgstr ""
+msgstr "Limpar entradas de menú obsoletas"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_models
+#, fuzzy
 msgid "Purge obsolete models"
-msgstr ""
+msgstr "Limpar modelos obsoletos"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_modules
+#, fuzzy
 msgid "Purge obsolete modules"
-msgstr ""
+msgstr "Limpar módulos obsoletos"
 
 #. module: database_cleanup
 #: model:ir.ui.menu,name:database_cleanup.menu_purge_tables
+#, fuzzy
 msgid "Purge obsolete tables"
-msgstr ""
+msgstr "Limpar táboas obsoletas"
 
 #. module: database_cleanup
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard
+#, fuzzy
 msgid "Purge stuff"
-msgstr ""
+msgstr "Limpar material"
 
 #. module: database_cleanup
 #: model:ir.actions.server,name:database_cleanup.action_purge_tables
 #: model:ir.model,name:database_cleanup.model_cleanup_purge_wizard_table
+#, fuzzy
 msgid "Purge tables"
-msgstr ""
+msgstr "Limpar táboas"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.purge_column_line_tree
+#, fuzzy
 msgid "Purge this column"
-msgstr ""
+msgstr "Limpar esta columna"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.purge_field_line_tree
+#, fuzzy
 msgid "Purge this field"
-msgstr ""
+msgstr "Limpar este campo"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.purge_menu_line_tree
+#, fuzzy
 msgid "Purge this menu"
-msgstr ""
+msgstr "Limpar este menú"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.purge_model_line_tree
+#, fuzzy
 msgid "Purge this model"
-msgstr ""
+msgstr "Limpar este modelo"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.purge_module_line_tree
+#, fuzzy
 msgid "Purge this module"
-msgstr ""
+msgstr "Limpar este módulo"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.tree_purge_line
+#, fuzzy
 msgid "Purge this record"
-msgstr ""
+msgstr "Limpar este rexistro"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.purge_table_line_tree
+#, fuzzy
 msgid "Purge this table"
-msgstr ""
+msgstr "Limpar esta táboa"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line__purged
@@ -512,29 +577,34 @@ msgstr ""
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_model__purged
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_module__purged
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_table__purged
+#, fuzzy
 msgid "Purged"
-msgstr ""
+msgstr "Limpiado"
 
 #. module: database_cleanup
 #: model:ir.model.fields.selection,name:database_cleanup.selection__cleanup_purge_line_table__table_type__base
+#, fuzzy
 msgid "SQL Table"
-msgstr ""
+msgstr "Táboa SQL"
 
 #. module: database_cleanup
 #: model:ir.model.fields.selection,name:database_cleanup.selection__cleanup_purge_line_table__table_type__view
+#, fuzzy
 msgid "SQL View"
-msgstr ""
+msgstr "Vista SQL"
 
 #. module: database_cleanup
 #: model_terms:ir.ui.view,arch_db:database_cleanup.form_purge_wizard
+#, fuzzy
 msgid "Select lines"
-msgstr ""
+msgstr "Seleccionar liñas"
 
 #. module: database_cleanup
 #. odoo-python
 #: code:addons/database_cleanup/models/purge_wizard.py:0
+#, fuzzy
 msgid "Select lines to purge"
-msgstr ""
+msgstr "Seleccione liñas para limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__smart_search
@@ -558,29 +628,34 @@ msgstr ""
 #: model:ir.model.fields,field_description:database_cleanup.field_ir_model__smart_search
 #: model:ir.model.fields,field_description:database_cleanup.field_ir_model_data__smart_search
 #: model:ir.model.fields,field_description:database_cleanup.field_ir_model_fields__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line_table__table_type
+#, fuzzy
 msgid "Table Type"
-msgstr ""
+msgstr "Tipo de táboa"
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_wizard_table__purge_line_ids
+#, fuzzy
 msgid "Tables to purge"
-msgstr ""
+msgstr "Táboas para limpar"
 
 #. module: database_cleanup
 #: model:ir.model.fields,help:database_cleanup.field_cleanup_purge_line_field__model_id
+#, fuzzy
 msgid "The model this field belongs to"
-msgstr ""
+msgstr "O modelo ao que pertence este campo."
 
 #. module: database_cleanup
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_create_indexes_line__wizard_id
 #: model:ir.model.fields,field_description:database_cleanup.field_cleanup_purge_line__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Última modificación"
