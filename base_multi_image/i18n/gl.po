@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-12-01 02:10+0000\n"
-"PO-Revision-Date: 2026-05-23 04:18+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,37 +17,40 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_multi_image
 #: model:ir.model,name:base_multi_image.model_base_multi_image_owner
+#, fuzzy
 msgid " Wizard for base multi image "
-msgstr ""
+msgstr " Asistente para a imaxe múltiple base "
 
 #. module: base_multi_image
 #: model:ir.model,name:base_multi_image.model_base_multi_image_image
+#, fuzzy
 msgid " image model for multiple image functionality "
-msgstr ""
+msgstr " modelo de imaxe para a funcionalidade de imaxes múltiples "
 
 #. module: base_multi_image
 #. odoo-python
 #: code:addons/base_multi_image/models/image.py:0
 #: model:ir.model.constraint,message:base_multi_image.constraint_base_multi_image_image_uniq_name_owner
-#, python-format
+#, fuzzy, python-format
 msgid "A document can have only one image with the same name."
-msgstr ""
+msgstr "Cada documento pode ter só unha imaxe co mesmo nome."
 
 #. module: base_multi_image
 #. odoo-python
 #: code:addons/base_multi_image/models/image.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Can not open the image %(path)s, error : %(error)s"
-msgstr ""
+msgstr "Non se pode abrir a imaxe %(path)s, erro: %(error)s"
 
 #. module: base_multi_image
 #: model_terms:ir.actions.act_window,help:base_multi_image.image_action
+#, fuzzy
 msgid "Click to add an image attached to an specific record."
-msgstr ""
+msgstr "Prema para engadir unha imaxe relacionada cun rexistro específico."
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__comments
@@ -58,9 +61,9 @@ msgstr "Comentarios"
 #. module: base_multi_image
 #. odoo-python
 #: code:addons/base_multi_image/models/image.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not retrieve URL: %(url)s: %(error)s"
-msgstr ""
+msgstr "Non se puido obter o URL: %(url)s: %(error)s"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__create_uid
@@ -79,15 +82,16 @@ msgstr "Nome a mostrar"
 
 #. module: base_multi_image
 #: model:ir.model.fields,help:base_multi_image.field_base_multi_image_image__load_from
+#, fuzzy
 msgid "Either a remote url or a file path on the server"
-msgstr ""
+msgstr "Un URL remoto ou unha ruta de ficheiro no servidor"
 
 #. module: base_multi_image
 #. odoo-python
 #: code:addons/base_multi_image/models/image.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "File size exceeds configured maximum (%s bytes)"
-msgstr ""
+msgstr "O tamaño do ficheiro supera o máximo establecido (%s bytes)"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__id
@@ -102,31 +106,37 @@ msgstr "Imaxe"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__image_1024
+#, fuzzy
 msgid "Image 1024"
-msgstr ""
+msgstr "Imaxe 1024"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__image_128
+#, fuzzy
 msgid "Image 128"
-msgstr ""
+msgstr "Imaxe 128"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__image_256
+#, fuzzy
 msgid "Image 256"
-msgstr ""
+msgstr "Imaxe 256"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__image_512
+#, fuzzy
 msgid "Image 512"
-msgstr ""
+msgstr "Imaxe 512"
 
 #. module: base_multi_image
 #. odoo-python
 #: code:addons/base_multi_image/models/image.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Image size excessive, imported images must be smaller than 42 million pixel"
 msgstr ""
+"Tamaño de imaxe excesivo, as imaxes importadas deben ser menores de 42 "
+"millóns de píxeles"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__name
@@ -156,19 +166,22 @@ msgstr "Última actualización en"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__load_from
+#, fuzzy
 msgid "Load from"
-msgstr ""
+msgstr "Cargar desde"
 
 #. module: base_multi_image
 #: model:ir.actions.act_window,name:base_multi_image.image_action
 #: model:ir.ui.menu,name:base_multi_image.image_menu
+#, fuzzy
 msgid "Multi images"
-msgstr ""
+msgstr "Varias imaxes"
 
 #. module: base_multi_image
 #: model_terms:ir.ui.view,arch_db:base_multi_image.image_form_view
+#, fuzzy
 msgid "Options"
-msgstr ""
+msgstr "Opcións"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__owner_id
@@ -178,13 +191,15 @@ msgstr "Propietario"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__owner_model
+#, fuzzy
 msgid "Owner Model"
-msgstr ""
+msgstr "Modelo propietario"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__owner_ref_id
+#, fuzzy
 msgid "Referenced Owner"
-msgstr ""
+msgstr "Propietario de referencia"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__sequence
@@ -193,15 +208,16 @@ msgstr "Secuencia"
 
 #. module: base_multi_image
 #: model:ir.model.fields,field_description:base_multi_image.field_base_multi_image_image__show_technical
+#, fuzzy
 msgid "Show Technical"
-msgstr ""
+msgstr "Mostrar técnico"
 
 #. module: base_multi_image
 #. odoo-python
 #: code:addons/base_multi_image/models/image.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The image %s doesn't exist"
-msgstr ""
+msgstr "A imaxe %s non existe"
 
 #~ msgid "Name"
 #~ msgstr "Nome"
