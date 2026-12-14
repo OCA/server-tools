@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:35+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: nsca_client
 #: model_terms:ir.ui.view,arch_db:nsca_client.view_nsca_check_form
@@ -157,21 +157,31 @@ msgstr ""
 
 #. module: nsca_client
 #: model:ir.model.fields,help:nsca_client.field_nsca_check__sms_method
+#, fuzzy
 msgid ""
 "Choose method for SMS sending:\n"
 "SMS: mass SMS\n"
 "Post as Message: log on document\n"
 "Post as Note: mass SMS with archives"
 msgstr ""
+"Escolla o método de envío por SMS:\n"
+"SMS: SMS masivos\n"
+"Publicar como mensaxe: rexistrar no documento\n"
+"Publicar como nota: SMS masivos con ficheiros"
 
 #. module: nsca_client
 #: model:ir.model.fields,help:nsca_client.field_nsca_check__mail_post_method
+#, fuzzy
 msgid ""
 "Choose method for email sending:\n"
 "EMail: send directly emails\n"
 "Post as Message: post on document and notify followers\n"
 "Post as Note: log a note on document"
 msgstr ""
+"Escolla o método de envío do correo electrónico:\n"
+"Correo electrónico: enviar correos electrónicos directamente\n"
+"Publicar como mensaxe: publicar no documento e notificar aos seguidores\n"
+"Publicar como nota: rexistrar unha nota no documento"
 
 #. module: nsca_client
 #. odoo-python
@@ -444,12 +454,13 @@ msgstr "Porto"
 
 #. module: nsca_client
 #: model:ir.model.fields,help:nsca_client.field_nsca_check__lastcall
+#, fuzzy
 msgid ""
 "Previous time the cron ran successfully, provided to the job through the "
 "context on the `lastcall` key"
 msgstr ""
-"Hora anterior na que o cron executouse correctamente, proporcionada ao "
-"traballo a través do contexto na tecla `lastcall"
+"Hora anterior en que o cron se executou correctamente, proporcionada ao "
+"traballo mediante o contexto na clave `lastcall`"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__priority
@@ -487,8 +498,9 @@ msgstr "Responsable"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__sms_template_id
+#, fuzzy
 msgid "SMS Template"
-msgstr ""
+msgstr "Modelo de SMS"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__user_id
@@ -497,13 +509,15 @@ msgstr "Programador Usuario"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__mail_post_method
+#, fuzzy
 msgid "Send as"
-msgstr ""
+msgstr "Enviar como"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__sms_method
+#, fuzzy
 msgid "Send as (SMS)"
-msgstr ""
+msgstr "Enviar como (SMS)"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__sequence
@@ -561,8 +575,9 @@ msgstr ""
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__mail_post_autofollow
+#, fuzzy
 msgid "Subscribe Recipients"
-msgstr ""
+msgstr "Subscribir aos destinatarios"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__activity_summary
@@ -608,6 +623,7 @@ msgstr ""
 
 #. module: nsca_client
 #: model:ir.model.fields,help:nsca_client.field_nsca_check__state
+#, fuzzy
 msgid ""
 "Type of server action. The following values are available:\n"
 "- 'Execute Python Code': a block of python code that will be executed\n"
@@ -619,6 +635,18 @@ msgid ""
 "- 'Create Next Activity': create an activity (Discuss)\n"
 "- 'Send SMS Text Message': send SMS, log them on documents (SMS)"
 msgstr ""
+"Tipo de acción do servidor. Estes son os valores dispoñibles:\n"
+"- 'Executar código Python': un bloque de código Python que se executará\n"
+"- 'Crear un novo rexistro': crear un novo rexistro con novos valores\n"
+"- 'Actualizar rexistro': actualizar os valores dun rexistro\n"
+"- 'Executar varias accións': definir unha acción que activa moitas outras "
+"accións\n"
+"- 'Enviar correo electrónico': publicar unha mensaxe/nota ou enviar un "
+"correo (Conversacións)\n"
+"- 'Engadir seguidores': engadir seguidores a un rexistro (Conversacións)\n"
+"- 'Crear a seguinte actividade': crear unha actividade (Conversacións)\n"
+"- 'Enviar mensaxe SMS': enviar mensaxes SMS e rexistralas nos documentos "
+"(SMS)"
 
 #. module: nsca_client
 #: model:ir.model.fields,field_description:nsca_client.field_nsca_check__usage
