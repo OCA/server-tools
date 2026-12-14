@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:35+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_time_window
 #. odoo-python
@@ -33,9 +33,9 @@ msgstr "%(record_name)s se lapela con %(other_name)s"
 #. module: base_time_window
 #. odoo-python
 #: code:addons/base_time_window/models/time_window_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "At least one time.weekday is required"
-msgstr "Polo menos requírese unha vez por semana"
+msgstr "Requírese polo menos un time.weekday"
 
 #. module: base_time_window
 #: model:ir.model.fields,field_description:base_time_window.field_time_weekday__create_uid
@@ -161,6 +161,6 @@ msgstr "Mércores"
 #. module: base_time_window
 #. odoo-python
 #: code:addons/base_time_window/models/time_window_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "{days}: From {start} to {end}"
-msgstr "{days}: De [start] a [end]"
+msgstr "{days}: De {start} a {end}"
