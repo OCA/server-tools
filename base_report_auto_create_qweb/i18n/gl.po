@@ -8,15 +8,16 @@ msgstr ""
 "Project-Id-Version: server-tools (9.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-11-26 01:45+0000\n"
-"PO-Revision-Date: 2016-06-02 09:50+0000\n"
-"Last-Translator: <>\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (http://www.transifex.com/oca/OCA-server-tools-9-0/"
 "language/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_report_auto_create_qweb
 #: model_terms:ir.ui.view,arch_db:base_report_auto_create_qweb.report_duplicate_form_view
@@ -25,8 +26,9 @@ msgstr "Cancelar"
 
 #. module: base_report_auto_create_qweb
 #: model_terms:ir.ui.view,arch_db:base_report_auto_create_qweb.report_form_view
+#, fuzzy
 msgid "Create QWeb view"
-msgstr ""
+msgstr "Crear vista QWeb"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.model.fields,field_description:base_report_auto_create_qweb.field_ir_actions_report_duplicate__create_uid
@@ -41,23 +43,27 @@ msgstr "Creado en"
 #. module: base_report_auto_create_qweb
 #: model:ir.model.fields,field_description:base_report_auto_create_qweb.field_ir_actions_report__display_name
 #: model:ir.model.fields,field_description:base_report_auto_create_qweb.field_ir_actions_report_duplicate__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: base_report_auto_create_qweb
 #: model_terms:ir.ui.view,arch_db:base_report_auto_create_qweb.report_duplicate_form_view
+#, fuzzy
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicar"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.model,name:base_report_auto_create_qweb.model_ir_actions_report_duplicate
+#, fuzzy
 msgid "Duplicate Qweb report"
-msgstr ""
+msgstr "Duplicar informe Qweb"
 
 #. module: base_report_auto_create_qweb
 #: model_terms:ir.ui.view,arch_db:base_report_auto_create_qweb.report_form_view
+#, fuzzy
 msgid "Duplicate Report"
-msgstr ""
+msgstr "Duplicar informe"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.model.fields,field_description:base_report_auto_create_qweb.field_ir_actions_report__id
@@ -83,36 +89,41 @@ msgstr "Última actualización en"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.model,name:base_report_auto_create_qweb.model_ir_actions_report
+#, fuzzy
 msgid "Report Action"
-msgstr ""
+msgstr "Acción de informe"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.actions.act_window,name:base_report_auto_create_qweb.report_duplicate_action
 #: model_terms:ir.ui.view,arch_db:base_report_auto_create_qweb.report_duplicate_form_view
+#, fuzzy
 msgid "Report duplication"
-msgstr ""
+msgstr "Duplicación de informes"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.model.fields,field_description:base_report_auto_create_qweb.field_ir_actions_report__smart_search
 #: model:ir.model.fields,field_description:base_report_auto_create_qweb.field_ir_actions_report_duplicate__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.model.fields,field_description:base_report_auto_create_qweb.field_ir_actions_report_duplicate__suffix
+#, fuzzy
 msgid "Suffix"
-msgstr ""
+msgstr "Sufixo"
 
 #. module: base_report_auto_create_qweb
 #: code:addons/base_report_auto_create_qweb/models/report_xml.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Template Name must contain at least a dot in it's name"
-msgstr ""
+msgstr "O nome do modelo debe conter polo menos un punto"
 
 #. module: base_report_auto_create_qweb
 #: model:ir.model.fields,help:base_report_auto_create_qweb.field_ir_actions_report_duplicate__suffix
+#, fuzzy
 msgid "This suffix will be added to the report"
-msgstr ""
+msgstr "Este sufixo engadirase ao informe"
 
 #. module: base_report_auto_create_qweb
 #: model_terms:ir.ui.view,arch_db:base_report_auto_create_qweb.report_duplicate_form_view
