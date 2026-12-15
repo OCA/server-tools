@@ -6,23 +6,27 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields.selection,name:autovacuum_message_attachment.selection__vacuum_rule__message_type__all
+#, fuzzy
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field__unknown__assigned_attachment_ids
@@ -417,259 +421,323 @@ msgstr ""
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_web_tour_tour__assigned_attachment_ids
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_web_tour_tour_step__assigned_attachment_ids
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_wizard_ir_model_menu_create__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model,name:autovacuum_message_attachment.model_ir_attachment
 #: model:ir.model.fields.selection,name:autovacuum_message_attachment.selection__vacuum_rule__ttype__attachment
+#, fuzzy
 msgid "Attachment"
-msgstr ""
+msgstr "Anexo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.actions.server,name:autovacuum_message_attachment.ir_cron_vacuum_attachment_ir_actions_server
+#, fuzzy
 msgid "AutoVacuum Attachments"
-msgstr ""
+msgstr "Anexos AutoVacuum"
 
 #. module: autovacuum_message_attachment
 #: model:ir.actions.server,name:autovacuum_message_attachment.ir_cron_vacuum_message_ir_actions_server
+#, fuzzy
 msgid "AutoVacuum Mails and Messages"
-msgstr ""
+msgstr "Correos e mensaxes AutoVacuum"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model,name:autovacuum_message_attachment.model_base
+#, fuzzy
 msgid "Base"
-msgstr ""
+msgstr "Base"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields.selection,name:autovacuum_message_attachment.selection__vacuum_rule__message_type__comment
+#, fuzzy
 msgid "Comment"
-msgstr ""
+msgstr "Comentario"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__description
 #: model_terms:ir.ui.view,arch_db:autovacuum_message_attachment.vacuum_rule_form_view
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields.selection,name:autovacuum_message_attachment.selection__vacuum_rule__message_type__email
+#, fuzzy
 msgid "Email"
-msgstr ""
+msgstr "Correo electrónico"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__empty_model
+#, fuzzy
 msgid "Empty Model"
-msgstr ""
+msgstr "Modelo baleiro"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__empty_subtype
+#, fuzzy
 msgid "Empty Subtype"
-msgstr ""
+msgstr "Subtipo baleiro"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__filename_pattern
+#, fuzzy
 msgid "Filename Pattern"
-msgstr ""
+msgstr "Patrón de nome de ficheiro"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__filename_pattern
+#, fuzzy
 msgid "If set, only attachments containing this pattern will be deleted."
-msgstr ""
+msgstr "Se se establece, só se eliminarán os anexos que conteñan este patrón."
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__inheriting_model
+#, fuzzy
 msgid ""
 "If set, this model will be searched and only related attachments will be deleted.\n"
 "\n"
 "N.B: model must implement _inherits to link ir.attachment"
 msgstr ""
+"Se se establece, buscarase neste modelo e só se eliminarán os anexos "
+"relacionados.\n"
+"\n"
+"N.B.: o modelo debe implementar _inherits para ligar ir.attachment"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__inheriting_model
+#, fuzzy
 msgid "Inheriting Model"
-msgstr ""
+msgstr "Modelo herdado"
 
 #. module: autovacuum_message_attachment
 #. odoo-python
 #: code:addons/autovacuum_message_attachment/models/vacuum_rule.py:0
+#, fuzzy
 msgid "Inheriting model cannot be used on rule where type is not attachment"
 msgstr ""
+"O modelo herdado non se pode utilizar nunha regra cuxo tipo non sexa anexo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model,name:autovacuum_message_attachment.model_mail_message
 #: model:ir.model.fields.selection,name:autovacuum_message_attachment.selection__vacuum_rule__ttype__message
+#, fuzzy
 msgid "Message"
-msgstr ""
+msgstr "Mensaxe"
 
 #. module: autovacuum_message_attachment
 #: model_terms:ir.ui.view,arch_db:autovacuum_message_attachment.vacuum_rule_form_view
+#, fuzzy
 msgid "Message Subtypes"
-msgstr ""
+msgstr "Subtipos de mensaxe"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__message_type
+#, fuzzy
 msgid "Message Type"
-msgstr ""
+msgstr "Tipo de mensaxe"
 
 #. module: autovacuum_message_attachment
 #: model_terms:ir.ui.view,arch_db:autovacuum_message_attachment.vacuum_rule_form_view
+#, fuzzy
 msgid "Message Vacuum Rule"
-msgstr ""
+msgstr "Regra de evacuación de mensaxes"
 
 #. module: autovacuum_message_attachment
 #: model:ir.actions.act_window,name:autovacuum_message_attachment.action_vacuum_rule
 #: model:ir.ui.menu,name:autovacuum_message_attachment.menu_action_vacuum_rule
+#, fuzzy
 msgid "Message and Attachment Vacuum Rule"
-msgstr ""
+msgstr "Regra de evacuación de mensaxes e anexos"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__message_subtype_ids
+#, fuzzy
 msgid ""
 "Message subtypes concerned by the rule. If left empty, the system won't take"
 " the subtype into account to find the messages to delete"
 msgstr ""
+"Subtipos de mensaxes afectados pola regra. Se se deixa baleiro, o sistema "
+"non terá en conta o subtipo para atopar as mensaxes que hai que eliminar"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model,name:autovacuum_message_attachment.model_autovacuum_mixin
+#, fuzzy
 msgid "Mixin used to delete messages or attachments"
-msgstr ""
+msgstr "Mixin utilizado para eliminar mensaxes ou anexos"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__model_id
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__model_filter_domain
+#, fuzzy
 msgid "Model Filter Domain"
-msgstr ""
+msgstr "Dominio do filtro de modelo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__model
+#, fuzzy
 msgid "Model code"
-msgstr ""
+msgstr "Código do modelo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__model_ids
 #: model_terms:ir.ui.view,arch_db:autovacuum_message_attachment.vacuum_rule_form_view
+#, fuzzy
 msgid "Models"
-msgstr ""
+msgstr "Modelos"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__model_ids
+#, fuzzy
 msgid ""
 "Models concerned by the rule. If left empty, it will take all models into "
 "account"
 msgstr ""
+"Modelos afectados pola regra. Se se deixa baleiro, teranse en conta todos os "
+"modelos"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__retention_time
+#, fuzzy
 msgid ""
 "Number of days the messages concerned by this rule will be keeped in the "
 "database after creation. Once the delay is passed, they will be "
 "automatically deleted."
 msgstr ""
+"Número de días que as mensaxes afectadas por esta regra se conservarán na "
+"base de datos tras a súa creación. Unha vez transcorrido o prazo, "
+"eliminaranse automaticamente."
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__retention_time
+#, fuzzy
 msgid "Retention Time"
-msgstr ""
+msgstr "Tempo de retención"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model,name:autovacuum_message_attachment.model_vacuum_rule
+#, fuzzy
 msgid "Rules Used to delete message historic"
-msgstr ""
+msgstr "Regras utilizadas para borrar o histórico de mensaxes"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_autovacuum_mixin__smart_search
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_ir_attachment__smart_search
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_mail_message__smart_search
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__message_subtype_ids
+#, fuzzy
 msgid "Subtypes"
-msgstr ""
+msgstr "Subtipo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields.selection,name:autovacuum_message_attachment.selection__vacuum_rule__message_type__notification
+#, fuzzy
 msgid "System notification"
-msgstr ""
+msgstr "Notificación do sistema"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__empty_subtype
+#, fuzzy
 msgid "Take also into account messages with no subtypes"
-msgstr ""
+msgstr "Teña en conta tamén as mensaxes sen subtipos"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__empty_model
+#, fuzzy
 msgid ""
 "Take into account attachment not linked to any model, but only if a pattern "
 "is set, to avoid deleting attachments generated/needed by odoo"
 msgstr ""
+"Ter en conta os anexos non vinculados a ningún modelo, pero só se se "
+"establece un patrón, para evitar a eliminación de anexos xerados/necesarios "
+"por Odoo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,help:autovacuum_message_attachment.field_vacuum_rule__model_id
+#, fuzzy
 msgid ""
 "Technical field used to set attributes (invisible/required, domain, "
 "etc...for other fields, like the domain filter"
 msgstr ""
+"Campo técnico utilizado para establecer atributos (invisible/requirido, "
+"dominio etc... para outros campos, como o filtro de dominio"
 
 #. module: autovacuum_message_attachment
 #. odoo-python
 #: code:addons/autovacuum_message_attachment/models/vacuum_rule.py:0
+#, fuzzy
 msgid "The Retention Time can't be 0 days"
-msgstr ""
+msgstr "O tempo de retención non pode ser 0 días"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields,field_description:autovacuum_message_attachment.field_vacuum_rule__ttype
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: autovacuum_message_attachment
 #: model:ir.model.fields.selection,name:autovacuum_message_attachment.selection__vacuum_rule__message_type__user_notification
+#, fuzzy
 msgid "User Specific Notification"
-msgstr ""
+msgstr "Notificación específica do usuario"
