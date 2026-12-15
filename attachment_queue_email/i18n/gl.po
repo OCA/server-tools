@@ -6,196 +6,250 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_attachment_queue__assigned_attachment_ids
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__assigned_attachment_ids
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_server__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_server__attachment_condition_ids
+#, fuzzy
 msgid "Attachment Condition"
-msgstr ""
+msgstr "Condición de anexo"
 
 #. module: attachment_queue_email
 #: model_terms:ir.ui.view,arch_db:attachment_queue_email.view_fetchmail_attachment_condition_form
+#, fuzzy
 msgid "Attachment Condition requirements"
-msgstr ""
+msgstr "Requisitos da condición de anexo"
 
 #. module: attachment_queue_email
 #: model_terms:ir.ui.view,arch_db:attachment_queue_email.view_email_server_form
+#, fuzzy
 msgid "Attachment Conditions"
-msgstr ""
+msgstr "Condicións de anexos"
 
 #. module: attachment_queue_email
 #: model:ir.model,name:attachment_queue_email.model_attachment_queue
+#, fuzzy
 msgid "Attachment Queue"
-msgstr ""
+msgstr "Cola de anexos"
 
 #. module: attachment_queue_email
 #: model_terms:ir.ui.view,arch_db:attachment_queue_email.view_fetchmail_attachment_condition_form
+#, fuzzy
 msgid "Attachment process"
-msgstr ""
+msgstr "Proceso de anexos"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__name
+#, fuzzy
 msgid "Condition Name"
-msgstr ""
+msgstr "Nome da condición"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__email_from
+#, fuzzy
 msgid "Email From"
-msgstr ""
+msgstr "Correo electrónico de"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_attachment_queue__fetchmail_server_id
+#, fuzzy
 msgid "Email Server"
-msgstr ""
+msgstr "Servidor de correo electrónico"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__email_subject
+#, fuzzy
 msgid "Email Subject"
-msgstr ""
+msgstr "Asunto do correo electrónico"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__email_to
+#, fuzzy
 msgid "Email To"
-msgstr ""
+msgstr "Destinatario do correo electrónico"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_attachment_queue__fetchmail_attachment_condition_id
+#, fuzzy
 msgid "FetchMail condition"
-msgstr ""
+msgstr "Condición de FetchMail"
 
 #. module: attachment_queue_email
 #: model:ir.model,name:attachment_queue_email.model_fetchmail_attachment_condition
+#, fuzzy
 msgid "Fetchmail Attachment Conditions"
-msgstr ""
+msgstr "Condicións de anexos de Fetchmail"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__file_extension
+#, fuzzy
 msgid "File Extension"
-msgstr ""
+msgstr "Extensión do ficheiro"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__file_type
+#, fuzzy
 msgid "File Type"
-msgstr ""
+msgstr "Tipo de ficheiro"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_fetchmail_server__attachment_condition_ids
+#, fuzzy
 msgid ""
 "Files attached to the emails matching these conditions will be imported in "
 "Odoo as 'Attachment Queue' objects"
 msgstr ""
+"Os ficheiros adxuntos aos correos electrónicos que cumpran estas condicións "
+"importaranse en Odoo como obxectos 'Attachment Queue'"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_fetchmail_attachment_condition__email_to
+#, fuzzy
 msgid ""
 "If empty, catches the email no matter the recipient.\n"
 "Otherwise catches the emails where the recipients emails contains the given characters."
 msgstr ""
+"Se está baleiro, captura o correo electrónico independentemente do "
+"destinatario.\n"
+"En caso contrario, captura os correos electrónicos nos que o correo do "
+"destinatario contén os caracteres indicados."
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_fetchmail_attachment_condition__email_from
+#, fuzzy
 msgid ""
 "If empty, catches the emails from every senders.\n"
 "Otherwise catches the emails where the sender's email contains the given characters"
 msgstr ""
+"Se está baleiro, captura os correos electrónicos de todos os remitentes.\n"
+"En caso contrario, captura os correos electrónicos nos que o correo do "
+"remitente contén os caracteres indicados"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_fetchmail_attachment_condition__email_subject
+#, fuzzy
 msgid ""
 "If empty, catches the emails with every kind of Subjects.\n"
 "Otherwise catches the emails where the Subject contains the given characters"
 msgstr ""
+"Se está baleiro, captura os correos electrónicos con calquera tipo de "
+"asunto.\n"
+"En caso contrario, captura os correos electrónicos nos que o asunto contén "
+"os caracteres indicados"
 
 #. module: attachment_queue_email
 #: model:ir.model,name:attachment_queue_email.model_fetchmail_server
+#, fuzzy
 msgid "Incoming Mail Server"
-msgstr ""
+msgstr "Servidor de correo de entrada"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: attachment_queue_email
 #: model_terms:ir.ui.view,arch_db:attachment_queue_email.view_fetchmail_attachment_condition_form
+#, fuzzy
 msgid "Requirements"
-msgstr ""
+msgstr "Requisitos"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__server_id
+#, fuzzy
 msgid "Server Mail"
-msgstr ""
+msgstr "Servidor de correo"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,field_description:attachment_queue_email.field_attachment_queue__smart_search
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_attachment_condition__smart_search
 #: model:ir.model.fields,field_description:attachment_queue_email.field_fetchmail_server__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_fetchmail_attachment_condition__file_type
+#, fuzzy
 msgid ""
 "The 'file type' is transmited to the 'Attachment Queue' objects created from the selected emails attachments.\n"
 "It will allow Odoo to recognize what do do with them once created."
 msgstr ""
+"O 'tipo de ficheiro' transmítese aos obxectos 'Attachment Queue' creados a "
+"partir dos anexos dos correos electrónicos seleccionados.\n"
+"Permitirá a Odoo recoñecer que facer con eles unha vez creados."
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_attachment_queue__fetchmail_attachment_condition_id
+#, fuzzy
 msgid "The Fetchmail attachment condition used to create this attachment"
-msgstr ""
+msgstr "A condición de anexos de Fetchmail utilizada para crear este anexo"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_attachment_queue__fetchmail_server_id
+#, fuzzy
 msgid "The email server used to create this attachment"
-msgstr ""
+msgstr "O servidor de correo electrónico utilizado para crear este anexo"
 
 #. module: attachment_queue_email
 #: model:ir.model.fields,help:attachment_queue_email.field_fetchmail_attachment_condition__file_extension
+#, fuzzy
 msgid ""
 "The extension (or part of the name) of the sought files. If empty, all the "
 "email's attachments will be imported."
 msgstr ""
+"A extensión (ou parte do nome) dos ficheiros buscados. Se está baleira, "
+"importaranse todos os anexos do correo electrónico."
