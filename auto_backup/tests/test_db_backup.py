@@ -92,6 +92,17 @@ class TestDbBackup(common.TransactionCase):
                 }
             )
 
+    def test_backup_log_failure(self):
+        """It should post a failed backup as HTML with an escaped traceback"""
+        rec_id = self.new_record("local")
+        with self.assertLogs(model, "ERROR"):
+            with rec_id.backup_log():
+                raise ValueError("<script>")
+        body = rec_id.message_ids[:1].body
+        self.assertIn("<p>Database backup failed.</p>", body)
+        self.assertIn("<pre>Traceback", body)
+        self.assertIn("ValueError: &lt;script&gt;", body)
+
     @patch(f"{model}._")
     def test_action_sftp_test_connection_success(self, _):
         """It should raise connection succeeded warning"""
