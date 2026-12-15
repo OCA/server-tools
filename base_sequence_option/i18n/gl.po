@@ -6,190 +6,226 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__filter_domain
+#, fuzzy
 msgid "Apply On"
-msgstr ""
+msgstr "Aplicar a"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__model
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__model
+#, fuzzy
 msgid "Apply On Model"
-msgstr ""
+msgstr "Aplicar no modelo"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__base_id
+#, fuzzy
 msgid "Base"
-msgstr ""
+msgstr "Base"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__company_id
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option__company_id
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option_line__company_id
+#, fuzzy
 msgid "Company related to this sequence option"
-msgstr ""
+msgstr "Empresa relacionada con esta opción de secuencia"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__create_uid
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__create_date
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__name
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__display_name
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: base_sequence_option
 #: model_terms:ir.ui.view,arch_db:base_sequence_option.view_ir_sequence_option_form
+#, fuzzy
 msgid "Doctype Sequence"
-msgstr ""
+msgstr "Secuencia de tipo de documento"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option_line__filter_domain
+#, fuzzy
 msgid "Find matching option by document values"
-msgstr ""
+msgstr "Buscar a opción coincidente polos valores do documento"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__id
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option__use_sequence_option
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option_line__use_sequence_option
+#, fuzzy
 msgid ""
 "If checked, Odoo will try to find the new matching sequence first, if not "
 "found, fall back to use the original Odoo sequence."
 msgstr ""
+"Se está marcada, Odoo tratará de atopar primeiro a nova secuencia "
+"coincidente; se non se atopa, usarase a secuencia orixinal de Odoo."
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__implementation
+#, fuzzy
 msgid "Implementation"
-msgstr ""
+msgstr "Implementación"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__write_uid
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__write_date
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: base_sequence_option
 #: model:ir.actions.act_window,name:base_sequence_option.action_ir_sequence_option
 #: model:ir.ui.menu,name:base_sequence_option.menu_ir_sequence_option
+#, fuzzy
 msgid "Manage Sequence Options"
-msgstr ""
+msgstr "Xestionar opcións de secuencia"
 
 #. module: base_sequence_option
 #: model_terms:ir.ui.view,arch_db:base_sequence_option.view_ir_sequence_option_form
+#, fuzzy
 msgid "Matching Domain"
-msgstr ""
+msgstr "Dominio correspondente"
 
 #. module: base_sequence_option
 #. odoo-python
 #: code:addons/base_sequence_option/models/ir_sequence_option.py:0
+#, fuzzy
 msgid "Multiple optional sequences found for this model!"
-msgstr ""
+msgstr "Atopáronse varias secuencias opcionais para este modelo!"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__name
 #: model_terms:ir.ui.view,arch_db:base_sequence_option.view_ir_sequence_option_form
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__prefix
+#, fuzzy
 msgid "Prefix"
-msgstr ""
+msgstr "Prefixo"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option_line__prefix
+#, fuzzy
 msgid "Prefix value of the record for the sequence"
-msgstr ""
+msgstr "Valor do prefixo do rexistro para a secuencia"
 
 #. module: base_sequence_option
 #: model:ir.model,name:base_sequence_option.model_ir_sequence
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__sequence_id
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: base_sequence_option
 #: model:ir.model,name:base_sequence_option.model_ir_sequence_option
+#, fuzzy
 msgid "Sequence Option Base Model"
-msgstr ""
+msgstr "Modelo base da opción de secuencia"
 
 #. module: base_sequence_option
 #: model:ir.model,name:base_sequence_option.model_ir_sequence_option_line
+#, fuzzy
 msgid "Sequence Option Line"
-msgstr ""
+msgstr "Liña de opción de secuencia"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__option_ids
+#, fuzzy
 msgid "Sequence Options"
-msgstr ""
+msgstr "Opcións de secuencia"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence__smart_search
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__smart_search
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__suffix
+#, fuzzy
 msgid "Suffix"
-msgstr ""
+msgstr "Sufixo"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option_line__suffix
+#, fuzzy
 msgid "Suffix value of the record for the sequence"
-msgstr ""
+msgstr "Valor do sufixo do rexistro para a secuencia."
 
 #. module: base_sequence_option
 #: model_terms:ir.ui.view,arch_db:base_sequence_option.view_ir_sequence_option_form
+#, fuzzy
 msgid "Use Sequence"
-msgstr ""
+msgstr "Secuencia de uso"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option__use_sequence_option
 #: model:ir.model.fields,field_description:base_sequence_option.field_ir_sequence_option_line__use_sequence_option
+#, fuzzy
 msgid "Use sequence options"
-msgstr ""
+msgstr "Utilizar opcións de secuencia"
 
 #. module: base_sequence_option
 #: model:ir.model.fields,help:base_sequence_option.field_ir_sequence_option_line__implementation
+#, fuzzy
 msgid ""
 "While assigning a sequence number to a record, the 'no gap' sequence "
 "implementation ensures that each previous sequence number has been assigned "
@@ -197,3 +233,8 @@ msgid ""
 "number upon assignment, there can still be gaps in the sequence if records "
 "are deleted. The 'no gap' implementation is slower than the standard one."
 msgstr ""
+"Ao asignar un número de secuencia a un rexistro, a implementación de "
+"secuencia «sen espazos» garante que cada número anterior xa fose asignado. "
+"Aínda que esta implementación non omitirá ningún número de secuencia ao "
+"asignalo, aínda pode haber espazos na secuencia se elimina rexistros. A "
+"implementación «sen espazo» é máis lenta que a estándar."
