@@ -6,107 +6,128 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__assigned_attachment_ids
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_mail_template__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__attachment_id
+#, fuzzy
 msgid "Attachment"
-msgstr ""
+msgstr "Anexo"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model,name:mail_template_attachment_per_lang.model_ir_attachment_language
+#, fuzzy
 msgid "Attachment Language"
-msgstr ""
+msgstr "Lingua do anexo"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model,name:mail_template_attachment_per_lang.model_mail_template
+#, fuzzy
 msgid "Email Templates"
-msgstr ""
+msgstr "Modelos de correo electrónico"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__lang
+#, fuzzy
 msgid "Language"
-msgstr ""
+msgstr "Idioma"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_mail_template__ir_attachment_language_method
+#, fuzzy
 msgid "Language Attachment Method"
-msgstr ""
+msgstr "Método de anexos por lingua"
 
 #. module: mail_template_attachment_per_lang
 #: model_terms:ir.ui.view,arch_db:mail_template_attachment_per_lang.mail_template_form
+#, fuzzy
 msgid "Language Attachments"
-msgstr ""
+msgstr "Anexos por lingua"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_mail_template__ir_attachment_language_ids
+#, fuzzy
 msgid "Language Dependent Attachments"
-msgstr ""
+msgstr "Anexos dependentes da lingua"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: mail_template_attachment_per_lang
 #: model_terms:ir.ui.view,arch_db:mail_template_attachment_per_lang.mail_template_form
+#, fuzzy
 msgid "Method"
-msgstr ""
+msgstr "Método"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields.selection,name:mail_template_attachment_per_lang.selection__mail_template__ir_attachment_language_method__partner_lang
+#, fuzzy
 msgid "Partner Language"
-msgstr ""
+msgstr "Lingua do contacto"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__smart_search
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_mail_template__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields,field_description:mail_template_attachment_per_lang.field_ir_attachment_language__mail_template_id
+#, fuzzy
 msgid "Template"
-msgstr ""
+msgstr "Modelo"
 
 #. module: mail_template_attachment_per_lang
 #: model:ir.model.fields.selection,name:mail_template_attachment_per_lang.selection__mail_template__ir_attachment_language_method__template_lang
+#, fuzzy
 msgid "Template Language"
-msgstr ""
+msgstr "Lingua do modelo"
