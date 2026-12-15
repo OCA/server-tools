@@ -6,31 +6,37 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__instance_method_name
+#, fuzzy
 msgid "A method defined on the model that takes a record and a field_name"
-msgstr ""
+msgstr "Un método definido no modelo que toma un rexistro e un field_name"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_line__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: jsonifier
 #: model:ir.model,name:jsonifier.model_base
+#, fuzzy
 msgid "Base"
-msgstr ""
+msgstr "Base"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_resolver__python_code
+#, fuzzy
 msgid ""
 "Compute the result from 'value' by setting the variable 'result'.\n"
 "\n"
@@ -48,196 +54,255 @@ msgid ""
 "To achieve this, simply return a dict like: \n"
 "{'result': {'_value': $value, '_json_key': $new_json_key}}"
 msgstr ""
+"Calcule o resultado a partir de «value» estabelecendo a variable «result».\n"
+"\n"
+"Para os resolvedores de campos:\n"
+":param record: o rexistro\n"
+":param name: nome do campo\n"
+":param value: valor do campo\n"
+":param field_type: tipo do campo\n"
+"\n"
+"Para os resolvedores globais:\n"
+":param value: dicionario JSON\n"
+":param record: o rexistro\n"
+"\n"
+"En ambos os dous tipos, pode substituír a clave json final.\n"
+"Para iso, simplemente devolva un dicionario como: \n"
+"{'result': {'_value': $value, '_json_key': $new_json_key}}"
 
 #. module: jsonifier
 #: model_terms:ir.ui.view,arch_db:jsonifier.view_ir_exports
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: jsonifier
 #: model:ir.actions.act_window,name:jsonifier.act_ui_exports_resolver_view
 #: model:ir.ui.menu,name:jsonifier.ui_exports_resolvers
+#, fuzzy
 msgid "Custom Export Resolvers"
-msgstr ""
+msgstr "Resolvedores de exportación personalizados"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports__global_resolver_id
+#, fuzzy
 msgid "Custom global resolver"
-msgstr ""
+msgstr "Resolvedor global personalizado"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_line__resolver_id
+#, fuzzy
 msgid "Custom resolver"
-msgstr ""
+msgstr "Resolvedor personalizado"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: jsonifier
 #. odoo-python
 #: code:addons/jsonifier/models/ir_exports_line.py:0
+#, fuzzy
 msgid "Either set a function or a resolver, not both."
-msgstr ""
+msgstr "Estableza unha función ou un resolvedor, non ambos os dous."
 
 #. module: jsonifier
 #: model:ir.actions.act_window,name:jsonifier.act_ui_exports_view
 #: model:ir.ui.menu,name:jsonifier.ui_exports
+#, fuzzy
 msgid "Export Fields"
-msgstr ""
+msgstr "Exportar campos"
 
 #. module: jsonifier
 #: model:ir.model,name:jsonifier.model_ir_exports_resolver
+#, fuzzy
 msgid "Export Resolver"
-msgstr ""
+msgstr "Resolvedor de exportacións"
 
 #. module: jsonifier
 #: model:ir.model,name:jsonifier.model_ir_exports
+#, fuzzy
 msgid "Exports"
-msgstr ""
+msgstr "Exportacións"
 
 #. module: jsonifier
 #: model:ir.model,name:jsonifier.model_ir_exports_line
+#, fuzzy
 msgid "Exports Line"
-msgstr ""
+msgstr "Liña de exportacións"
 
 #. module: jsonifier
 #: model:ir.model.fields.selection,name:jsonifier.selection__ir_exports_resolver__type__field
+#, fuzzy
 msgid "Field"
-msgstr ""
+msgstr "Campo"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_line__instance_method_name
+#, fuzzy
 msgid "Function"
-msgstr ""
+msgstr "Función"
 
 #. module: jsonifier
 #: model:ir.model.fields.selection,name:jsonifier.selection__ir_exports_resolver__type__global
+#, fuzzy
 msgid "Global"
-msgstr ""
+msgstr "Global"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__lang_id
+#, fuzzy
 msgid "If set, the language in which the field is exported"
-msgstr ""
+msgstr "Se se establece, o idioma no que se exporta o campo"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports__global_resolver_id
+#, fuzzy
 msgid "If set, will apply the global resolver to the result"
-msgstr ""
+msgstr "Se se establece, aplicarase o resolvedor global ao resultado"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__resolver_id
+#, fuzzy
 msgid "If set, will apply the resolver on the field value"
-msgstr ""
+msgstr "Se se establece, aplicarase o resolvedor no valor do campo"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports__language_agnostic
+#, fuzzy
 msgid ""
 "If set, will set the lang to False when exporting lines without lang, "
 "otherwise it uses the lang in the given context to export these fields"
 msgstr ""
+"Se se establece, establecerase lang a False ao exportar liñas sen lang; se "
+"non, utiliza o lang no contexto dado para exportar estes campos"
 
 #. module: jsonifier
 #: model_terms:ir.ui.view,arch_db:jsonifier.view_ir_exports
+#, fuzzy
 msgid "Index"
-msgstr ""
+msgstr "Índice"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_line__lang_id
+#, fuzzy
 msgid "Language"
-msgstr ""
+msgstr "Idioma"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports__language_agnostic
+#, fuzzy
 msgid "Language Agnostic"
-msgstr ""
+msgstr "Agnóstico de lingua"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: jsonifier
 #. odoo-python
 #: code:addons/jsonifier/models/ir_exports_line.py:0
+#, fuzzy
 msgid "Name and Target must have the same hierarchy depth"
-msgstr ""
+msgstr "Nome e Destino deben ter a mesma profundidade xerárquica"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__python_code
+#, fuzzy
 msgid "Python Code"
-msgstr ""
+msgstr "Código Python"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports__smart_search
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_line__smart_search
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_line__target
+#, fuzzy
 msgid "Target"
-msgstr ""
+msgstr "Obxectivo"
 
 #. module: jsonifier
 #: model:ir.model.fields,help:jsonifier.field_ir_exports_line__target
+#, fuzzy
 msgid ""
 "The complete path to the field where you can specify a target on the step as"
 " field:target"
 msgstr ""
+"A ruta completa ao campo onde se pode especificar un obxectivo no paso como "
+"field:target"
 
 #. module: jsonifier
 #. odoo-python
 #: code:addons/jsonifier/models/models.py:0
+#, fuzzy
 msgid ""
 "The method %(method)s of %(model)s cannot be used as a jsonify function "
 "because a parser may only name public methods. Use a public method or a "
 "callable instead."
 msgstr ""
+"O método %(method)s de %(model)s non se pode usar como función jsonify "
+"porque un analizador só pode nomear métodos públicos. Use un método público "
+"ou un invocable no seu lugar."
 
 #. module: jsonifier
 #. odoo-python
 #: code:addons/jsonifier/models/ir_exports_line.py:0
+#, fuzzy
 msgid ""
 "The target must reference the same field as in name '%(name)s' not in "
 "'%(name_with_target)s'"
 msgstr ""
+"O obxectivo debe facer referencia ao mesmo campo que no nome '%(name)s', non "
+"en '%(name_with_target)s'"
 
 #. module: jsonifier
 #: model:ir.model.fields,field_description:jsonifier.field_ir_exports_resolver__type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: jsonifier
 #. odoo-python
 #: code:addons/jsonifier/models/models.py:0
+#, fuzzy
 msgid "Wrong parser configuration for field: `%s`"
-msgstr ""
+msgstr "Configuración incorrecta do analizador sintáctico para o campo: `%s`"
