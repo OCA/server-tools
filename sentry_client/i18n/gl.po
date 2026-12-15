@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-exclamation-triangle me-1\" aria-hidden=\"true\"/>\n"
 "                                Adds roughly 5–10% per-request overhead at sample\n"
@@ -23,9 +26,16 @@ msgid ""
 "                                Recommended in production: 0.05 or below. In\n"
 "                                development, 1.0 is fine."
 msgstr ""
+"<i class=\"fa fa-exclamation-triangle me-1\" aria-hidden=\"true\"/>\n"
+"                                Engade aproximadamente un 5–10 % de "
+"sobrecarga por solicitude cunha taxa de mostraxe de 1,0 e instrumenta cada "
+"fetch/XHR.\n"
+"                                Recomendado en produción: 0,05 ou menos. En\n"
+"                                desenvolvemento, 1,0 é axeitado."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-exclamation-triangle me-1\" aria-hidden=\"true\"/>\n"
 "                                Adds ~100KB to every page and records DOM mutations\n"
@@ -34,9 +44,19 @@ msgid ""
 "                                recording only kicks in for sessions that already\n"
 "                                broke."
 msgstr ""
+"<i class=\"fa fa-exclamation-triangle me-1\" aria-hidden=\"true\"/>\n"
+"                                Engade ~100 KB a cada páxina e rexistra "
+"mutacións do DOM\n"
+"                                + consola + actividade de rede. Manteña a "
+"mostraxe de sesións\n"
+"                                saudables en 0,0 e a de erros en 1,0 para "
+"que\n"
+"                                a gravación só se active nas sesións que xa\n"
+"                                fallaron."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-exclamation-triangle me-1\" aria-hidden=\"true\"/>\n"
 "                                Browser CPU profiling is enabled but Tier 1 tracing\n"
@@ -44,33 +64,51 @@ msgid ""
 "                                — with tracing off, no profiles will be collected.\n"
 "                                Enable Tier 1 to use profiling."
 msgstr ""
+"<i class=\"fa fa-exclamation-triangle me-1\" aria-hidden=\"true\"/>\n"
+"                                A creación de perfís de CPU do navegador "
+"está activada pero o rastrexo\n"
+"                                de nivel 1 está DESACTIVADO. Os perfís só se "
+"asocian a transaccións\n"
+"                                rastrexadas — co rastrexo desactivado, non "
+"se recollerá ningún perfil.\n"
+"                                Active o nivel 1 para usar a creación de "
+"perfís."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Adds a 'Report a bug' button to the navbar that opens Sentry's user-feedback"
 " modal."
 msgstr ""
+"Engade un botón «Informar dun erro» á barra de navegación que abre a xanela "
+"de comentarios do usuario de Sentry."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Auto-instruments every fetch/XHR, navigation timing, and long-task observer."
 msgstr ""
+"Instrumenta automaticamente cada fetch/XHR, a temporización de navegación e "
+"o observador de tarefas longas."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Browser CPU profiling (Tier 3)"
-msgstr ""
+msgstr "Creación de perfís de CPU do navegador (nivel 3)"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_browser_dsn
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Browser DSN"
-msgstr ""
+msgstr "DSN do navegador"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Browser DSN, environment, and release tags. Leave blank to inherit from the "
 "sentry_* options in odoo.conf — useful when the same Sentry project is "
@@ -78,348 +116,470 @@ msgid ""
 "separate project per platform; set a dedicated Browser DSN here to split "
 "JavaScript events from backend Python events."
 msgstr ""
+"DSN do navegador, contorno e etiquetas de versión. Deixe en branco para "
+"herdar das opcións sentry_* de odoo.conf — útil cando o mesmo proxecto de "
+"Sentry se comparte co módulo `sentry` de OCA do lado do servidor. Sentry "
+"recomenda un proxecto separado por plataforma; defina aquí un DSN do "
+"navegador dedicado para separar os eventos de JavaScript dos eventos Python "
+"do backend."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "CDN base URL"
-msgstr ""
+msgstr "URL base do CDN"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Capture browser errors (Tier 0)"
-msgstr ""
+msgstr "Capturar erros do navegador (nivel 0)"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier3_logs_enabled
+#, fuzzy
 msgid "Capture console logs"
-msgstr ""
+msgstr "Capturar rexistros de consola"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Capture console logs (Tier 3)"
-msgstr ""
+msgstr "Capturar rexistros de consola (nivel 3)"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Captures JS Self-Profiling samples for traced transactions. Requires Tier 1 "
 "tracing AND a `Document-Policy: js-profiling` HTTP header on the document "
 "response."
 msgstr ""
+"Captura mostras de auto-creación de perfís de JS para transaccións "
+"rastrexadas. Require o rastrexo de nivel 1 E unha cabeceira HTTP `Document-"
+"Policy: js-profiling` na resposta do documento."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_tier3_profiling_enabled
+#, fuzzy
 msgid ""
 "Captures JS Self-Profiling samples for traced transactions. Requires the "
 "page to be served with a `Document-Policy: js-profiling` HTTP header — "
 "without it the integration registers but never collects samples. See "
 "CONFIGURE."
 msgstr ""
+"Captura mostras de auto-creación de perfís de JS para transaccións "
+"rastrexadas. Require que a páxina se sirva cunha cabeceira HTTP `Document-"
+"Policy: js-profiling` — sen ela a integración rexístrase pero nunca recolle "
+"mostras. Vexa CONFIGURE."
 
 #. module: sentry_client
 #: model:ir.model,name:sentry_client.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Connection"
-msgstr ""
+msgstr "Conexión"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_users__sentry_client_replay_optout
+#, fuzzy
 msgid "Disable Sentry session replay"
-msgstr ""
+msgstr "Desactivar a gravación de sesións de Sentry"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier3_profiling_enabled
+#, fuzzy
 msgid "Enable browser CPU profiling"
-msgstr ""
+msgstr "Activar a creación de perfís de CPU do navegador"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_enabled
+#, fuzzy
 msgid "Enable browser error reporting"
-msgstr ""
+msgstr "Activar o informe de erros do navegador"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier1_tracing_enabled
+#, fuzzy
 msgid "Enable performance monitoring (Tier 1)"
-msgstr ""
+msgstr "Activar a monitorización de rendemento (nivel 1)"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier2_replay_enabled
+#, fuzzy
 msgid "Enable session replay (Tier 2)"
-msgstr ""
+msgstr "Activar a gravación de sesións (nivel 2)"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier3_feedback_enabled
+#, fuzzy
 msgid "Enable user feedback widget"
-msgstr ""
+msgstr "Activar o widget de comentarios do usuario"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Environment"
-msgstr ""
+msgstr "Contorno"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_environment
+#, fuzzy
 msgid "Environment tag"
-msgstr ""
+msgstr "Etiqueta de contorno"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Forwards `console.log`/`console.warn`/`console.error` calls as Sentry Log "
 "entries. Spammy without filtering — recommended only when debugging a "
 "specific issue."
 msgstr ""
+"Reenvía as chamadas `console.log`/`console.warn`/`console.error` como "
+"entradas de rexistro de Sentry. Xera moito ruído sen filtrar — recomendado "
+"só cando se depura un problema concreto."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_tier2_session_sample_rate
+#, fuzzy
 msgid ""
 "Fraction of HEALTHY user sessions to record. Keep at 0.0 unless you have a "
 "specific UX debugging need."
 msgstr ""
+"Fracción de sesións de usuario SAUDABLES que rexistrar. Manteña 0.0 agás que "
+"teña unha necesidade específica de depuración de UX."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_tier1_traces_sample_rate
+#, fuzzy
 msgid ""
 "Fraction of requests to record performance traces for. 0.0 = none, 1.0 = "
 "all. Recommended in production: 0.05 or below."
 msgstr ""
+"Fracción de solicitudes das que rexistrar trazas de rendemento. 0.0 = "
+"ningunha, 1.0 = todas. Recomendado en produción: 0.05 ou menos."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_tier2_error_sample_rate
+#, fuzzy
 msgid ""
 "Fraction of sessions that hit an error to record. 1.0 means every errored "
 "session is captured for replay."
 msgstr ""
+"Fracción de sesións nas que se produce un erro que rexistrar. 1.0 significa "
+"que se captura cada sesión con erros para a súa repetición."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_tier3_profiles_sample_rate
+#, fuzzy
 msgid ""
 "Fraction of traced transactions for which to also capture a browser CPU "
 "profile. 0.0 = none, 1.0 = all. Recommended in production: 0.05 or below."
 msgstr ""
+"Fracción de transaccións rastrexadas das que capturar tamén un perfil de CPU "
+"do navegador. 0.0 = ningún, 1.0 = todos. Recomendado en produción: 0.05 ou "
+"menos."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Healthy-session sample (0.0–1.0)"
-msgstr ""
+msgstr "Mostra de sesións saudables (0.0–1.0)"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier2_session_sample_rate
+#, fuzzy
 msgid "Healthy-session sample rate"
-msgstr ""
+msgstr "Taxa de mostraxe de sesións saudables"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Loads the Sentry browser SDK on every page; reports uncaught JS errors and "
 "unhandled promise rejections. ~30KB bundle, negligible runtime cost. "
 "Requires a Browser DSN above or in the sentry_* options in odoo.conf."
 msgstr ""
+"Carga o SDK do navegador de Sentry en cada páxina; informa de erros de JS "
+"non capturados e de rexeitamentos de promesas non xestionados. Paquete duns "
+"30 KB, custo de execución insignificante. Require un DSN do navegador arriba "
+"ou nas opcións sentry_* de odoo.conf."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "On-error sample (0.0–1.0)"
-msgstr ""
+msgstr "Mostra de sesións con erro (0.0–1.0)"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier2_error_sample_rate
+#, fuzzy
 msgid "On-error session sample rate"
-msgstr ""
+msgstr "Taxa de mostraxe de sesións con erro"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Performance monitoring (Tier 1)"
-msgstr ""
+msgstr "Monitorización do rendemento (Nivel 1)"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.view_users_form_admin_inherit
 #: model_terms:ir.ui.view,arch_db:sentry_client.view_users_form_preferences_inherit
+#, fuzzy
 msgid "Privacy"
-msgstr ""
+msgstr "Privacidade"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier3_profiles_sample_rate
+#, fuzzy
 msgid "Profiles sample rate"
-msgstr ""
+msgstr "Taxa de mostraxe de perfís"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Profiles sample rate (0.0–1.0)"
-msgstr ""
+msgstr "Taxa de mostraxe de perfís (0.0–1.0)"
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_browser_dsn
+#, fuzzy
 msgid ""
 "Public Sentry DSN for the browser project. Leave blank to reuse the "
 "`sentry_dsn` option from odoo.conf. Sentry recommends a separate project per"
 " platform (Python vs. JavaScript-Browser); set this to that project's DSN. "
 "Browser DSNs are public by design and safe to expose to end users."
 msgstr ""
+"DSN público de Sentry para o proxecto do navegador. Déixeo en branco para "
+"reutilizar a opción `sentry_dsn` de odoo.conf. Sentry recomenda un proxecto "
+"separado por plataforma (Python fronte a JavaScript-Navegador); defina aquí "
+"o DSN dese proxecto. Os DSN do navegador son públicos por deseño e é seguro "
+"expoñelos aos usuarios finais."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Records DOM mutations, console activity, and network requests for sessions."
 msgstr ""
+"Rexistra mutacións do DOM, actividade da consola e solicitudes de rede para "
+"as sesións."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Release"
-msgstr ""
+msgstr "Versión"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_release
+#, fuzzy
 msgid "Release tag"
-msgstr ""
+msgstr "Etiqueta de versión"
 
 #. module: sentry_client
 #. odoo-javascript
 #: code:addons/sentry_client/static/src/js/feedback_systray.esm.js:0
+#, fuzzy
 msgid "Report a bug"
-msgstr ""
+msgstr "Informar dun erro"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "SDK version"
-msgstr ""
+msgstr "Versión do SDK"
 
 #. module: sentry_client
 #. odoo-python
 #: code:addons/sentry_client/models/res_config_settings.py:0
+#, fuzzy
 msgid ""
 "Sentry Browser DSN must be a public DSN — it is served to every browser. "
 "Remove the ':<secret>' part."
 msgstr ""
+"O DSN do navegador de Sentry debe ser un DSN público: sérvese a todos os "
+"navegadores. Retire a parte ':<secret>'."
 
 #. module: sentry_client
 #. odoo-python
 #: code:addons/sentry_client/models/res_config_settings.py:0
+#, fuzzy
 msgid ""
 "Sentry Browser DSN must be of the form "
 "https://<public_key>@<host>/<project_id>. Got: %(dsn)s"
 msgstr ""
+"O DSN do navegador de Sentry debe ter a forma https://<public_key>@<host>/"
+"<project_id>. Recibido: %(dsn)s"
 
 #. module: sentry_client
 #. odoo-python
 #: code:addons/sentry_client/models/res_config_settings.py:0
+#, fuzzy
 msgid ""
 "Sentry Browser DSN must start with 'http://' or 'https://'. Got: %(dsn)s"
 msgstr ""
+"O DSN do navegador de Sentry debe comezar por 'http://' ou 'https://'. "
+"Recibido: %(dsn)s"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Sentry Browser Monitoring"
-msgstr ""
+msgstr "Monitorización do navegador con Sentry"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_cdn_base
+#, fuzzy
 msgid "Sentry SDK source URL"
-msgstr ""
+msgstr "URL de orixe do SDK de Sentry"
 
 #. module: sentry_client
 #. odoo-python
 #: code:addons/sentry_client/models/res_config_settings.py:0
+#, fuzzy
 msgid ""
 "Sentry SDK source URL must start with '/', 'http://', or 'https://'. Got: "
 "%(url)s"
 msgstr ""
+"A URL de orixe do SDK de Sentry debe comezar por '/', 'http://' ou 'https://"
+"'. Recibido: %(url)s"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_cdn_version
+#, fuzzy
 msgid "Sentry SDK version"
-msgstr ""
+msgstr "Versión do SDK de Sentry"
 
 #. module: sentry_client
 #. odoo-javascript
 #: code:addons/sentry_client/static/src/js/feedback_systray.esm.js:0
+#, fuzzy
 msgid ""
 "Sentry feedback is not active. Enable Tier 3 → Feedback in Settings, then "
 "reload the page."
 msgstr ""
+"Os comentarios de Sentry non están activos. Active «Nivel 3 → Comentarios» "
+"nos Axustes e despois recargue a páxina."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_users__sentry_client_replay_optout
+#, fuzzy
 msgid ""
 "Sentry session replay records DOM changes, console activity, and network "
 "requests for any session that hits an error. Enable this to keep that "
 "recording off for your own sessions, regardless of the database-wide Tier 2 "
 "toggle. Server-wide error capture (Tier 0) is unaffected."
 msgstr ""
+"A repetición de sesións de Sentry rexistra cambios no DOM, actividade da "
+"consola e solicitudes de rede para calquera sesión na que se produza un "
+"erro. Active isto para manter desactivado ese rexistro nas súas propias "
+"sesións, independentemente do interruptor de Nivel 2 de toda a base de "
+"datos. A captura de erros de todo o servidor (Nivel 0) non se ve afectada."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Session replay (Tier 2)"
-msgstr ""
+msgstr "Repetición de sesións (Nivel 2)"
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__smart_search
 #: model:ir.model.fields,field_description:sentry_client.field_res_users__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_environment
+#, fuzzy
 msgid ""
 "Tags every browser event with this environment (e.g. 'production-web', "
 "'staging-web'). Leave blank to inherit from the `sentry_*` options in "
 "odoo.conf."
 msgstr ""
+"Etiqueta cada evento do navegador con este contorno (por exemplo, "
+"'production-web', 'staging-web'). Déixeo en branco para herdalo das opcións "
+"`sentry_*` de odoo.conf."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_release
+#, fuzzy
 msgid ""
 "Tags every browser event with this release identifier (e.g. the asset-bundle"
 " hash or a deploy SHA). Leave blank to inherit from the `sentry_*` options "
 "in odoo.conf."
 msgstr ""
+"Etiqueta cada evento do navegador con este identificador de versión (por "
+"exemplo, o hash do paquete de recursos ou un SHA de despregamento). Déixeo "
+"en branco para herdalo das opcións `sentry_*` de odoo.conf."
 
 #. module: sentry_client
 #: model:ir.model.fields,field_description:sentry_client.field_res_config_settings__sentry_client_tier1_traces_sample_rate
+#, fuzzy
 msgid "Traces sample rate"
-msgstr ""
+msgstr "Taxa de mostraxe de trazas"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "Traces sample rate (0.0–1.0)"
-msgstr ""
+msgstr "Taxa de mostraxe de trazas (0.0–1.0)"
 
 #. module: sentry_client
 #: model:ir.model,name:sentry_client.model_res_users
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "User feedback widget (Tier 3)"
-msgstr ""
+msgstr "Widget de comentarios do usuario (Nivel 3)"
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_enabled
+#, fuzzy
 msgid ""
 "When enabled and a DSN is configured (either above or via the `sentry_dsn` "
 "option in odoo.conf), the Sentry browser SDK is loaded into the Odoo web "
 "client and captures uncaught JS errors and unhandled promise rejections."
 msgstr ""
+"Cando está activado e hai un DSN configurado (ben arriba, ben mediante a "
+"opción `sentry_dsn` de odoo.conf), o SDK do navegador de Sentry cárgase no "
+"cliente web de Odoo e captura erros de JS non capturados e rexeitamentos de "
+"promesas non xestionados."
 
 #. module: sentry_client
 #: model:ir.model.fields,help:sentry_client.field_res_config_settings__sentry_client_cdn_base
+#, fuzzy
 msgid ""
 "Where the Sentry browser SDK bundle is loaded from. Defaults to the bundle "
 "vendored inside this module so no external network call is needed. Override "
 "to point at a mirror or back at the public CDN at https://browser.sentry-"
 "cdn.com."
 msgstr ""
+"De onde se carga o paquete do SDK do navegador de Sentry. De forma "
+"predeterminada, o paquete incluído neste módulo, polo que non se necesita "
+"ningunha chamada de rede externa. Modifíqueo para apuntar a un espello ou de "
+"novo á CDN pública en https://browser.sentry-cdn.com."
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "https://<public_key>@sentry.example.com/<project_id>"
-msgstr ""
+msgstr "https://<public_key>@sentry.example.com/<project_id>"
 
 #. module: sentry_client
 #: model_terms:ir.ui.view,arch_db:sentry_client.res_config_settings_view_form
+#, fuzzy
 msgid "production-web"
-msgstr ""
+msgstr "production-web"
