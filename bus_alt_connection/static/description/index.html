@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>Bus Alt Connection</title>
+<title>README.rst</title>
 <style type="text/css">
 
 /*
@@ -429,6 +429,33 @@ statement (<a class="reference external" href="https://github.com/odoo/odoo/blob
 PgBouncer.</p>
 <p>That’s what this module implements, by overriding the relevant method
 of the <a class="reference external" href="https://github.com/odoo/odoo/blob/12.0/addons/bus/models/bus.py#L105">Dispatcher</a>.</p>
+</div>
+<div class="section" id="what-about-cron-workers">
+<h2>What about cron workers?</h2>
+<p>Since Odoo 15, the cron workers (<tt class="docutils literal"><span class="pre">--workers</span></tt> &gt; 0) and cron threads
+(<tt class="docutils literal"><span class="pre">--workers=0</span></tt>) are woken up through a <tt class="docutils literal">LISTEN cron_trigger</tt> on the
+<tt class="docutils literal">postgres</tt> database, with the same PgBouncer limitation: in
+<tt class="docutils literal">transaction</tt> mode the notifications are lost, and triggered crons only
+run at the next periodic wake-up (up to one minute later).</p>
+<p>This module also redirects that listening connection to the alternate
+host/port, while the connections processing the jobs keep going through
+PgBouncer. Mind that there is one such direct connection per cron worker
+(<tt class="docutils literal">max_cron_threads</tt>) plus the bus dispatcher, to account for in
+PostgreSQL’s <tt class="docutils literal">max_connections</tt>.</p>
+<p>It also makes the cron workers resilient to a PgBouncer restart: when their
+listening connection goes through PgBouncer, restarting PgBouncer kills them,
+and they crash in a loop on respawn until PgBouncer is back.</p>
+<p>If you manage PgBouncer’s configuration yourself, an alternative is to use
+the <tt class="docutils literal">session</tt> pool mode for the <tt class="docutils literal">postgres</tt> database only, which both
+listeners use:</p>
+<pre class="code ini literal-block">
+<span class="k">[databases]</span><span class="w">
+</span><span class="na">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">host=db-01 port=5432</span><span class="w">
+</span><span class="na">postgres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">host=db-01 port=5432 pool_mode=session</span><span class="w">
+
+</span><span class="k">[pgbouncer]</span><span class="w">
+</span><span class="na">pool_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">transaction</span>
+</pre>
 <p><strong>Table of contents</strong></p>
 </div>
 <div class="section" id="installation">
@@ -444,6 +471,10 @@ of the <a class="reference external" href="https://github.com/odoo/odoo/blob/12.
 </span><span class="na">(...)</span><span class="w">
 </span><span class="na">server_wide_modules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">web,bus_alt_connection</span>
 </pre>
+<p>Loading it server-wide is mandatory: the cron workers open their listening
+connection at startup, before any database registry is loaded. If the module
+is only loaded as part of a database’s registry, the cron connection is
+silently not redirected.</p>
 </div>
 <div class="section" id="configuration">
 <h2>Configuration</h2>
@@ -452,8 +483,8 @@ of the <a class="reference external" href="https://github.com/odoo/odoo/blob/12.
 <li><p class="first">Either by defining environment variables:</p>
 <blockquote>
 <ul class="simple">
-<li><tt class="docutils literal"><span class="pre">IMDISPATCHER_DB_HOST=db-01</span></tt></li>
-<li><tt class="docutils literal">IMDISPATCHER_DB_PORT=5432</tt></li>
+<li><tt class="docutils literal"><span class="pre">ODOO_IMDISPATCHER_DB_HOST=db-01</span></tt></li>
+<li><tt class="docutils literal">ODOO_IMDISPATCHER_DB_PORT=5432</tt></li>
 </ul>
 </blockquote>
 </li>
@@ -465,6 +496,26 @@ of the <a class="reference external" href="https://github.com/odoo/odoo/blob/12.
 </span><span class="na">(...)</span><span class="w">
 </span><span class="na">imdispatcher_db_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">db-01</span><span class="w">
 </span><span class="na">imdispatcher_db_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5432</span>
+</pre>
+<p>The cron workers’ listening connection uses the same settings by default.
+If it needs a different host/port, you can override them:</p>
+<ul>
+<li><p class="first">Either by defining environment variables:</p>
+<blockquote>
+<ul class="simple">
+<li><tt class="docutils literal"><span class="pre">ODOO_CRON_DB_HOST=db-01</span></tt></li>
+<li><tt class="docutils literal">ODOO_CRON_DB_PORT=5432</tt></li>
+</ul>
+</blockquote>
+</li>
+<li><p class="first">Or in Odoo’s configuration file:</p>
+</li>
+</ul>
+<pre class="code ini literal-block">
+<span class="k">[options]</span><span class="w">
+</span><span class="na">(...)</span><span class="w">
+</span><span class="na">cron_db_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">db-01</span><span class="w">
+</span><span class="na">cron_db_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5432</span>
 </pre>
 </div>
 <div class="section" id="bug-tracker">
@@ -487,6 +538,8 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <h3>Contributors</h3>
 <ul class="simple">
 <li>Nils Hamerlinck &lt;<a class="reference external" href="mailto:nils&#64;trobz.com">nils&#64;trobz.com</a>&gt;</li>
+<li>Moisés López &lt;<a class="reference external" href="mailto:moylop260&#64;vauxoo.com">moylop260&#64;vauxoo.com</a>&gt;</li>
+<li>Denis Leemann &lt;<a class="reference external" href="mailto:denis.leemann&#64;camptocamp.com">denis.leemann&#64;camptocamp.com</a>&gt;</li>
 </ul>
 </div>
 <div class="section" id="maintainers">

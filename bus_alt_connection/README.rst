@@ -112,6 +112,38 @@ of the Dispatcher_.
 .. _here: https://github.com/odoo/odoo/blob/12.0/addons/bus/models/bus.py#L166
 .. _Dispatcher: https://github.com/odoo/odoo/blob/12.0/addons/bus/models/bus.py#L105
 
+What about cron workers?
+========================
+
+Since Odoo 15, the cron workers (``--workers`` > 0) and cron threads
+(``--workers=0``) are woken up through a ``LISTEN cron_trigger`` on the
+``postgres`` database, with the same PgBouncer limitation: in
+``transaction`` mode the notifications are lost, and triggered crons only
+run at the next periodic wake-up (up to one minute later).
+
+This module also redirects that listening connection to the alternate
+host/port, while the connections processing the jobs keep going through
+PgBouncer. Mind that there is one such direct connection per cron worker
+(``max_cron_threads``) plus the bus dispatcher, to account for in
+PostgreSQL's ``max_connections``.
+
+It also makes the cron workers resilient to a PgBouncer restart: when their
+listening connection goes through PgBouncer, restarting PgBouncer kills them,
+and they crash in a loop on respawn until PgBouncer is back.
+
+If you manage PgBouncer's configuration yourself, an alternative is to use
+the ``session`` pool mode for the ``postgres`` database only, which both
+listeners use:
+
+.. code-block:: ini
+
+  [databases]
+  * = host=db-01 port=5432
+  postgres = host=db-01 port=5432 pool_mode=session
+
+  [pgbouncer]
+  pool_mode = transaction
+
 **Table of contents**
 
 .. contents::
@@ -134,6 +166,11 @@ But you need to load it server-wide:
   (...)
   server_wide_modules = web,bus_alt_connection
 
+Loading it server-wide is mandatory: the cron workers open their listening
+connection at startup, before any database registry is loaded. If the module
+is only loaded as part of a database's registry, the cron connection is
+silently not redirected.
+
 Configuration
 =============
 
@@ -141,8 +178,8 @@ You need to define how to connect directly to the database:
 
 * Either by defining environment variables:
 
-    - ``IMDISPATCHER_DB_HOST=db-01``
-    - ``IMDISPATCHER_DB_PORT=5432``
+    - ``ODOO_IMDISPATCHER_DB_HOST=db-01``
+    - ``ODOO_IMDISPATCHER_DB_PORT=5432``
 
 * Or in Odoo's configuration file:
 
@@ -152,6 +189,23 @@ You need to define how to connect directly to the database:
   (...)
   imdispatcher_db_host = db-01
   imdispatcher_db_port = 5432
+
+The cron workers' listening connection uses the same settings by default.
+If it needs a different host/port, you can override them:
+
+* Either by defining environment variables:
+
+    - ``ODOO_CRON_DB_HOST=db-01``
+    - ``ODOO_CRON_DB_PORT=5432``
+
+* Or in Odoo's configuration file:
+
+.. code-block:: ini
+
+  [options]
+  (...)
+  cron_db_host = db-01
+  cron_db_port = 5432
 
 Bug Tracker
 ===========
@@ -175,6 +229,8 @@ Contributors
 ~~~~~~~~~~~~
 
 * Nils Hamerlinck <nils@trobz.com>
+* Moisés López <moylop260@vauxoo.com>
+* Denis Leemann <denis.leemann@camptocamp.com>
 
 Maintainers
 ~~~~~~~~~~~
