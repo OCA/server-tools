@@ -6,83 +6,108 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid ""
 "<b>IMPORTANT:</b> Please note that enabling smart search may affect the "
 "performance of searches and the system in general."
 msgstr ""
+"<b>IMPORTANTE:</b> Teña en conta que a activación da busca intelixente pode "
+"afectar o rendemento das buscas e do sistema en xeral."
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid ""
 "<b>Smart Name Search</b>: when searching for a record from another record "
 "through the m2o/m2m widgets, for example when adding a Product in a Sales "
 "Order Line or when selecting a Contact in an Invoice."
 msgstr ""
+"<b>Busca intelixente por nome</b>: ao buscar un rexistro a partir doutro a "
+"través dos widgets m2o/m2m, por exemplo ao engadir un Produto nunha Liña de "
+"pedido ou ao seleccionar un Contacto nunha Factura."
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid ""
 "<b>Smart Search Fields</b>. You can define a set of fields by which we want "
 "to search"
 msgstr ""
+"<b>Campos de busca intelixente</b>. Pódese definir un conxunto de campos "
+"polos que queremos buscar"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid ""
 "<b>Smart Search</b>: when searching in list, kanban and other views, the "
 "first option will be to search using \"Smart Search\""
 msgstr ""
+"<b>Busca intelixente</b>: ao buscar en listas, kanban e outras vistas, a "
+"primeira opción será buscar mediante \"Busca intelixente\""
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,field_description:base_name_search_improved.field_ir_model__add_smart_search
+#, fuzzy
 msgid "Add Smart Search"
-msgstr ""
+msgstr "Engadir busca intelixente"
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,help:base_name_search_improved.field_ir_model__add_smart_search
+#, fuzzy
 msgid "Add Smart Search on search views"
-msgstr ""
+msgstr "Engadir busca intelixente nas vistas de busca"
 
 #. module: base_name_search_improved
 #: model:ir.model,name:base_name_search_improved.model_base
+#, fuzzy
 msgid "Base"
-msgstr ""
+msgstr "Base"
 
 #. module: base_name_search_improved
 #. odoo-python
 #: code:addons/base_name_search_improved/models/ir_model.py:0
+#, fuzzy
 msgid "Couldn't eval Name Search Domain (%s)"
-msgstr ""
+msgstr "Non se puido avaliar o nome do dominio de busca (%s)"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid "Custom Search"
-msgstr ""
+msgstr "Busca personalizada"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid ""
 "Define a <b>Smart Search Domain</b> (for example, only show internal users "
 "and not portal users)"
 msgstr ""
+"Definir un <b>Smart Search Domain</b> (por exemplo, mostrar só a usuarios "
+"internos e non a usuarios do portal)"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_tree
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "Dominio"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid ""
 "If \"Smart Search\" has been activated, searches will have a more \"relaxed\" behaviour. Odoo natively searches for records that include the phrases entered as they are entered. When activating this option it will search for records that contain entered words regardless of the order in which they are entered. For example if we search for a Contact \"Fred Flinstone\", Odoo would by default only return those records that contain exactly that phrase. With Smart Search active any record containing the words \"Fred\" and \"Flinstone\" will be returned.\n"
 "                        <br/>\n"
@@ -90,34 +115,52 @@ msgid ""
 "\n"
 "                        By enabling Smart Search you can also add configure these two optional behaviours:"
 msgstr ""
+"Se a \"Busca intelixente\" foi activada, as buscas terán un comportamento "
+"máis \"relaxado\". Odoo busca de forma nativa rexistros que inclúan as "
+"frases introducidas tal e como se introducen. Ao activar esta opción buscará "
+"os rexistros que conteñan as palabras introducidas independentemente da orde "
+"en que se introduzan. Por exemplo se buscamos un Contacto \"Pedro "
+"Picapiedra\", Odoo por defecto só devolverá aqueles rexistros que conteñan "
+"exactamente esa frase. Coa Busca intelixente activa calquera rexistro que "
+"conteña as palabras \"Pedro\" e \"Picapiedra\" será devolto.\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"\n"
+"                        Ao activar a Busca intelixente tamén pode engadir "
+"configurar estes dous comportamentos opcionais:"
 
 #. module: base_name_search_improved
 #: model:ir.model,name:base_name_search_improved.model_ir_model
+#, fuzzy
 msgid "Models"
-msgstr ""
+msgstr "Modelos"
 
 #. module: base_name_search_improved
 #. odoo-python
 #: code:addons/base_name_search_improved/models/ir_model.py:0
+#, fuzzy
 msgid "Name Search Domain must be a list of tuples"
-msgstr ""
+msgstr "O dominio de busca por nome debe ser unha lista de tuplas"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_tree
+#, fuzzy
 msgid "Search Fields"
-msgstr ""
+msgstr "Campos de busca"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_search
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_tree
+#, fuzzy
 msgid "Smart Name Search"
-msgstr ""
+msgstr "Busca intelixente por nome"
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,field_description:base_name_search_improved.field_ir_model__use_smart_name_search
+#, fuzzy
 msgid "Smart Name Search Enabled?"
-msgstr ""
+msgstr "Busca intelixente por nome activada?"
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,field_description:base_name_search_improved.field__unknown__smart_search
@@ -460,44 +503,54 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_name_search_improved.field_wizard_ir_model_menu_create__smart_search
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_search
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_tree
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid "Smart Search (search view)"
-msgstr ""
+msgstr "Busca intelixente (vista de busca)"
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,field_description:base_name_search_improved.field_ir_model__name_search_domain
+#, fuzzy
 msgid "Smart Search Domain"
-msgstr ""
+msgstr "Dominio de busca intelixente"
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,field_description:base_name_search_improved.field_ir_model__name_search_ids
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid "Smart Search Fields"
-msgstr ""
+msgstr "Campos de busca intelixente"
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,field_description:base_name_search_improved.field_ir_model__smart_search_warning
+#, fuzzy
 msgid "Smart Search Warning"
-msgstr ""
+msgstr "Aviso de busca intelixente"
 
 #. module: base_name_search_improved
 #: model_terms:ir.ui.view,arch_db:base_name_search_improved.view_model_form_new
+#, fuzzy
 msgid "Smart Search can be activated in two complementary ways:"
-msgstr ""
+msgstr "A busca intelixente pode activarse de dúas formas complementarias:"
 
 #. module: base_name_search_improved
 #: model:ir.actions.act_window,name:base_name_search_improved.action_improved_name_search
 #: model:ir.ui.menu,name:base_name_search_improved.menu_improved_name_search
+#, fuzzy
 msgid "Smart Searches"
-msgstr ""
+msgstr "Buscas intelixentes"
 
 #. module: base_name_search_improved
 #: model:ir.model.fields,help:base_name_search_improved.field_ir_model__use_smart_name_search
+#, fuzzy
 msgid ""
 "Use Smart Search for 'name_search', this will affect when searching from "
 "other records (for eg. from m2o fields"
 msgstr ""
+"Use Smart Search para 'name_search', isto afectará cando busque desde outros "
+"rexistros (por ex. desde campos m2o"
