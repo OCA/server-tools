@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
@@ -22,129 +24,186 @@ msgstr ""
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/common.py:0
+#, fuzzy
 msgid "'%s' sheet not found"
-msgstr ""
+msgstr "Folla '%s' non atopada"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_export_xlsx_wizard__state
 #: model:ir.model.fields,help:excel_import_export.field_import_xlsx_wizard__state
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_report__state
+#, fuzzy
 msgid ""
 "* Choose: wizard show in user selection mode\n"
 "* Get: wizard show results from user action"
 msgstr ""
+"* Escoller: o asistente mostra o modo de selección do usuario\n"
+"* Obter: o asistente mostra os resultados da acción do usuario"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<b>Cell</b>: Location of data in excel sheet (e.g., A1, B1, ...)"
 msgstr ""
+"<b>Cell</b>: Localización dos datos na folla de Excel (por exemplo, A1, B1, "
+"...)"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Continue</b>: If not selected, start rolling with specified first row "
 "cells. If selected, continue from previous one2many field"
 msgstr ""
+"<b>Continuar</b>: se non se selecciona, comeza a percorrer coas celas "
+"especificadas da primeira fila. Se se selecciona, continúa desde o campo "
+"one2many anterior"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Extend</b>: If selected, extend one row after one data row in order to "
 "preserve the sum line"
 msgstr ""
+"<b>Estender</b>: se se selecciona, estende unha fila despois dunha fila de "
+"datos para conservar a liña de suma"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Field Cond.</b>: Python code in <code>$</code><code>{...}</code> to "
 "manipulate field value, e.g., if field = product_id, <code>value</code> will"
 " represent product object, e.g., <code>$</code><code>{value and "
 "value.uom_id.name or \"\"}</code>"
 msgstr ""
+"<b>Cond. do campo</b>: código Python en <code>$</code><code>{...}</code> "
+"para manipular o valor do campo; por exemplo, se o campo é product_id, <code>"
+"value</code> representará o obxecto do produto, por exemplo, <code>$</code>"
+"<code>{value and value.uom_id.name or \"\"}</code>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Field Cond.</b>: Python code in <code>$</code><code>{...}</code> value "
 "will represent data from excel cell, e.g., if A1 = 'ABC', <code>value</code>"
 " will represent 'ABC', e.g., <code>$</code><code>{value == \"ABC\" and \"X\""
 " or \"Y\"}</code> thus can change from cell value to other value for import."
 msgstr ""
+"<b>Cond. do campo</b>: o valor do código Python en <code>$</code><code>{...}"
+"</code> representará os datos da cela de Excel; por exemplo, se A1 = 'ABC', "
+"<code>value</code> representará 'ABC', por exemplo, <code>$</code><code>"
+"{value == \"ABC\" and \"X\" or \"Y\"}</code>, polo que pode cambiar do valor "
+"da cela a outro valor para a importación."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<b>Field</b>: Field of the record to be imported to, e.g., product_id"
 msgstr ""
+"<b>Campo</b>: campo do rexistro ao que se importará, por exemplo, product_id"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Field</b>: Field of the record, e.g., product_id.uom_id.name. They are "
 "orm compliant."
 msgstr ""
+"<b>Campo</b>: campo do rexistro, por exemplo, product_id.uom_id.name. "
+"Cumpren coas normas."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>No Delete</b>: By default, all one2many lines will be deleted before "
 "import. Select this, to avoid deletion"
 msgstr ""
+"<b>Sen eliminar</b>: de forma predeterminada, todas as liñas one2many "
+"eliminaranse antes da importación. Seleccione isto para evitar a eliminación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<b>Note:</b>"
-msgstr ""
+msgstr "<b>Nota:</b>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Row Field</b>: Use _HEAD_ for the record itself, and one2many field "
 "(e.g., line_ids) for row data"
 msgstr ""
+"<b>Campo de fila</b>: use _HEAD_ para o propio rexistro e un campo one2many "
+"(por exemplo, line_ids) para os datos da fila"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Row Field</b>: Use _HEAD_ for the record itself, and one2many field for "
 "row data, e.g., order_line, line_ids<code>[max_row]</code> where "
 "<code>[max_row]</code> is optional number of rows to import"
 msgstr ""
+"<b>Campo de fila</b>: utilice _HEAD_ para o propio rexistro e un campo "
+"one2many para os datos da fila, por exemplo, order_line, line_ids<code>"
+"[max_row]</code> onde <code>[max_row]</code> é un número opcional de filas "
+"para importar"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<b>Sheet</b>: Name (e.g., Sheet 1) or index (e.g., 1) of excel sheet"
 msgstr ""
+"<b>Folla</b>: nome (p. ex., Folla 1) ou índice (p. ex., 1) da folla de Excel"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Sheet</b>: Name (e.g., Sheet 1) or index (e.g., 1) of excel sheet to "
 "export data to"
 msgstr ""
+"<b>Folla</b>: nome (por exemplo, folla 1) ou índice (por exemplo, 1) da "
+"folla de Excel á que exportar datos"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Style w/Cond.</b>: Conditional style by python code in "
 "<code>#?...?</code>, e.g., apply style for specific product, "
 "<code>#?value.name == \"ABC\" and #{font=bold;fill=red} or None?</code>"
 msgstr ""
+"<b>Estilo con Cond.</b>: estilo condicional mediante código Python en <code>"
+"#?...?</code>, por exemplo, aplicar un estilo a un produto específico, <code>"
+"#?value.name == \"ABC\" and #{font=bold;fill=red} or None?</code>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<b>Style</b>: Default style in <code>#{...}</code> that apply to each cell, "
 "e.g., <code>#{align=left;style=text}</code>. See module's <b>style.py</b> "
 "for available styles."
 msgstr ""
+"<b>Estilo</b>: estilo predeterminado en <code>#{...}</code> que se aplica a "
+"cada cela, por exemplo, <code>#{align=left;style=text}</code>. Consulte o <b>"
+"style.py</b> do módulo para coñecer os estilos dispoñibles."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<b>Sum</b>: Add sum value on last row, <code>@{sum}</code>"
-msgstr ""
+msgstr "<b>Suma</b>: engada o valor da suma na última fila, <code>@{sum}</code>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<code class=\"oe_grey\">\n"
 "{\n"
@@ -176,78 +235,134 @@ msgid ""
 "\n"
 "                                </code>"
 msgstr ""
+"<code class=\"oe_grey\">\n"
+"{\n"
+"    '__EXPORT__': {\n"
+"        'sale_order': {  # a folla pode ser un nome (cadea) ou un índice "
+"(enteiro)\n"
+"            '_HEAD_': {\n"
+"                'B2': 'partner_id.display_name<span>$</span>{value or \"\"}#"
+"{align=left;style=text}',\n"
+"                'B3': 'name<span>$</span>{value or \"\"}#"
+"{align=left;style=text}',\n"
+"            },\n"
+"            'line_ids': {  # prefixe con _CONT_ para continuar as filas "
+"desde o campo de fila anterior\n"
+"                'A6': 'product_id.display_name<span>$</span>{value or \"\"}#"
+"{style=text}',\n"
+"                'C6': 'product_uom_qty<span>$</span>{value or 0}#"
+"{style=number}',\n"
+"                'E6': 'price_unit<span>$</span>{value or 0}#{style=number}"
+"',\n"
+"                'G6': 'price_subtotal<span>$</span>{value or 0}#"
+"{style=number}',\n"
+"            },\n"
+"        },\n"
+"    },\n"
+"    '__IMPORT__': {\n"
+"        'sale_order': {  # a folla pode ser un nome (cadea) ou un índice "
+"(enteiro)\n"
+"            'order_line': {  # prefixe con _NODEL_ para non eliminar as "
+"filas antes da importación\n"
+"                'A6': 'product_id',\n"
+"                'C6': 'product_uom_qty',\n"
+"                'E6': 'price_unit<span>$</span>{value &gt; 0 and value or 0}"
+"',\n"
+"            },\n"
+"        },\n"
+"    },\n"
+"    '__POST_IMPORT__': '<span>$</span>{object.post_import_do_something()}',\n"
+"}\n"
+"\n"
+"                                </code>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<code>date, datetime, time</code>: some useful python classes"
-msgstr ""
+msgstr "<code>date, datetime, time</code>: algunhas clases útiles de Python"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<code>model</code>: active model, e.g., self.env['my.model']"
-msgstr ""
+msgstr "<code>modelo</code>: modelo activo, por exemplo, self.env['my.model']"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "<code>object</code>: record object or line object depends on <b>Row "
 "Field</b>"
 msgstr ""
+"<code>obxecto</code>: o obxecto do rexistro ou o obxecto da liña depende do "
+"<b>campo de fila</b>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<code>value</code>: value from <b>Cell</b>"
-msgstr ""
+msgstr "<code>valor</code>: valor da <b>Cela</b>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "<code>value</code>: value from <b>Field</b>"
-msgstr ""
+msgstr "<code>valor</code>: valor do <b>campo</b>"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add Export Action"
-msgstr ""
+msgstr "Engadir acción de exportación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add Import Action"
-msgstr ""
+msgstr "Engadir acción de importación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add Report Menu"
-msgstr ""
+msgstr "Engadir menú de informes"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add data column"
-msgstr ""
+msgstr "Engadir columna de datos"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add header section"
-msgstr ""
+msgstr "Engadir sección de cabeceira"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add new report menu at root level"
-msgstr ""
+msgstr "Engadir un novo menú de informes no nivel raíz"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add row section"
-msgstr ""
+msgstr "Engadir sección de fila"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Add sheet section"
-msgstr ""
+msgstr "Engadir sección de folla"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_report__choose_template
+#, fuzzy
 msgid "Allow Choose Template"
-msgstr ""
+msgstr "Permitir escoller modelo"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__assigned_attachment_ids
@@ -261,110 +376,133 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__assigned_attachment_ids
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__assigned_attachment_ids
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_xlsx_styles
+#, fuzzy
 msgid "Available styles for excel"
-msgstr ""
+msgstr "Estilos dispoñibles para excel"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_import__no_delete
+#, fuzzy
 msgid ""
 "By default, all rows will be deleted before import.\n"
 "Select No Delete, otherwise"
 msgstr ""
+"De forma predeterminada, todas as filas borraranse antes da importación.\n"
+"Seleccione Non borrar, do contrario"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__csv_delimiter
+#, fuzzy
 msgid "CSV Delimiter"
-msgstr ""
+msgstr "Delimitador CSV"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__csv_extension
+#, fuzzy
 msgid "CSV File Extension"
-msgstr ""
+msgstr "Extensión de ficheiro CSV"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__csv_quote
+#, fuzzy
 msgid "CSV Quoting"
-msgstr ""
+msgstr "Entrecomillado CSV"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__post_import_hook
+#, fuzzy
 msgid ""
 "Call a function after successful import, i.e.,\n"
 "${object.post_import_do_something()}"
 msgstr ""
+"Chamar a unha función tras unha importación correcta, é dicir,\n"
+"${object.post_import_do_something()}"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.export_xlsx_wizard
 #: model_terms:ir.ui.view,arch_db:excel_import_export.import_xlsx_wizard
 #: model_terms:ir.ui.view,arch_db:excel_import_export.report_xlsx_wizard
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__excel_cell
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__excel_cell
+#, fuzzy
 msgid "Cell"
-msgstr ""
+msgstr "Cela"
 
 #. module: excel_import_export
 #: model:ir.model.fields.selection,name:excel_import_export.selection__export_xlsx_wizard__state__choose
 #: model:ir.model.fields.selection,name:excel_import_export.selection__import_xlsx_wizard__state__choose
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_report__state__choose
+#, fuzzy
 msgid "Choose"
-msgstr ""
+msgstr "Escoller"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "Choose Template:"
-msgstr ""
+msgstr "Escolla o modelo:"
 
 #. module: excel_import_export
 #: model_terms:ir.actions.act_window,help:excel_import_export.action_xlsx_template
+#, fuzzy
 msgid "Click to create a XLSX Template Object."
-msgstr ""
+msgstr "Faga clic para crear un obxecto de modelo XLSX."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.export_xlsx_wizard
 #: model_terms:ir.ui.view,arch_db:excel_import_export.import_xlsx_wizard
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.export_xlsx_wizard
+#, fuzzy
 msgid "Complete Prepare File (.xlsx)"
-msgstr ""
+msgstr "Ficheiro preparado completo (.xlsx)"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "Complete Prepare Report (.xlsx)"
-msgstr ""
+msgstr "Informe de preparación completo (.xlsx)"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__is_cont
+#, fuzzy
 msgid "Continue"
-msgstr ""
+msgstr "Continuar"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_export__is_cont
+#, fuzzy
 msgid "Continue data rows after last data row"
-msgstr ""
+msgstr "Continuar as filas de datos despois da última fila de datos"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__to_csv
+#, fuzzy
 msgid "Convert file into CSV format on export"
-msgstr ""
+msgstr "Converter o ficheiro en formato CSV ao exportalo"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__to_csv
+#, fuzzy
 msgid "Convert to CSV?"
-msgstr ""
+msgstr "Converter a CSV?"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__create_uid
@@ -373,8 +511,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__create_uid
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__create_uid
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__create_date
@@ -383,34 +522,40 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__create_date
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__create_date
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: excel_import_export
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_export__section_type__data
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_import__section_type__data
+#, fuzzy
 msgid "Data"
-msgstr ""
+msgstr "Datos"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__style
+#, fuzzy
 msgid "Default Style"
-msgstr ""
+msgstr "Estilo predeterminado"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_xlsx_template_export
+#, fuzzy
 msgid "Detailed of how excel data will be exported"
-msgstr ""
+msgstr "Detalle de como se exportarán os datos de Excel"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_xlsx_template_import
+#, fuzzy
 msgid "Detailed of how excel data will be imported"
-msgstr ""
+msgstr "Detalle de como se importarán os datos de Excel"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__display_name
@@ -419,236 +564,300 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__display_name
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__display_name
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "Document must be in %s states"
-msgstr ""
+msgstr "O documento debe estar en %s estados"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "Document must be in draft state"
-msgstr ""
+msgstr "O documento debe estar en estado de borrador"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__use_report_wizard
+#, fuzzy
 msgid "Easy Reporting"
-msgstr ""
+msgstr "Informes fáciles"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid ""
 "Error deleting data\n"
 "%s"
 msgstr ""
+"Erro ao borrar datos\n"
+"%s"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_export.py:0
+#, fuzzy
 msgid ""
 "Error filling data into Excel sheets\n"
 "%s"
 msgstr ""
+"Erro ao introducir datos nas follas de Excel\n"
+"%s"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid "Error importing data"
-msgstr ""
+msgstr "Erro ao importar datos"
 
 #. module: excel_import_export
 #: model:ir.model.fields.selection,name:excel_import_export.selection__ir_actions_report__report_type__excel
+#, fuzzy
 msgid "Excel"
-msgstr ""
+msgstr "Excel"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_xlsx_export
+#, fuzzy
 msgid "Excel Export AbstractModel"
-msgstr ""
+msgstr "Modelo abstracto de exportación de Excel"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_xlsx_import
+#, fuzzy
 msgid "Excel Import AbstractModel"
-msgstr ""
+msgstr "Modelo abstracto de importación de Excel"
 
 #. module: excel_import_export
 #: model:ir.ui.menu,name:excel_import_export.menu_excel_import_export
+#, fuzzy
 msgid "Excel Import/Export"
-msgstr ""
+msgstr "Importación/Exportación Excel"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_report.py:0
 #: code:addons/excel_import_export/wizard/export_xlsx_wizard.py:0
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "Excel Report"
-msgstr ""
+msgstr "Informe Excel"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_xlsx_report
+#, fuzzy
 msgid "Excel Report AbstractModel"
-msgstr ""
+msgstr "Modelo abstracto de informe de Excel"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_xlsx_template
+#, fuzzy
 msgid "Excel template file and instruction"
-msgstr ""
+msgstr "Ficheiro de modelo de Excel e instrucións"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.report_xlsx_wizard
+#, fuzzy
 msgid "Execute"
-msgstr ""
+msgstr "Executar"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "Execute Report"
-msgstr ""
+msgstr "Executar informe"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__export_ids
 #: model_terms:ir.ui.view,arch_db:excel_import_export.export_xlsx_wizard
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Export"
-msgstr ""
+msgstr "Exportar"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__export_action_id
+#, fuzzy
 msgid "Export Action"
-msgstr ""
+msgstr "Acción de exportación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "Export Instruction is how to write data from an active data record to specified cells in excel sheet.\n"
 "                                  For example, an active record can be a sale order that user want to export.\n"
 "                                  The record itself will be mapped to the header part of excel sheet. The record can contain multiple one2many fields, which will be written as data lines.\n"
 "                                  You can look at following instruction as Excel Sheet(s), each with 1 header section (_HEAD_) and multiple row sections (one2many fields)."
 msgstr ""
+"A instrución de exportación indica como escribir datos dun rexistro de datos "
+"activo en celas concretas dunha folla de Excel.\n"
+"                                  Por exemplo, un rexistro activo pode ser "
+"un pedido de venda que o usuario desexa exportar.\n"
+"                                  O propio rexistro asignarase á parte da "
+"cabeceira da folla de Excel. O rexistro pode conter varios campos one2many, "
+"que se escribirán como liñas de datos.\n"
+"                                  Pode ver as seguintes instrucións como "
+"follas de Excel, cada unha cunha sección de cabeceira (_HEAD_) e varias "
+"seccións de fila (campos one2many)."
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__is_extend
+#, fuzzy
 msgid "Extend"
-msgstr ""
+msgstr "Estender"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_export__is_extend
+#, fuzzy
 msgid "Extend a blank row after filling each record, to extend the footer"
 msgstr ""
+"Estender unha fila en branco despois de encher cada rexistro, para estender "
+"o pé de páxina"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__field_name
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__field_name
+#, fuzzy
 msgid "Field"
-msgstr ""
+msgstr "Campo"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__field_cond
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__field_cond
+#, fuzzy
 msgid "Field Cond."
-msgstr ""
+msgstr "Campo Cond."
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__data
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_report__data
+#, fuzzy
 msgid "File"
-msgstr ""
+msgstr "Ficheiro"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "File \"%(fname)s\" not found in template, %(name)s."
-msgstr ""
+msgstr "Ficheiro \"%(fname)s\" non atopado no modelo, %(name)s."
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__datas
+#, fuzzy
 msgid "File Content"
-msgstr ""
+msgstr "Contido do ficheiro"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__name
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_report__name
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__fname
+#, fuzzy
 msgid "File Name"
-msgstr ""
+msgstr "Nome do ficheiro"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Following are more explaination on each column:"
-msgstr ""
+msgstr "A continuación atopará máis explicacións sobre cada columna:"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "Following show very simple example of the dictionary construct.\n"
 "                                    Normally, this will be within templates.xml file within addons."
 msgstr ""
+"A continuación móstrase un exemplo moi simple da construción do dicionario.\n"
+"                                    Normalmente, isto estará dentro do "
+"ficheiro templates.xml dentro de addons."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "For code block <code>$</code><code>{...}</code> and <code>#?...?</code>, "
 "following object are available,"
 msgstr ""
+"Para o bloque de código <code>$</code><code>{...}</code> e <code>#?...?</"
+"code>, están dispoñibles os seguintes obxectos,"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "For code block <code>$</code><code>{...}</code>, following object are "
 "available,"
 msgstr ""
+"Para o bloque de código <code>$</code><code>{...}</code>, están dispoñibles "
+"os seguintes obxectos,"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_report_xlsx_wizard
+#, fuzzy
 msgid "Generic Report Wizard, used with template reporting option"
 msgstr ""
+"Asistente para informes xenéricos, utilizado coa opción de informes de modelo"
 
 #. module: excel_import_export
 #: model:ir.model.fields.selection,name:excel_import_export.selection__export_xlsx_wizard__state__get
 #: model:ir.model.fields.selection,name:excel_import_export.selection__import_xlsx_wizard__state__get
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_report__state__get
+#, fuzzy
 msgid "Get"
-msgstr ""
+msgstr "Obter"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.export_xlsx_wizard
+#, fuzzy
 msgid "Get Import Template"
-msgstr ""
+msgstr "Obter modelo de importación"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__gname
+#, fuzzy
 msgid "Group Name"
-msgstr ""
+msgstr "Nome do grupo"
 
 #. module: excel_import_export
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_export__section_type__head
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_import__section_type__head
+#, fuzzy
 msgid "Head"
-msgstr ""
+msgstr "Cabeceira"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Help with Export Instruction"
-msgstr ""
+msgstr "Axuda coas instrucións de exportación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Help with Import Instruction"
-msgstr ""
+msgstr "Axuda coas instrucións de importación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.export_xlsx_wizard
+#, fuzzy
 msgid "Here is the exported file:"
-msgstr ""
+msgstr "Aquí está o ficheiro exportado:"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "Here is the report file:"
-msgstr ""
+msgstr "Aquí está o ficheiro do informe:"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__id
@@ -657,157 +866,208 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__id
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__id
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_export__row_field
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template_import__row_field
+#, fuzzy
 msgid "If section type is row, this field is required"
-msgstr ""
+msgstr "Se o tipo de sección é fila, este campo é obrigatorio"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_export.py:0
+#, fuzzy
 msgid ""
 "IllegalCharacterError\n"
 "Some exporting data contain special character\n"
 "%s"
 msgstr ""
+"Erro de carácter ilegal\n"
+"Algúns datos de exportación conteñen caracteres especiais.\n"
+"%s"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__import_ids
 #: model_terms:ir.ui.view,arch_db:excel_import_export.import_xlsx_wizard
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Import"
-msgstr ""
+msgstr "Importar"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__import_action_id
+#, fuzzy
 msgid "Import Action"
-msgstr ""
+msgstr "Importar acción"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "Import Excel"
-msgstr ""
+msgstr "Importar Excel"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__import_file
+#, fuzzy
 msgid "Import File (*.xlsx)"
-msgstr ""
+msgstr "Importar ficheiro (*.xlsx)"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__filename
+#, fuzzy
 msgid "Import File Name"
-msgstr ""
+msgstr "Nome do ficheiro de importación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.import_xlsx_wizard
+#, fuzzy
 msgid "Import File Template"
-msgstr ""
+msgstr "Importar modelo de ficheiro"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__attachment_ids
+#, fuzzy
 msgid "Import File(s) (*.xlsx)"
-msgstr ""
+msgstr "Importar ficheiros (*.xlsx)"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "Import Instruction is how to get data from excel sheet and write them to an active record.\n"
 "                                  For example, user create a sales order document, and want to import order lines from excel.\n"
 "                                  In reverse direction to exporting, data from excel's cells will be mapped to record fields during import.\n"
 "                                  Cells can be mapped to record in header section (_HEAD_) and data table can be mapped to row section (one2many field, begins from specifed cells."
 msgstr ""
+"A instrución de importación é como obter datos dunha folla de Excel e "
+"escribilos nun rexistro activo.\n"
+"                                  Por exemplo, o usuario crea un documento "
+"de pedido de vendas e desexa importar liñas de pedido desde Excel.\n"
+"                                  En dirección inversa á exportación, os "
+"datos das celas de Excel asignaranse aos campos de rexistro durante a "
+"importación.\n"
+"                                  As celas pódense asignar a rexistros na "
+"sección de cabeceira (_HEAD_) e a táboa de datos pódese asignar á sección de "
+"filas (campo un a moitos, comeza desde as celas especificadas)."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.import_xlsx_wizard
+#, fuzzy
 msgid "Import Successful!"
-msgstr ""
+msgstr "Importación exitosa!"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "In header section part, map data fields (e.g., number, partner_id.name) into"
 " cells (e.g., B1, B2)."
 msgstr ""
+"Na parte da sección de cabeceira, asignar os campos de datos (por exemplo, "
+"número, partner_id.name) ás celas (por exemplo, B1, B2)."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "In header section, map cells (e.g., B1, B2) into data fields (e.g., number, "
 "partner_id)."
 msgstr ""
+"Na sección de cabeceira, asignar as celas (por exemplo, B1, B2) aos campos "
+"de datos (por exemplo, número, partner_id)."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "In row section, data list will be rolled out from one2many row field (e.g., "
 "order_line), and map data field (i.e., product_id.name, uom_id.name, qty) "
 "into the first row cells to start rolling (e.g., A6, B6, C6)."
 msgstr ""
+"Na sección de filas, a lista de datos despregarase desde o campo de fila "
+"one2many (por exemplo, order_line) e o campo de datos do mapa (é dicir, "
+"product_id.name, uom_id.name, qty) ás celas da primeira fila para comezar a "
+"rodar (por exemplo, A6, B6, C6)."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid ""
 "In row section, data table from excel can be imported to one2many row field "
 "(e.g., order_line) by mapping cells on first row onwards (e.g., A6, B6, C6) "
 "to fields (e.g., product_id, uom_id, qty)"
 msgstr ""
+"Na sección de filas, a táboa de datos de Excel pódese importar a un campo de "
+"fila one2many (p. ex., order_line) asignando celas da primeira fila en "
+"diante (p. ex., A6, B6, C6) aos campos (p. ex., product_id, uom_id, qty)"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Input Instruction (Dict.)"
-msgstr ""
+msgstr "Instrución de entrada (Dict.)"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__instruction
+#, fuzzy
 msgid "Instruction"
-msgstr ""
+msgstr "Instrución"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__input_instruction
+#, fuzzy
 msgid "Instruction (Input)"
-msgstr ""
+msgstr "Instrución (entrada)"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__instruction
+#, fuzzy
 msgid "Instruction on how to import/export, prepared by system."
-msgstr ""
+msgstr "Instrución sobre como importar/exportar, preparada polo sistema."
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid "Invalid declaration, %s has no valid field type"
-msgstr ""
+msgstr "Declaración non válida, %s non ten ningún tipo de campo válido"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid "Invalid file style, only .xls or .xlsx file allowed"
-msgstr ""
+msgstr "Estilo de ficheiro non válido, só se permiten ficheiros .xls ou .xlsx"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/common.py:0
+#, fuzzy
 msgid "Invalid style type %s"
-msgstr ""
+msgstr "Tipo de estilo non válido %s"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/common.py:0
+#, fuzzy
 msgid "Invalid value %(value)s for style type %(key)s"
-msgstr ""
+msgstr "Valor non válido %(value)s para o tipo de estilo %(key)s"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_export.py:0
+#, fuzzy
 msgid ""
 "Key Error\n"
 "%s"
 msgstr ""
+"Erro de clave\n"
+"%s"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__write_uid
@@ -816,8 +1076,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__write_uid
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__write_uid
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__write_date
@@ -826,248 +1087,296 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__write_date
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__write_date
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__gname
+#, fuzzy
 msgid ""
 "Multiple template of same model, can belong to same group,\n"
 "result in multiple template selection"
 msgstr ""
+"Varios modelos do mesmo modelo, poden pertencer ao mesmo grupo,\n"
+"dar como resultado unha selección de varios modelos"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__no_delete
+#, fuzzy
 msgid "No Delete"
-msgstr ""
+msgstr "Sen eliminar"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid "No data_dict['__IMPORT__'] in template %s"
-msgstr ""
+msgstr "Non hai data_dict['__IMPORT__'] no modelo %s"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_template.py:0
+#, fuzzy
 msgid "No file content!"
-msgstr ""
+msgstr "Sen contido de ficheiro!"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_report.py:0
 #: code:addons/excel_import_export/wizard/export_xlsx_wizard.py:0
+#, fuzzy
 msgid "No file in %s"
-msgstr ""
+msgstr "Ningún ficheiro en %s"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_report.py:0
 #: code:addons/excel_import_export/wizard/export_xlsx_wizard.py:0
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "No template found"
-msgstr ""
+msgstr "Non se atopou ningún modelo"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_export.py:0
+#, fuzzy
 msgid "Not enough worksheets"
-msgstr ""
+msgstr "Non hai suficientes follas de traballo"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/ir_report.py:0
+#, fuzzy
 msgid "Only one id is allowed for excel_import_export"
-msgstr ""
+msgstr "Só se permite unha identificación para excel_import_export"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__redirect_action
+#, fuzzy
 msgid "Optional action, redirection after finish import operation"
 msgstr ""
+"Acción opcional, redirección despois de finalizar a operación de importación"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__csv_extension
+#, fuzzy
 msgid "Optional for CSV, default is .csv"
-msgstr ""
+msgstr "Opcional para CSV, o valor predeterminado é .csv"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__csv_delimiter
+#, fuzzy
 msgid "Optional for CSV, default is comma."
-msgstr ""
+msgstr "Opcional para CSV, o valor predeterminado é a coma."
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__csv_quote
+#, fuzzy
 msgid "Optional for CSV, default is full quoting."
-msgstr ""
+msgstr "Opcional para CSV, o valor predeterminado é o entrecomillado completo."
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "Please select Excel file to import"
-msgstr ""
+msgstr "Seleccione o ficheiro Excel para importar"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/common.py:0
+#, fuzzy
 msgid "Position %s is not valid"
-msgstr ""
+msgstr "A posición %s non é válida"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__post_import_hook
+#, fuzzy
 msgid "Post Import Function Hook"
-msgstr ""
+msgstr "Gancho de función posterior á importación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Post Import Hook"
-msgstr ""
+msgstr "Gancho posterior á importación"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid ""
 "Post import operation error\n"
 "%s"
 msgstr ""
+"Erro de operación posterior á importación\n"
+"%s"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_export.py:0
+#, fuzzy
 msgid "Records in %s exceed max records allowed"
-msgstr ""
+msgstr "Os rexistros en %s superan o máximo de rexistros permitidos"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Remove Export Action"
-msgstr ""
+msgstr "Retirar acción de exportación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Remove Import Action"
-msgstr ""
+msgstr "Retirar acción de importación"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Remove Report Menu"
-msgstr ""
+msgstr "Retirar menú Informe"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_ir_actions_report
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__report_action_id
+#, fuzzy
 msgid "Report Action"
-msgstr ""
+msgstr "Acción de informe"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__report_menu_id
+#, fuzzy
 msgid "Report Menu"
-msgstr ""
+msgstr "Menú Informe"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__result_model_id
+#, fuzzy
 msgid "Report Model"
-msgstr ""
+msgstr "Modelo de informe"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_ir_actions_report__report_type
+#, fuzzy
 msgid "Report Type"
-msgstr ""
+msgstr "Tipo de informe"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_report_xlsx_wizard__res_model
+#, fuzzy
 msgid "Res Model"
-msgstr ""
+msgstr "Modelo do recurso"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__res_id
+#, fuzzy
 msgid "Resource ID"
-msgstr ""
+msgstr "ID do recurso"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__res_ids
+#, fuzzy
 msgid "Resource IDs"
-msgstr ""
+msgstr "IDs do recurso"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__res_model
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__res_model
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__res_model
+#, fuzzy
 msgid "Resource Model"
-msgstr ""
+msgstr "Modelo do recurso"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__result_field
+#, fuzzy
 msgid "Result Field"
-msgstr ""
+msgstr "Campo do recurso"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__redirect_action
+#, fuzzy
 msgid "Return Action"
-msgstr ""
+msgstr "Acción de devolución"
 
 #. module: excel_import_export
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_export__section_type__row
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_import__section_type__row
+#, fuzzy
 msgid "Row"
-msgstr ""
+msgstr "Fila"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__row_field
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__row_field
+#, fuzzy
 msgid "Row Field"
-msgstr ""
+msgstr "Campo de fila"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__datas
+#, fuzzy
 msgid "Sample"
-msgstr ""
+msgstr "Mostra"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "Sample Input Instruction as Dictionary"
-msgstr ""
+msgstr "Instrución de entrada de mostra como dicionario"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_report_xlsx_wizard__domain
+#, fuzzy
 msgid "Search Criterias"
-msgstr ""
+msgstr "Criterios de procura"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__section_type
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__section_type
+#, fuzzy
 msgid "Section Type"
-msgstr ""
+msgstr "Tipo de sección"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__sequence
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "Set Templates"
-msgstr ""
+msgstr "Establecer modelos"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__sheet
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__sheet
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_export__section_type__sheet
 #: model:ir.model.fields.selection,name:excel_import_export.selection__xlsx_template_import__section_type__sheet
+#, fuzzy
 msgid "Sheet"
-msgstr ""
+msgstr "Folla"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_export.py:0
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid "Sheet %s not found"
-msgstr ""
+msgstr "Folla %s non atopada"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__show_instruction
+#, fuzzy
 msgid "Show Output"
-msgstr ""
+msgstr "Mostrar saída"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__smart_search
@@ -1081,151 +1390,190 @@ msgstr ""
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__smart_search
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__smart_search
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__state
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__state
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_report__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__style_cond
+#, fuzzy
 msgid "Style w/Cond."
-msgstr ""
+msgstr "Estilo con cond."
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__is_sum
+#, fuzzy
 msgid "Sum"
-msgstr ""
+msgstr "Suma"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_export_xlsx_wizard__template_id
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__template_id
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_report__template_id
+#, fuzzy
 msgid "Template"
-msgstr ""
+msgstr "Modelo"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/ir_report.py:0
+#, fuzzy
 msgid "Template %(report_name)s on model %(model)s is not unique!"
-msgstr ""
+msgstr "O modelo %(report_name)s no modelo %(model)s non é único!"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_import_xlsx_wizard__fname
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template__name
+#, fuzzy
 msgid "Template Name"
-msgstr ""
+msgstr "Nome do modelo"
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/common.py:0
+#, fuzzy
 msgid ""
 "Template with CSV Quoting = False, data must not contain the same char as "
 "delimiter -> \"%s\""
 msgstr ""
+"Modelo co entrecomillado CSV = Falso, os datos non deben conter o mesmo "
+"carácter que o delimitador -> \"%s\""
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_export.py:0
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid "Template's model mismatch"
-msgstr ""
+msgstr "O modelo do modelo non coincide"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__res_model
+#, fuzzy
 msgid "The database object this attachment will be attached to."
-msgstr ""
+msgstr "O obxecto da base de datos ao que se anexará este anexo."
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_template.py:0
+#, fuzzy
 msgid "The selected redirect action is not for model %s"
-msgstr ""
+msgstr "A acción de redirección seleccionada non é para o modelo %s"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_ir_actions_report__report_type
+#, fuzzy
 msgid ""
 "The type of the report that will be rendered, each one having its own "
 "rendering method. HTML means the report will be opened directly in your "
 "browser PDF means the report will be rendered using Wkhtmltopdf and "
 "downloaded by the user."
 msgstr ""
+"O tipo de informe que se renderizará, cada un co seu propio método de "
+"visualización. HTML indica que o informe se abrirá directamente no "
+"navegador; PDF indica que o informe se renderizará usando Wkhtmltopdf e "
+"despois será descargado polo usuario."
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/models/xlsx_import.py:0
+#, fuzzy
 msgid ""
 "The value for the '%(field)s' field is expected to be in cell "
 "%(cell_position)s, but no column exists for that cell in the Excel sheet. "
 "Please check your Excel file."
 msgstr ""
+"Agárdase que o valor do campo '%(field)s' estea na cela %(cell_position)s, "
+"pero non existe ningunha columna para esa cela na folla de Excel. Comprobe o "
+"seu ficheiro de Excel."
 
 #. module: excel_import_export
 #. odoo-python
 #: code:addons/excel_import_export/wizard/import_xlsx_wizard.py:0
+#, fuzzy
 msgid "This import action is not usable in this document context"
 msgstr ""
+"Esta acción de importación non se pode utilizar no contexto deste documento"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__show_instruction
+#, fuzzy
 msgid ""
 "This is the computed instruction based on tab Import/Export,\n"
 "to be used by xlsx import/export engine"
 msgstr ""
+"Esta é a instrución calculada baseada na pestana Importar/Exportar,\n"
+"para ser utilizada polo motor de importación/exportación xlsx"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__input_instruction
+#, fuzzy
 msgid "This is used to construct instruction in tab Import/Export"
-msgstr ""
+msgstr "Isto utilízase para construír instrucións na pestana Importar/Exportar"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__use_report_wizard
+#, fuzzy
 msgid "Use common report wizard model, instead of create specific model"
 msgstr ""
+"Utilice o modelo de asistente de informes común, en lugar de crear un modelo "
+"específico"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_xlsx_template__result_model_id
+#, fuzzy
 msgid "When use commone wizard, choose the result model"
-msgstr ""
+msgstr "Cando use o asistente común, elixa o modelo de resultado"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_export_xlsx_wizard
+#, fuzzy
 msgid "Wizard for exporting excel"
-msgstr ""
+msgstr "Asistente para exportar excel"
 
 #. module: excel_import_export
 #: model:ir.model,name:excel_import_export.model_import_xlsx_wizard
+#, fuzzy
 msgid "Wizard for importing excel"
-msgstr ""
+msgstr "Asistente para importar excel"
 
 #. module: excel_import_export
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_export__template_id
 #: model:ir.model.fields,field_description:excel_import_export.field_xlsx_template_import__template_id
 #: model_terms:ir.ui.view,arch_db:excel_import_export.view_xlsx_template_form
+#, fuzzy
 msgid "XLSX Template"
-msgstr ""
+msgstr "Modelo XLSX"
 
 #. module: excel_import_export
 #: model:ir.actions.act_window,name:excel_import_export.action_xlsx_template
 #: model:ir.ui.menu,name:excel_import_export.menu_xlsx_template
+#, fuzzy
 msgid "XLSX Templates"
-msgstr ""
+msgstr "Modelos XLSX"
 
 #. module: excel_import_export
 #: model:ir.model.fields,help:excel_import_export.field_import_xlsx_wizard__attachment_ids
+#, fuzzy
 msgid "You can select multiple files to import."
-msgstr ""
+msgstr "Pode seleccionar varios ficheiros para importar."
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.xlsx_report_view
+#, fuzzy
 msgid "or"
-msgstr ""
+msgstr "ou"
 
 #. module: excel_import_export
 #: model_terms:ir.ui.view,arch_db:excel_import_export.import_xlsx_wizard
+#, fuzzy
 msgid "⇒ Get Sample Import Template"
-msgstr ""
+msgstr "⇒ Obter modelo de importación de mostra"
