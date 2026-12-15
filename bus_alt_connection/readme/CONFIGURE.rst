@@ -14,8 +14,8 @@ You need to define how to connect directly to the database:
   imdispatcher_db_host = db-01
   imdispatcher_db_port = 5432
 
-The cron LISTEN connections use the same settings by default. If you need a
-different host/port for them, you can override it:
+The cron workers' listening connection uses the same settings by default.
+If it needs a different host/port, you can override them:
 
 * Either by defining environment variables:
 
