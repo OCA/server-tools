@@ -1,0 +1,35 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* field_vector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: field_vector
+#: model:ir.model.fields,field_description:field_vector.field_ir_model_fields__ttype
+msgid "Field Type"
+msgstr ""
+
+#. module: field_vector
+#: model:ir.model,name:field_vector.model_ir_model_fields
+msgid "Fields"
+msgstr ""
+
+#. module: field_vector
+#: model:ir.model.fields,field_description:field_vector.field_ir_model_fields__smart_search
+msgid "Smart Search"
+msgstr ""
+
+#. module: field_vector
+#: model:ir.model.fields.selection,name:field_vector.selection__ir_model_fields__ttype__vector
+msgid "Vector"
+msgstr ""
