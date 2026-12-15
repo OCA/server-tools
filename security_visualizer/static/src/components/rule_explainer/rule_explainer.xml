@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+
+    <t t-name="security_visualizer.RuleExplainer" owl="1">
+        <div class="o_security_visualizer_explainer">
+
+            <!-- Analysis Context Banner -->
+            <div t-if="context.userName" class="alert alert-primary mb-3">
+                <strong>Analyzing:</strong>
+                User <strong><t t-esc="context.userName" /></strong>
+                on model <strong><t t-esc="context.modelName" /></strong>
+            </div>
+
+            <!-- Step 1: ACL -->
+            <StepCard icon="'fa-shield'">
+                <t t-set-slot="title">Step 1: Model-Level Access (ACL)</t>
+                <t t-set-slot="badges">
+                    <Verdict
+                        t-foreach="aclBadges"
+                        t-as="badge"
+                        t-key="badge.operation"
+                        state="badge.state"
+                        label="badge.label"
+                        title="badge.title"
+                    />
+                </t>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-2">
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th class="text-center">Verdict</th>
+                                <th>Why</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                t-foreach="summaryTable"
+                                t-as="row"
+                                t-key="row.operation"
+                            >
+                                <t
+                                    t-set="details"
+                                    t-value="getOperationDetails(row.operation)"
+                                />
+                                <td class="fw-bold">
+                                    <t t-esc="row.operation_display" />
+                                </td>
+                                <td class="text-center">
+                                    <Verdict
+                                        state="toVerdict(row.allowed)"
+                                        label="row.verdict"
+                                    />
+                                </td>
+                                <td>
+                                    <small><t t-esc="details.explanation" /></small>
+                                    <div
+                                        t-if="details.granting_groups and details.granting_groups.length"
+                                        class="small text-success"
+                                    >
+                                        <i class="fa fa-check me-1" />
+                                        <span>Granted by:</span>
+                                        <t
+                                            t-esc="formatEntries(details.granting_groups)"
+                                        />
+                                    </div>
+                                    <div
+                                        t-if="details.non_granting_groups and details.non_granting_groups.length"
+                                        class="small text-muted"
+                                    >
+                                        <i class="fa fa-minus me-1" />
+                                        <span>Applies but does not grant:</span>
+                                        <t
+                                            t-esc="formatEntries(details.non_granting_groups)"
+                                        />
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div t-if="crudSummary.additive_note" class="alert alert-info mb-2">
+                    <i class="fa fa-info-circle me-1" />
+                    <t t-esc="crudSummary.additive_note" />
+                </div>
+                <div
+                    class="small text-muted o_security_visualizer_logic"
+                    t-esc="crudSummary.odoo_logic_explanation"
+                />
+            </StepCard>
+
+            <!-- Step 2: Record rules per operation -->
+            <StepCard icon="'fa-filter'">
+                <t t-set-slot="title">Step 2: Record Rules (ir.rule)</t>
+                <t t-set-slot="badges">
+                    <span class="badge bg-info">
+                        <t t-esc="totalRecordRules" /> rule(s)
+                    </span>
+                </t>
+
+                <t t-foreach="operations" t-as="op" t-key="op">
+                    <t t-if="hasRulesForOp(op)">
+                        <t t-set="opRules" t-value="getRulesForOp(op)" />
+                        <h6 class="mt-3 mb-2 border-bottom pb-1">
+                            <t t-esc="operationLabels[op]" />
+                        </h6>
+
+                        <div
+                            t-if="opRules.global_rules and opRules.global_rules.length"
+                            class="ms-2 mb-2"
+                        >
+                            <small class="text-danger fw-bold">
+                                <i class="fa fa-globe me-1" />
+                                Global (AND logic):
+                            </small>
+                            <t
+                                t-foreach="opRules.global_rules"
+                                t-as="rule"
+                                t-key="rule.id"
+                            >
+                                <div
+                                    class="bg-light border-start border-3 border-primary p-2 mt-1 rounded"
+                                >
+                                    <div class="fw-bold"><t t-esc="rule.name" /></div>
+                                    <pre
+                                        class="o_security_visualizer_domain bg-view border rounded p-2 mb-0 small"
+                                        t-esc="formatDomain(rule.domain)"
+                                    />
+                                </div>
+                            </t>
+                        </div>
+
+                        <div
+                            t-if="opRules.group_rules and opRules.group_rules.length"
+                            class="ms-2 mb-2"
+                        >
+                            <small class="text-primary fw-bold">
+                                <i class="fa fa-users me-1" />
+                                Group (OR logic):
+                            </small>
+                            <t
+                                t-foreach="opRules.group_rules"
+                                t-as="rule"
+                                t-key="rule.id"
+                            >
+                                <div
+                                    class="bg-light border-start border-3 border-primary p-2 mt-1 rounded"
+                                >
+                                    <div class="fw-bold">
+                                        <t t-esc="rule.name" />
+                                        <small class="text-muted fw-normal">
+                                            (<t t-esc="rule.groups.join(', ')" />)
+                                        </small>
+                                    </div>
+                                    <pre
+                                        class="o_security_visualizer_domain bg-view border rounded p-2 mb-0 small"
+                                        t-esc="formatDomain(rule.domain)"
+                                    />
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+
+                <div t-if="totalRecordRules === 0" class="alert alert-info mb-0">
+                    <i class="fa fa-info-circle me-1" />
+                    No record rules apply to this model. All records are accessible if model access is granted.
+                </div>
+            </StepCard>
+
+            <!-- Step 3: Simulation (only when a record ID was provided) -->
+            <StepCard t-if="simulations" icon="'fa-flask'" open="true">
+                <t t-set-slot="title">Step 3: Record Simulation</t>
+                <t t-set-slot="badges">
+                    <Verdict
+                        t-foreach="simulationBadges"
+                        t-as="badge"
+                        t-key="badge.operation"
+                        state="badge.state"
+                        label="badge.label"
+                        title="badge.title"
+                    />
+                </t>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th class="text-center">Access</th>
+                                <th>Explanation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="operations" t-as="op" t-key="op">
+                                <tr t-if="simulations[op]">
+                                    <td class="fw-bold">
+                                        <t t-esc="operationLabels[op]" />
+                                    </td>
+                                    <td class="text-center">
+                                        <Verdict
+                                            state="toVerdict(simulations[op].has_access)"
+                                        />
+                                    </td>
+                                    <td>
+                                        <t t-esc="simulations[op].explanation" />
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </StepCard>
+
+        </div>
+    </t>
+
+</templates>
