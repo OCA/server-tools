@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from psycopg2 import ProgrammingError
 
+from odoo.fields import Command
 from odoo.tests.common import tagged
 from odoo.tools import mute_logger
 
@@ -35,19 +36,16 @@ class TestCleanupPurgeLineColumn(Common):
                 found_column_names,
                 "The test orphaned column should be found by find()",
             )
+            line_vals = {
+                "model_id": partner_model.id,
+                "name": "database_cleanup_test",
+            }
             wizard.write(
-                {
-                    "purge_line_ids": [
-                        (
-                            0,
-                            0,
-                            {
-                                "model_id": partner_model.id,
-                                "name": "database_cleanup_test",
-                            },
-                        )
-                    ]
-                }
+                {"purge_line_ids": [Command.clear(), Command.create(line_vals)]}
+            )
+            self.assertEqual(
+                [(line.model_id.id, line.name) for line in wizard.purge_line_ids],
+                [(partner_model.id, "database_cleanup_test")],
             )
             wizard.purge_all()
             # must be removed by the wizard
