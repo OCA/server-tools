@@ -6,367 +6,455 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Fail</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Fallido</span>"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Pending</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Pendente</span>"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Success</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Éxito</span>"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__after_import
+#, fuzzy
 msgid "Action after import a file"
-msgstr ""
+msgstr "Acción despois de importar un ficheiro"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__after_import
+#, fuzzy
 msgid "After Import"
-msgstr ""
+msgstr "Despois de importar"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_queue__assigned_attachment_ids
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__assigned_attachment_ids
 #: model:ir.model.fields,field_description:attachment_synchronize.field_fs_storage__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__attachment_ids
+#, fuzzy
 msgid "Attachment"
-msgstr ""
+msgstr "Anexo"
 
 #. module: attachment_synchronize
 #: model:ir.model,name:attachment_synchronize.model_attachment_queue
+#, fuzzy
 msgid "Attachment Queue"
-msgstr ""
+msgstr "Cola de anexos"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_search
+#, fuzzy
 msgid "Attachment Task"
-msgstr ""
+msgstr "Tarefa de anexos"
 
 #. module: attachment_synchronize
 #: model:ir.model,name:attachment_synchronize.model_attachment_synchronize_task
+#, fuzzy
 msgid "Attachment synchronize task"
-msgstr ""
+msgstr "Tarefa de sincronización de anexos"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_search
+#, fuzzy
 msgid "Attachments"
-msgstr ""
+msgstr "Anexos"
 
 #. module: attachment_synchronize
 #: model:ir.actions.act_window,name:attachment_synchronize.action_attachment_export_task
 #: model:ir.ui.menu,name:attachment_synchronize.menu_attachment_export_task
+#, fuzzy
 msgid "Attachments Export Tasks"
-msgstr ""
+msgstr "Tarefas de exportación de anexos"
 
 #. module: attachment_synchronize
 #: model:ir.actions.act_window,name:attachment_synchronize.action_attachment_import_task
 #: model:ir.ui.menu,name:attachment_synchronize.menu_attachment_import_task
+#, fuzzy
 msgid "Attachments Import Tasks"
-msgstr ""
+msgstr "Tarefas de importación de anexos"
 
 #. module: attachment_synchronize
 #: model:ir.actions.act_window,name:attachment_synchronize.action_attachment_queue_related
+#, fuzzy
 msgid "Attachments Queue"
-msgstr ""
+msgstr "Cola de anexos"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__avoid_duplicated_files
+#, fuzzy
 msgid "Avoid importing duplicated files"
-msgstr ""
+msgstr "Evitar a importación de ficheiros duplicados"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__backend_id
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_search
+#, fuzzy
 msgid "Backend"
-msgstr ""
+msgstr "Backend"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__count_attachment_done
+#, fuzzy
 msgid "Count Attachment Done"
-msgstr ""
+msgstr "Reconto de anexos feitos"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__count_attachment_failed
+#, fuzzy
 msgid "Count Attachment Failed"
-msgstr ""
+msgstr "Reconto de anexos fallidos"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__count_attachment_pending
+#, fuzzy
 msgid "Count Attachment Pending"
-msgstr ""
+msgstr "Reconto de anexos pendentes"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields.selection,name:attachment_synchronize.selection__attachment_synchronize_task__after_import__delete
+#, fuzzy
 msgid "Delete"
-msgstr ""
+msgstr "Eliminar"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_list
+#, fuzzy
 msgid "Done attachments"
-msgstr ""
+msgstr "Anexos feitos"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_list
+#, fuzzy
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicar"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__active
+#, fuzzy
 msgid "Enabled"
-msgstr ""
+msgstr "Activado"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields.selection,name:attachment_synchronize.selection__attachment_queue__file_type__export
+#, fuzzy
 msgid "Export File (External location)"
-msgstr ""
+msgstr "Exportar ficheiro (localización externa)"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields.selection,name:attachment_synchronize.selection__attachment_synchronize_task__method_type__export
+#, fuzzy
 msgid "Export Task"
-msgstr ""
+msgstr "Exportar tarefa"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_fs_storage__export_task_count
+#, fuzzy
 msgid "Export Tasks"
-msgstr ""
+msgstr "Exportar tarefas"
 
 #. module: attachment_synchronize
 #: model:ir.model,name:attachment_synchronize.model_fs_storage
+#, fuzzy
 msgid "FS Storage"
-msgstr ""
+msgstr "Almacenamento FS"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_list
+#, fuzzy
 msgid "Failed attachments"
-msgstr ""
+msgstr "Anexos fallidos"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__failure_emails
+#, fuzzy
 msgid "Failure Emails"
-msgstr ""
+msgstr "Correos electrónicos de erro"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__filepath
+#, fuzzy
 msgid "File Path"
-msgstr ""
+msgstr "Ruta do ficheiro"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_queue__file_type
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__file_type
+#, fuzzy
 msgid "File Type"
-msgstr ""
+msgstr "Tipo de ficheiro"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_queue__fs_storage_id
+#, fuzzy
 msgid "Filestore Storage"
-msgstr ""
+msgstr "Almacenamento de ficheiros"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__avoid_duplicated_files
+#, fuzzy
 msgid ""
 "If checked, a file will not be imported if an Attachment Queue with the same"
 " name already exists."
 msgstr ""
+"Se está marcada, non se importará un ficheiro se xa existe unha cola de "
+"anexos co mesmo nome."
 
 #. module: attachment_synchronize
 #: model:ir.model.fields.selection,name:attachment_synchronize.selection__attachment_synchronize_task__method_type__import
+#, fuzzy
 msgid "Import Task"
-msgstr ""
+msgstr "Importar tarefa"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_fs_storage__import_task_count
+#, fuzzy
 msgid "Import Tasks"
-msgstr ""
+msgstr "Importar tarefas"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "Importation"
-msgstr ""
+msgstr "Importación"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__move_path
+#, fuzzy
 msgid "Imported File will be moved to this path"
-msgstr ""
+msgstr "O ficheiro importado moverase a esta ruta"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__new_name
+#, fuzzy
 msgid ""
 "Imported File will be renamed to this name.\n"
 "New Name can use 'mako' template where 'obj' is the original file's name.\n"
 "For instance : ${obj.name}-${obj.create_date}.csv"
 msgstr ""
+"O ficheiro importado renomearase con este nome.\n"
+"O nome novo pode utilizar o modelo 'mako' onde 'obj' é o nome do ficheiro "
+"orixinal.\n"
+"Por exemplo: ${obj.name}-${obj.create_date}.csv"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_queue__method_type
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__method_type
+#, fuzzy
 msgid "Method Type"
-msgstr ""
+msgstr "Tipo de método"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields.selection,name:attachment_synchronize.selection__attachment_synchronize_task__after_import__move
+#, fuzzy
 msgid "Move"
-msgstr ""
+msgstr "Asento"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields.selection,name:attachment_synchronize.selection__attachment_synchronize_task__after_import__move_rename
+#, fuzzy
 msgid "Move & Rename"
-msgstr ""
+msgstr "Mover e renomear"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__move_path
+#, fuzzy
 msgid "Move Path"
-msgstr ""
+msgstr "Ruta de destino"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__name
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__new_name
+#, fuzzy
 msgid "New Name"
-msgstr ""
+msgstr "Nome novo"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "Notification"
-msgstr ""
+msgstr "Notificación"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__filepath
+#, fuzzy
 msgid "Path to imported/exported files in the Backend"
-msgstr ""
+msgstr "Ruta aos ficheiros importados/exportados no servidor"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__pattern
+#, fuzzy
 msgid ""
 "Pattern used to select the files to be imported following the 'fnmatch' special characters (e.g. '*.txt' to catch all the text files).\n"
 "If empty, import all the files found in 'File Path'."
 msgstr ""
+"Patrón utilizado para seleccionar os ficheiros que se importarán seguindo os "
+"caracteres especiais 'fnmatch' (por exemplo, '*.txt' para capturar todos os "
+"ficheiros de texto).\n"
+"Se está baleiro, importa todos os ficheiros atopados en 'File Path'."
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_list
+#, fuzzy
 msgid "Pending attachments"
-msgstr ""
+msgstr "Anexos pendentes"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields.selection,name:attachment_synchronize.selection__attachment_synchronize_task__after_import__rename
+#, fuzzy
 msgid "Rename"
-msgstr ""
+msgstr "Renomear"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_list
+#, fuzzy
 msgid "Run"
-msgstr ""
+msgstr "Executar"
 
 #. module: attachment_synchronize
 #: model:ir.actions.server,name:attachment_synchronize.cronjob_run_attachment_synchronize_task_import_ir_actions_server
+#, fuzzy
 msgid "Run attachment tasks import"
-msgstr ""
+msgstr "Executar a importación de tarefas de anexos"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__pattern
+#, fuzzy
 msgid "Selection Pattern"
-msgstr ""
+msgstr "Patrón de selección"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_queue__smart_search
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_synchronize_task__smart_search
 #: model:ir.model.fields,field_description:attachment_synchronize.field_fs_storage__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: attachment_synchronize
 #: model_terms:ir.ui.view,arch_db:attachment_synchronize.view_attachment_task_form
+#, fuzzy
 msgid "Storage Location"
-msgstr ""
+msgstr "Localización de almacenamento"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_attachment_queue__task_id
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,field_description:attachment_synchronize.field_fs_storage__synchronize_task_ids
+#, fuzzy
 msgid "Tasks"
-msgstr ""
+msgstr "Tarefas"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_queue__file_type
+#, fuzzy
 msgid ""
 "The file type determines an import method to be used to parse and transform "
 "data before their import in ERP or an export"
 msgstr ""
+"O tipo de ficheiro determina o método de importación que se utilizará para "
+"analizar e transformar os datos antes de importalos no ERP ou exportalos"
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__failure_emails
+#, fuzzy
 msgid ""
 "Used to fill the 'Failure Emails' field in the 'Attachments Queues' related to this task.\n"
 "An alert will be sent to these emails if any operation on these Attachment Queue's file type fails."
 msgstr ""
+"Utilízase para encher o campo \" Correos electrónicos fallidos\" nas \"Colas "
+"de anexos\" relacionadas con esta tarefa.\n"
+"Enviarase unha alerta a estes correos electrónicos se falla algunha "
+"operación no tipo de ficheiro desta cola de anexos."
 
 #. module: attachment_synchronize
 #: model:ir.model.fields,help:attachment_synchronize.field_attachment_synchronize_task__file_type
+#, fuzzy
 msgid ""
 "Used to fill the 'File Type' field in the imported 'Attachments Queues'.\n"
 "Further operations will be realized on these Attachments Queues depending on their 'File Type' value."
 msgstr ""
+"Utilízase para encher o campo \"Tipo de ficheiro\" nas \"Colas de anexos\" "
+"importadas.\n"
+"Realizaranse outras operacións nestas colas de anexos en función do seu "
+"valor de \"Tipo de ficheiro\"."
