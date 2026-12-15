@@ -112,6 +112,18 @@ of the Dispatcher_.
 .. _here: https://github.com/odoo/odoo/blob/12.0/addons/bus/models/bus.py#L166
 .. _Dispatcher: https://github.com/odoo/odoo/blob/12.0/addons/bus/models/bus.py#L105
 
+What about cron workers?
+========================
+
+Since the cron workers were reworked to be woken up through
+``LISTEN cron_trigger``, they also keep a long-lived listening connection to
+the ``postgres`` database, with the same PgBouncer limitation as the bus
+dispatcher.
+
+This module also redirects those cron LISTEN connections to the alternate
+host/port, while the connections actually processing the jobs keep going
+through the regular ``db_host``/``db_port`` (i.e. PgBouncer).
+
 **Table of contents**
 
 .. contents::
@@ -153,6 +165,23 @@ You need to define how to connect directly to the database:
   imdispatcher_db_host = db-01
   imdispatcher_db_port = 5432
 
+The cron LISTEN connections use the same settings by default. If you need a
+different host/port for them, you can override it:
+
+* Either by defining environment variables:
+
+    - ``ODOO_CRON_DB_HOST=db-01``
+    - ``ODOO_CRON_DB_PORT=5432``
+
+* Or in Odoo's configuration file:
+
+.. code-block:: ini
+
+  [options]
+  (...)
+  cron_db_host = db-01
+  cron_db_port = 5432
+
 Bug Tracker
 ===========
 
@@ -175,6 +204,7 @@ Contributors
 ~~~~~~~~~~~~
 
 * Nils Hamerlinck <nils@trobz.com>
+* Moisés López <moylop260@vauxoo.com>
 
 Maintainers
 ~~~~~~~~~~~
