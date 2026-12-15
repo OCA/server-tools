@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: scheduler_error_mailer
 #: model:mail.template,body_html:scheduler_error_mailer.scheduler_error_mailer
+#, fuzzy
 msgid ""
 "<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \" data-o-mail-quote-container=\"1\">\n"
 "\n"
@@ -44,49 +47,95 @@ msgid ""
 "    \n"
 "        "
 msgstr ""
+"<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
+"serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \" "
+"data-o-mail-quote-container=\"1\">\n"
+"\n"
+"<p>Odoo tentou executar o programador <em><t t-out=\"object.name or ''\"/></"
+"em> na base de datos <em><t t-out=\"ctx.get('dbname')\"/></em> pero fallou. "
+"Aquí está a mensaxe de erro:</p>\n"
+"\n"
+"<strong>\n"
+"<t t-out=\"ctx.get('job_exception') or 'Failed to get the error message from "
+"the context.'\"/>\n"
+"</strong>\n"
+"\n"
+"<p>Pode consultar os rexistros do servidor de Odoo para obter máis "
+"información sobre este fallo.</p>\n"
+"\n"
+"<p>Propiedades do programador <em><t t-out=\"object.name or ''\"/></em>:</p>"
+"\n"
+"<ul>\n"
+"<li>Modelo: <t t-out=\"object.model_id.name or ''\"/></li>\n"
+"<li>Código Python: <code><t t-out=\"object.code or ''\"/></code></li>\n"
+"<li>Intervalo: <t t-out=\"object.interval_number or '0'\"/> <t t-"
+"out=\"object.interval_type or ''\"/></li>\n"
+"<li>Usuario: <t t-out=\"object.user_id.name or ''\"/></li>\n"
+"</ul>\n"
+"\n"
+"<p data-o-mail-quote=\"1\">\n"
+"-- <br data-o-mail-quote=\"1\"/>\n"
+"Correo automático enviado por Odoo. Non responda.<br data-o-mail-"
+"quote=\"1\"/>\n"
+"Base de datos: <t t-out=\"ctx.get('dbname')\" data-o-mail-quote=\"1\"/>\n"
+"</p>\n"
+"</div>\n"
+"    \n"
+"        "
 
 #. module: scheduler_error_mailer
 #: model:ir.model.fields,field_description:scheduler_error_mailer.field_ir_cron__assigned_attachment_ids
+#, fuzzy
 msgid "Assigned Attachments"
-msgstr ""
+msgstr "Anexos asignados"
 
 #. module: scheduler_error_mailer
 #: model:ir.model.fields,field_description:scheduler_error_mailer.field_ir_cron__email_template_id
+#, fuzzy
 msgid "Error E-mail Template"
-msgstr ""
+msgstr "Modelo de correo electrónico de erro"
 
 #. module: scheduler_error_mailer
 #: model:ir.model,name:scheduler_error_mailer.model_ir_cron
+#, fuzzy
 msgid "Scheduled Actions"
-msgstr ""
+msgstr "Accións planificadas"
 
 #. module: scheduler_error_mailer
 #: model:mail.template,name:scheduler_error_mailer.scheduler_error_mailer
+#, fuzzy
 msgid "Scheduler Error"
-msgstr ""
+msgstr "Erro do programador"
 
 #. module: scheduler_error_mailer
 #: model:ir.model.fields,help:scheduler_error_mailer.field_ir_cron__email_template_id
+#, fuzzy
 msgid "Select the email template that will be sent when this scheduler fails."
 msgstr ""
+"Seleccione o modelo de correo electrónico que se enviará cando falla este "
+"programador."
 
 #. module: scheduler_error_mailer
 #: model:ir.model.fields,field_description:scheduler_error_mailer.field_ir_cron__smart_search
+#, fuzzy
 msgid "Smart Search"
-msgstr ""
+msgstr "Busca intelixente"
 
 #. module: scheduler_error_mailer
 #. odoo-python
 #: code:addons/scheduler_error_mailer/models/ir_cron.py:0
+#, fuzzy
 msgid "Task failure with UID = %(uid)d."
-msgstr ""
+msgstr "Fallo da tarefa co UID = %(uid)d."
 
 #. module: scheduler_error_mailer
 #: model:ir.actions.server,name:scheduler_error_mailer.test_scheduler_error_mailer_ir_actions_server
+#, fuzzy
 msgid "Test Scheduler Error Mailer"
-msgstr ""
+msgstr "Programador de probas de erro por correo"
 
 #. module: scheduler_error_mailer
 #: model:mail.template,subject:scheduler_error_mailer.scheduler_error_mailer
+#, fuzzy
 msgid "[DB {{ctx.get('dbname')}}] Scheduler '{{object.name or ''}}' FAILED"
-msgstr ""
+msgstr "[DB {{ctx.get('dbname')}}] O programador '{{object.name or ''}}' FALLOU"
