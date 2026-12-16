@@ -1,4 +1,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+from unittest.mock import patch
+
 from odoo.tests.common import HttpCase, tagged
 
 from .common import AuditLogRuleCommon
@@ -48,3 +50,33 @@ class TestAuditlogHttp(HttpCase, AuditLogRuleCommon):
             http_session_id.display_name,
             r"Mitchell Admin \(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\)",
         )
+
+    def test_authenticate_without_db(self):
+        rule = self.env["auditlog.rule"].create(
+            {
+                "name": "res.users",
+                "model_id": self.env.ref("base.model_res_users").id,
+                "log_read": True,
+                "log_type": "full",
+                "state": "subscribed",
+            }
+        )
+        self.addCleanup(rule.unsubscribe)
+        dbname = self.env.cr.dbname
+        with patch("odoo.http.db_list", return_value=[dbname, f"{dbname}_other"]):
+            response = self.make_jsonrpc_request(
+                "/web/session/authenticate",
+                params={"db": dbname, "login": "admin", "password": "admin"},
+            )
+        admin = self.env.ref("base.user_admin")
+        self.assertEqual(response["uid"], admin.id)
+        logs = self.env["auditlog.log"].search(
+            [
+                ("model_id", "=", rule.model_id.id),
+                ("method", "=", "read"),
+                ("res_id", "=", admin.id),
+            ]
+        )
+        self.assertTrue(logs)
+        self.assertFalse(logs.http_request_id)
+        self.assertFalse(logs.http_session_id)

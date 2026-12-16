@@ -42,7 +42,7 @@ class AuditlogHTTPRequest(models.Model):
         first call.
         If no HTTP request is available, returns `False`.
         """
-        if not request:
+        if not request or request.db != self.env.cr.dbname:
             return False
         http_session_model = self.env["auditlog.http.session"]
         httprequest = request.httprequest
