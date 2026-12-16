@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 import logging
+import warnings
 
 from lxml import etree
 
@@ -142,7 +143,16 @@ class AbstractUrl(models.AbstractModel):
             }
         )
 
-    def _update_url_key(self, referential="global", lang=None):
+    def _update_url_key(self, referential=None, lang=None):
+        if referential is not None:
+            warnings.warn(
+                "The referential parameter is deprecated."
+                "Please use the referential context variable instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+
+        referential = referential or self._context.get("referential", "global")
         lang = lang or self.env.context.get("lang", DEFAULT_LANG)
         for record in self.with_context(lang=lang):
             # TODO maybe we should have a computed field that flag the

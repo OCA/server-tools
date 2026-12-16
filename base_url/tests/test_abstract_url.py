@@ -36,7 +36,7 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
         super().tearDown()
 
     def test_update_url_key(self):
-        self.product._update_url_key("global", "en_US")
+        self.product._update_url_key(lang="en_US")
         self._expect_url_for_lang("en_US", "my-product")
         url = self.product.url_ids.filtered(lambda s: s.lang_id == self.lang_en)
         self.assertEqual(len(url), 1)
@@ -44,8 +44,8 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
         self.assertFalse(url.redirect)
 
     def test_update_url_2_lang(self):
-        self.product._update_url_key("global", "en_US")
-        self.product._update_url_key("global", "fr_FR")
+        self.product._update_url_key(lang="en_US")
+        self.product._update_url_key(lang="fr_FR")
         self._expect_url_for_lang("en_US", "my-product")
         self._expect_url_for_lang("fr_FR", "mon-produit")
         self.assertEqual(len(self.product.url_ids), 2)
@@ -56,11 +56,11 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
         self.assertFalse(url.redirect)
 
     def test_update_no_translatable_field(self):
-        self.product._update_url_key("global", "en_US")
-        self.product._update_url_key("global", "fr_FR")
+        self.product._update_url_key(lang="en_US")
+        self.product._update_url_key(lang="fr_FR")
         self.product.write({"code": "1234"})
-        self.product._update_url_key("global", "en_US")
-        self.product._update_url_key("global", "fr_FR")
+        self.product._update_url_key(lang="en_US")
+        self.product._update_url_key(lang="fr_FR")
         self.assertEqual(len(self.product.url_ids), 4)
         redirects = self.product._get_redirect_urls("global", "en_US")
         self._expect_url_for_lang("en_US", "my-product-1234")
@@ -82,11 +82,11 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
         )
 
     def test_update_translatable_field(self):
-        self.product._update_url_key("global", "en_US")
-        self.product._update_url_key("global", "fr_FR")
+        self.product._update_url_key(lang="en_US")
+        self.product._update_url_key(lang="fr_FR")
         self.product.name = "My Product With Redirect"
-        self.product._update_url_key("global", "en_US")
-        self.product._update_url_key("global", "fr_FR")
+        self.product._update_url_key(lang="en_US")
+        self.product._update_url_key(lang="fr_FR")
         self.assertEqual(len(self.product.url_ids), 3)
         redirects = self.product._get_redirect_urls("global", "en_US")
         self._expect_url_for_lang("en_US", "my-product-with-redirect")
@@ -94,15 +94,15 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
 
     def test_update_product_never_generated(self):
         self.product.name = "My product never had url generated"
-        self.product._update_url_key("global", "en_US")
+        self.product._update_url_key(lang="en_US")
         self._expect_url_for_lang("en_US", "my-product-never-had-url-generated")
         self.assertEqual(len(self.product.url_ids), 1)
 
     def test_update_with_relation(self):
-        self.product._update_url_key("global", "en_US")
+        self.product._update_url_key(lang="en_US")
         categ = self.env["fake.categ"].create({"name": "Foo"})
         self.product.write({"categ_id": categ.id})
-        self.product._update_url_key("global", "en_US")
+        self.product._update_url_key(lang="en_US")
         self.assertEqual(len(self.product.url_ids), 2)
         redirects = self.product._get_redirect_urls("global", "en_US")
         self.assertEqual(len(redirects), 1)
@@ -123,7 +123,7 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
         self.assertEqual(len(self.product.url_ids), 1)
 
         self.product.name = "My name have change but my url is the same"
-        self.product._update_url_key("global", "en_US")
+        self.product._update_url_key(lang="en_US")
         self._expect_url_for_lang("en_US", "my-custom-key")
 
     def test_write_inactive(self):
@@ -152,8 +152,8 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
         original_write = self.product.write
         with mock.patch.object(type(self.product), "write") as mocked_write:
             mocked_write.side_effect = original_write
-            self.product._update_url_key("global", "en_US")
-            self.product._update_url_key("global", "en_US")
+            self.product._update_url_key(lang="en_US")
+            self.product._update_url_key(lang="en_US")
             mocked_write.assert_called_once()
 
     def test_update_url_key_not_existing(self):
@@ -168,4 +168,4 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
             }
         )
         with self.assertRaisesRegex(UserError, "Url Key already exists in other model"):
-            self.product._update_url_key("global", "en_US")
+            self.product._update_url_key(lang="en_US")
