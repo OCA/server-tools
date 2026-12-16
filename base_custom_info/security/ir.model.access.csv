@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_template,Access custom info templates,model_custom_info_template,base.group_user,1,1,1,1
+access_template_portal,Access custom info templates (portal),model_custom_info_template,base.group_portal,1,1,1,1
+access_template_public,Access custom info templates (public),model_custom_info_template,base.group_public,1,1,1,1
+access_property,Access custom info properties,model_custom_info_property,base.group_user,1,1,1,1
+access_property_portal,Access custom info properties (portal),model_custom_info_property,base.group_portal,1,1,1,1
+access_property_public,Access custom info properties (public),model_custom_info_property,base.group_public,1,1,1,1
+access_value,Access custom info values,model_custom_info_value,base.group_user,1,1,1,1
+access_value_portal,Access custom info values (portal),model_custom_info_value,base.group_portal,1,1,1,1
+access_value_public,Access custom info values (public),model_custom_info_value,base.group_public,1,1,1,1
+access_option,Access custom info options,model_custom_info_option,base.group_user,1,1,1,1
+access_option_portal,Access custom info options (portal),model_custom_info_option,base.group_portal,1,1,1,1
+access_option_public,Access custom info options (public),model_custom_info_option,base.group_public,1,1,1,1
+access_category,Access custom info categories,model_custom_info_category,base.group_user,1,1,1,1
+access_category_portal,Access custom info categories (portal),model_custom_info_category,base.group_portal,1,1,1,1
+access_category_public,Access custom info categories (public),model_custom_info_category,base.group_public,1,1,1,1
