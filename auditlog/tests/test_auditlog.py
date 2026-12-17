@@ -3,8 +3,13 @@
 # © 2021 Stefan Rijnhart <stefan@opener.amsterdam>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import base64
+import io
+
+from PIL import Image
+
 from odoo.fields import Command
-from odoo.tools import mute_logger
+from odoo.tools import human_size, mute_logger
 
 from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG
 
@@ -308,6 +313,41 @@ class TestAuditlogFull(AuditLogRuleCommon, AuditlogCommon):
                 "log_type": "full",
             }
         )
+
+    def test_create_and_write_with_pending_writes(self):
+        """Log a creation and a write while another record has unflushed values.
+
+        Taking the snapshot of a record reads all of its fields, and reading a
+        relational field (here ``menu_access``) runs a query that flushes the
+        model on the other side of the relation. The values to flush must not
+        be looked up in the disposable cache, as they only live in the real
+        one, and they must still reach the database afterwards.
+        """
+        self.groups_rule.set_to_confirmed()
+        menu = self.env["ir.ui.menu"].create({"name": "testmenu", "sequence": 1})
+        self.env.flush_all()
+        # Leave a value in the cache that is not written to the database yet
+        menu.sequence = 2
+        field = menu._fields["sequence"]
+        self.assertIn(menu.id, self.env.transaction.field_dirty.get(field, ()))
+        group = self.env["res.groups"].create({"name": "testgroup created"})
+        # Still pending for the write
+        self.assertIn(menu.id, self.env.transaction.field_dirty.get(field, ()))
+        group.write({"name": "testgroup written"})
+        for method in ("create", "write"):
+            self.assertEqual(
+                self.env["auditlog.log"].search_count(
+                    [
+                        ("model_id", "=", self.groups_model_id),
+                        ("method", "=", method),
+                        ("res_id", "=", group.id),
+                    ]
+                ),
+                1,
+            )
+        self.env.flush_all()
+        self.env.cr.execute("SELECT sequence FROM ir_ui_menu WHERE id = %s", [menu.id])
+        self.assertEqual(self.env.cr.fetchone()[0], 2)
 
 
 class TestAuditlogExportData(AuditLogRuleCommon):
@@ -787,3 +827,111 @@ class AuditlogFast_excluded_fields(AuditLogRuleCommon):
                 ]
             )
         )
+
+
+class TestAuditlogBinaryFields(AuditLogRuleCommon):
+    """Binary fields are logged with their size instead of their content.
+
+    Storing the raw bytes of a binary field in the Text columns of
+    ``auditlog.log.line`` raises ``UnicodeDecodeError`` for any content
+    that is not valid UTF-8 (e.g. zlib-compressed data), which made
+    create, read, write and unlink fail on audited records holding binary
+    data.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.attachment_model_id = cls.env.ref("base.model_ir_attachment").id
+        cls.attachment_rule = cls.create_rule(
+            {
+                "name": "testrule for attachments",
+                "model_id": cls.attachment_model_id,
+                "log_read": True,
+                "log_create": True,
+                "log_write": True,
+                "log_unlink": True,
+                "log_type": "full",
+                "capture_record": True,
+            }
+        )
+        cls.partner_rule = cls.create_rule(
+            {
+                "name": "testrule for partners",
+                "model_id": cls.env.ref("base.model_res_partner").id,
+                "log_read": True,
+                "log_create": True,
+                "log_write": True,
+                "log_type": "full",
+            }
+        )
+
+    def _get_binary_line(self, record, field_name, method):
+        log = self.env["auditlog.log"].search(
+            [
+                ("model_id", "=", self.env["ir.model"]._get_id(record._name)),
+                ("method", "=", method),
+                ("res_id", "=", record.id),
+            ]
+        )
+        self.assertEqual(len(log), 1)
+        return log.line_ids.filtered(lambda line: line.field_name == field_name)
+
+    def test_binary_field_logged_with_size(self):
+        self.attachment_rule.set_to_confirmed()
+        attachment = (
+            self.env["ir.attachment"]
+            .with_context(tracking_disable=True)
+            .create({"name": "blob.bin", "db_datas": b"\x78\x9c\x00\x01binary"})
+        )
+        line = self._get_binary_line(attachment, "db_datas", "create")
+        self.assertEqual(line.new_value_text, "10 bytes")
+        # A write of the binary field only is logged too
+        attachment.write({"db_datas": b"\x78\x9c\x00\x02binary!!"})
+        line = self._get_binary_line(attachment, "db_datas", "write")
+        self.assertEqual(
+            (line.old_value_text, line.new_value_text), ("10 bytes", "12 bytes")
+        )
+        # Records returned by an audited create do not log their reads
+        self.env["ir.attachment"].browse(attachment.id).read(["db_datas"])
+        line = self._get_binary_line(attachment, "db_datas", "read")
+        self.assertEqual(line.old_value_text, "12 bytes")
+        attachment.unlink()
+        line = self._get_binary_line(attachment, "db_datas", "unlink")
+        self.assertEqual(line.old_value_text, "12 bytes")
+
+    def _make_png(self, width):
+        with io.BytesIO() as output:
+            Image.new("RGB", (width, 1), "red").save(output, format="PNG")
+            return output.getvalue()
+
+    def _get_image_size(self, partner):
+        attachment = self.env["ir.attachment"].search(
+            [
+                ("res_model", "=", "res.partner"),
+                ("res_field", "=", "image_1920"),
+                ("res_id", "=", partner.id),
+            ]
+        )
+        return human_size(attachment.file_size)
+
+    def test_attachment_binary_field_logged_with_size(self):
+        """Fields stored as attachments are read as base64 and logged decoded."""
+        self.partner_rule.set_to_confirmed()
+        partner = self.env["res.partner"].create(
+            {"name": "binary", "image_1920": base64.b64encode(self._make_png(1))}
+        )
+        created_size = self._get_image_size(partner)
+        line = self._get_binary_line(partner, "image_1920", "create")
+        self.assertEqual(line.new_value_text, created_size)
+        partner.write({"image_1920": base64.b64encode(self._make_png(64))})
+        written_size = self._get_image_size(partner)
+        self.assertNotEqual(written_size, created_size)
+        line = self._get_binary_line(partner, "image_1920", "write")
+        self.assertEqual(
+            (line.old_value_text, line.new_value_text), (created_size, written_size)
+        )
+        # The size of the content, not of its base64 encoding
+        self.env["res.partner"].browse(partner.id).read(["image_1920"])
+        line = self._get_binary_line(partner, "image_1920", "read")
+        self.assertEqual(line.old_value_text, written_size)
