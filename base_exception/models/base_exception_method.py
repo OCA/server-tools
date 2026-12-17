@@ -7,6 +7,7 @@
 import json
 import logging
 from collections import defaultdict
+from contextlib import contextmanager
 
 from psycopg2.errors import LockNotAvailable
 
@@ -20,6 +21,9 @@ from odoo.tools.safe_eval import safe_eval
 from ..exceptions import BaseExceptionError
 
 _logger = logging.getLogger(__name__)
+
+# Key of cr.cache, see _detect_exceptions_defer_raise()
+DEFERRED_WRITTEN_IN_ONGOING = "base_exception_deferred_written_in_ongoing"
 
 
 class BaseExceptionMethod(models.AbstractModel):
@@ -92,22 +96,12 @@ class BaseExceptionMethod(models.AbstractModel):
         # table
         # and the "to add" part generates one INSERT (with unnest) per rule.
         raise_exception = False
-        # The registry is not ready yet when modules are being installed or
-        # updated: the ongoing transaction holds exclusive locks on the tables
-        # it has just modified (ALTER TABLE ...), so any query made through a
-        # second connection would wait forever on those locks (and the locks
-        # cannot be released, as the current thread is the one waiting).
-        # Use the current cursor in that case, as already done when running
-        # tests.
-        test_mode = (
-            config["test_enable"] or not self.env.registry.ready
-        ) and not self.env.context.get("test_base_exception")
         # Resolve the main records (e.g. the sale order behind a sale order
         # line) using the current cursor, which sees records created earlier
         # in this same transaction even before they are committed.
         main_records = self._get_main_records()
         must_rollback = self._must_rollback_on_exception()
-        test_mode = test_mode or not must_rollback
+        test_mode = self._exception_use_current_cursor()
 
         def write_exceptions(env):
             for rule_id, records in rules_to_remove.items():
@@ -126,6 +120,8 @@ class BaseExceptionMethod(models.AbstractModel):
                 else self.env
             )
             write_env = self._write_exceptions_independently(new_env, write_exceptions)
+            if write_env is not new_env:
+                self._deferred_exceptions_written_in_ongoing_transaction(main_records)
             # In case we have new exception, or exceptions that were not ignored yet, or
             #  blocking exceptions, we need to raise an exception to rollback the
             #  ongoing transaction.
@@ -144,11 +140,37 @@ class BaseExceptionMethod(models.AbstractModel):
                 or main_records_new_env._must_raise_exception_after_detection()
             ):
                 raise_exception = True
-        if raise_exception and must_rollback:
+        if (
+            raise_exception
+            and must_rollback
+            and not self._must_defer_raise_on_exception()
+        ):
             raise BaseExceptionError(
                 json.dumps(self._detect_exception_get_exc_class_values())
             )
         return all_exception_ids
+
+    def _exception_use_current_cursor(self):
+        """Establish if the exceptions are written in the ongoing transaction
+        instead of a new one."""
+        # The registry is not ready yet when modules are being installed or
+        # updated: the ongoing transaction holds exclusive locks on the tables
+        # it has just modified (ALTER TABLE ...), so any query made through a
+        # second connection would wait forever on those locks (and the locks
+        # cannot be released, as the current thread is the one waiting).
+        # Use the current cursor in that case, as already done when running
+        # tests.
+        test_mode = (
+            config["test_enable"] or not self.env.registry.ready
+        ) and not self.env.context.get("test_base_exception")
+        return test_mode or not self._must_rollback_on_exception()
+
+    def _main_records_in_context_key(self, key):
+        main_records = self._get_main_records()
+        allowed = self.env.context.get(key) or {}
+        return bool(main_records) and set(main_records.ids) <= set(
+            allowed.get(main_records._name, ())
+        )
 
     def _must_rollback_on_exception(self):
         """Establish if transaction must be rolled back in case of exception.
@@ -157,11 +179,102 @@ class BaseExceptionMethod(models.AbstractModel):
         `base_exception_no_rollback={model: ids}`.
         See example in `sale_exception`.
         """
-        main_records = self._get_main_records()
-        allowed = self.env.context.get("base_exception_no_rollback") or {}
-        return not main_records or not set(main_records.ids) <= set(
-            allowed.get(main_records._name, ())
+        return not self._main_records_in_context_key("base_exception_no_rollback")
+
+    def _must_defer_raise_on_exception(self):
+        """Establish if the raise is left to the caller.
+
+        You can control this by setting a ctx key
+        `base_exception_defer_raise={model: ids}`. The exceptions are still
+        written in a new transaction, but ``detect_exceptions()`` does not
+        raise: the caller runs its other detections first and then raises
+        once. Use ``_detect_exceptions_defer_raise()`` for that.
+        See example in `sale_exception`.
+        """
+        return self._main_records_in_context_key("base_exception_defer_raise")
+
+    @contextmanager
+    def _detect_exceptions_defer_raise(self):
+        """Run several detections on self (the main records) and raise once.
+
+        Use it when the exceptions of a record are detected in several passes,
+        e.g. the rules on the order, then the rules on its lines. Raising in
+        the first pass would leave the exceptions of the next passes as they
+        were stored the last time, even when they no longer apply.
+
+        .. code-block:: python
+
+            def detect_exceptions(self):
+                with self._detect_exceptions_defer_raise() as records:
+                    all_exceptions = super(MyModel, records).detect_exceptions()
+                    all_exceptions += records.line_ids.detect_exceptions()
+                return all_exceptions
+
+        After the block, it raises ``BaseExceptionError`` when an exception was
+        added to a record, or when ``_must_raise_exception_after_detection()``
+        is true on the exceptions stored now.
+        """
+        previous_exception_ids = {
+            record.id: set(record.exception_ids.ids) for record in self
+        }
+        deferred = dict(self.env.context.get("base_exception_defer_raise") or {})
+        deferred[self._name] = list(set(deferred.get(self._name, ())) | set(self.ids))
+        # Records whose exceptions the passes write in the ongoing transaction
+        # (see _write_exceptions_independently), by model
+        cache = self.env.cr.cache
+        outer_written = cache.get(DEFERRED_WRITTEN_IN_ONGOING)
+        written = cache[DEFERRED_WRITTEN_IN_ONGOING] = defaultdict(set)
+        try:
+            yield self.with_context(base_exception_defer_raise=deferred)
+        finally:
+            if outer_written is None:
+                cache.pop(DEFERRED_WRITTEN_IN_ONGOING, None)
+            else:
+                for model, ids in written.items():
+                    outer_written[model] |= ids
+                cache[DEFERRED_WRITTEN_IN_ONGOING] = outer_written
+        self._raise_deferred_exceptions(
+            previous_exception_ids, self.browse(written[self._name])
         )
+
+    def _deferred_exceptions_written_in_ongoing_transaction(self, main_records):
+        written = self.env.cr.cache.get(DEFERRED_WRITTEN_IN_ONGOING)
+        if written is not None:
+            written[main_records._name] |= set(main_records.ids)
+
+    def _raise_deferred_exceptions(self, previous_exception_ids, written_in_ongoing):
+        if not self or not self._must_rollback_on_exception():
+            # The caller decides (see _must_rollback_on_exception)
+            return
+        must_raise = False
+        # Read the exceptions where they were written. The ongoing transaction
+        # cannot see the ones written in a new transaction, and its cache is
+        # outdated. A new transaction cannot see the ones written in the
+        # ongoing one, nor the records created by it.
+        with self.env.registry.cursor() as new_cr:
+            if self._exception_use_current_cursor():
+                groups = [self]
+            else:
+                new_env = Environment(
+                    new_cr, self.env.uid, self.env.context, su=self.env.su
+                )
+                in_new = (self - written_in_ongoing).with_env(new_env).exists()
+                groups = [in_new, self - self.browse(in_new.ids)]
+            for records in groups:
+                if not records:
+                    continue
+                added = any(
+                    set(record.exception_ids.ids)
+                    - previous_exception_ids.get(record.id, set())
+                    for record in records
+                )
+                if added or records._must_raise_exception_after_detection():
+                    must_raise = True
+                    break
+        if must_raise:
+            raise BaseExceptionError(
+                json.dumps(self._detect_exception_get_exc_class_values())
+            )
 
     def _get_exception_lock_timeout(self):
         """Milliseconds the independent transaction waits for a row lock

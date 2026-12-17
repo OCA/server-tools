@@ -80,6 +80,10 @@ class TestBaseException(TransactionCase):
     @classmethod
     def restore_exception_rule(cls):
         cls.registry["exception.rule"]._base_classes__ = cls.originExceptionRuleClasses
+        # Set up the model again, so that its classes are the original ones.
+        # Otherwise the next setup of the registry (e.g. in the tests of
+        # another module) fails, as the model is set up with other classes.
+        cls.registry._setup_models__(cls.env.cr, ["exception.rule"])
 
     @patch_base_exception_method_env
     def test_valid(self):
@@ -261,3 +265,51 @@ class TestBaseException(TransactionCase):
         )
         with self.assertRaises(BaseExceptionError):
             po.detect_exceptions()
+
+    @patch_base_exception_method_env
+    def test_defer_raise(self):
+        with (
+            self.assertRaises(BaseExceptionError),
+            self.po._detect_exceptions_defer_raise() as po,
+        ):
+            # No BaseExceptionError yet: it is raised once, after the block
+            self.assertEqual(po.detect_exceptions(), self.exception_rule.ids)
+            self.assertEqual(self.po.exception_ids, self.exception_rule)
+
+    @patch_base_exception_method_env
+    def test_defer_raise_exception_removed(self):
+        self.exception_rule.is_blocking = True
+        self.po.exception_ids = self.exception_rule
+        self.partner.zip = "1000"
+        with self.po._detect_exceptions_defer_raise() as po:
+            self.assertFalse(po.detect_exceptions())
+        self.assertFalse(self.po.exception_ids)
+
+    @patch_base_exception_method_env
+    def test_defer_raise_blocking_exception_kept(self):
+        self.exception_rule.is_blocking = True
+        self.po.exception_ids = self.exception_rule
+        with (
+            self.assertRaises(BaseExceptionError),
+            self.po._detect_exceptions_defer_raise() as po,
+        ):
+            po.detect_exceptions()
+
+    @patch_base_exception_method_env
+    def test_defer_raise_other_records(self):
+        other_po = self.po.copy()
+        po = self.po.with_context(
+            base_exception_defer_raise={self.po._name: other_po.ids}
+        )
+        with self.assertRaises(BaseExceptionError):
+            po.detect_exceptions()
+
+    @patch_base_exception_method_env
+    def test_defer_raise_no_rollback(self):
+        po = self.po.with_context(
+            base_exception_no_rollback={self.po._name: self.po.ids}
+        )
+        # The caller decides, as with detect_exceptions() alone
+        with po._detect_exceptions_defer_raise() as po:
+            po.detect_exceptions()
+        self.assertEqual(self.po.exception_ids, self.exception_rule)
