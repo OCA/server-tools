@@ -2,15 +2,28 @@
 # Copyright 2020 Hibou Corp.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from unittest.mock import patch
+
+from odoo import SUPERUSER_ID
+from odoo.api import Environment
 from odoo.exceptions import UserError, ValidationError
 from odoo.orm.model_classes import add_to_registry
+from odoo.sql_db import db_connect
 from odoo.tests import TransactionCase
+
+from ..exceptions import BaseExceptionError
+from .common import (
+    mock_base_exception_method_env,
+    patch_base_exception_method_env,
+    swallow_base_exception_error,
+)
 
 
 class TestBaseException(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, test_base_exception=True))
         cls.originExceptionRuleClasses = cls.registry["exception.rule"]._base_classes__
 
         from . import purchase_test
@@ -69,6 +82,7 @@ class TestBaseException(TransactionCase):
     def restore_exception_rule(cls):
         cls.registry["exception.rule"]._base_classes__ = cls.originExceptionRuleClasses
 
+    @patch_base_exception_method_env
     def test_valid(self):
         self.partner.write({"zip": "00000"})
         self.exception_rule.active = False
@@ -79,12 +93,16 @@ class TestBaseException(TransactionCase):
         self.exception_rule_confirm.action_confirm()
         self.assertFalse(self.exception_rule_confirm.exception_ids)
 
+    @patch_base_exception_method_env
+    @swallow_base_exception_error
     def test_fail_by_py(self):
         with self.assertRaises(ValidationError):
             self.po.button_confirm()
         self.po.with_context(raise_exception=False).button_confirm()
         self.assertTrue(self.po.exception_ids)
 
+    @patch_base_exception_method_env
+    @swallow_base_exception_error
     def test_fail_by_domain(self):
         self.exception_rule.write(
             {
@@ -97,6 +115,8 @@ class TestBaseException(TransactionCase):
         self.po.with_context(raise_exception=False).button_confirm()
         self.assertTrue(self.po.exception_ids)
 
+    @patch_base_exception_method_env
+    @swallow_base_exception_error
     def test_fail_by_method(self):
         self.exception_rule.write(
             {
@@ -109,6 +129,8 @@ class TestBaseException(TransactionCase):
         self.po.with_context(raise_exception=False).button_confirm()
         self.assertTrue(self.po.exception_ids)
 
+    @patch_base_exception_method_env
+    @swallow_base_exception_error
     def test_ignorable_exception(self):
         # Block because of exception during validation
         with self.assertRaises(ValidationError):
@@ -134,6 +156,7 @@ class TestBaseException(TransactionCase):
         self.po.button_draft()
         self.assertEqual(self.po.state, "draft")
 
+    @patch_base_exception_method_env
     def test_purchase_check_button_confirm(self):
         self.partner.write({"zip": "00000"})
         self.po.button_confirm()
@@ -143,9 +166,13 @@ class TestBaseException(TransactionCase):
         self.po.button_cancel()
         self.assertEqual(self.po.state, "cancel")
 
+    @patch_base_exception_method_env
+    @swallow_base_exception_error
     def test_detect_exceptions(self):
         self.po.detect_exceptions()
 
+    @patch_base_exception_method_env
+    @swallow_base_exception_error
     def test_blocking_exception(self):
         self.exception_rule.is_blocking = True
         # Block because of exception during validation
@@ -164,3 +191,147 @@ class TestBaseException(TransactionCase):
         self.po.with_context(raise_exception=False).button_confirm()
         self.assertTrue(self.po.exception_ids)
         self.assertTrue(self.po.exceptions_summary)
+
+    def test_rollback_main_transaction(self):
+        # Get new TestCursor
+        self.registry_enter_test_mode()
+        with (
+            self.registry.cursor() as new_cr,
+            patch(
+                "odoo.addons.base_exception.models.base_exception.BaseExceptionModel._check_exception"
+            ) as mocked_check_exception,
+        ):
+            mocked_check_exception.return_value = None
+            new_env = Environment(new_cr, SUPERUSER_ID, {"module": "base_exception"})
+            with (
+                # Use new_env created here instead of the one in base_exception_method
+                mock_base_exception_method_env(self, env=new_env),
+                self.assertRaises(BaseExceptionError),
+            ):
+                self.po.button_detect_and_confirm()
+            # 1. Entering assertRaises will create a first savepoint using self.env.cr.
+            # 2. When write is triggered through new_cr in
+            # base.exception.method.detect_exceptions, a second savepoint will be
+            # created using new_cr, and an odoo.sql_db.Savepoint object will be stored
+            # on new_cr._savepoint for this second savepoint.
+            # 3. As the with block of assertRaises is exited a rollback to the first
+            # savepoint will be triggered, what invalidates the second savepoint.
+            #
+            # However, the Savepoint object for the second savepoint will not be
+            # removed from new_cr._savepoint, but as both self.env.cr and new_cr
+            # use the same psycopg2 cursor object behind the scene, the second
+            # savepoint does not exist anymore in the database.
+            # This situation would actually trigger a "savepoint does not exist"
+            # psycopg2 exception when trying to release or rollback the savepoint
+            # when closing the cursor. Therefore, we can safely remove the reference
+            # to that object to avoid this error when exiting the test.
+            new_cr._savepoint = None
+            # Ensure write from base.exception.method.detect_exceptions was called
+            #  with the new env that must be committed as the main env is the one to
+            #  be rollbacked.
+            self.assertFalse(self.po.exception_ids)
+            self.assertTrue(self.po.with_env(new_env).exception_ids)
+            self.assertNotEqual(self.po.state, "purchase")
+            self.assertNotEqual(self.po.with_env(new_env).state, "purchase")
+
+    @patch_base_exception_method_env
+    def test_no_rollback_context(self):
+        po = self.po.with_context(
+            base_exception_no_rollback={self.po._name: self.po.ids}
+        )
+        # No BaseExceptionError: the exceptions are stored with the current
+        # cursor and returned.
+        self.assertEqual(po.detect_exceptions(), self.exception_rule.ids)
+        self.assertEqual(self.po.exception_ids, self.exception_rule)
+
+    @patch_base_exception_method_env
+    def test_no_rollback_context_other_records(self):
+        other_po = self.po.copy()
+        po = self.po.with_context(
+            base_exception_no_rollback={self.po._name: other_po.ids}
+        )
+        with self.assertRaises(BaseExceptionError):
+            po.detect_exceptions()
+
+    def test_check_exception_current_transaction(self):
+        with patch(
+            "odoo.addons.base_exception.models.base_exception_method.Environment"
+        ) as mocked_env:
+            # The constraint rejects the change: no BaseExceptionError and no
+            # second cursor.
+            with self.assertRaises(ValidationError):
+                self.po.button_confirm()
+            mocked_env.assert_not_called()
+        self.po.with_context(raise_exception=False).button_confirm()
+        self.assertEqual(self.po.state, "purchase")
+        self.assertEqual(self.po.exception_ids, self.exception_rule)
+
+    def test_new_cursor_can_lock(self):
+        partner = self.env.ref("base.main_partner")
+        self.assertTrue(self.po._new_cursor_can_lock(self.cr, partner.browse()))
+        # Lock the row as a write of the ongoing transaction would.
+        self.cr.execute(
+            "SELECT 1 FROM res_partner WHERE id = %s FOR NO KEY UPDATE",
+            [partner.id],
+        )
+        # A separate connection, as the second cursor in production.
+        new_cr = db_connect(self.cr.dbname).cursor()
+        self.addCleanup(new_cr.close)
+        self.assertFalse(self.po._new_cursor_can_lock(new_cr, partner))
+        other = self.env.ref("base.partner_root")
+        self.assertTrue(self.po._new_cursor_can_lock(new_cr, other))
+
+    def test_new_cursor_can_lock_pending_write(self):
+        partner = self.env.ref("base.main_partner")
+        # Not flushed yet: only the cache of the ongoing transaction has it.
+        partner.comment = "Pending"
+        new_cr = db_connect(self.cr.dbname).cursor()
+        self.addCleanup(new_cr.close)
+        self.assertFalse(self.po._new_cursor_can_lock(new_cr, partner))
+
+    def test_new_cursor_can_lock_uncommitted_record(self):
+        # Created by the ongoing transaction: the second cursor cannot see it.
+        partner = self.env["res.partner"].create({"name": "Uncommitted"})
+        new_cr = db_connect(self.cr.dbname).cursor()
+        self.addCleanup(new_cr.close)
+        self.assertFalse(self.po._new_cursor_can_lock(new_cr, partner))
+
+    def test_locked_records_current_transaction(self):
+        postrollback = self.cr.postrollback._funcs
+        nb_callbacks = len(postrollback)
+        with (
+            patch.object(type(self.po), "_new_cursor_can_lock", return_value=False),
+            patch(
+                "odoo.addons.base_exception.models.base_exception_method.Environment"
+            ) as mocked_env,
+        ):
+            # The exceptions are written in the ongoing transaction, which is
+            # still rolled back.
+            with self.assertRaises(BaseExceptionError):
+                self.po.detect_exceptions()
+            mocked_env.assert_not_called()
+        self.po.invalidate_recordset()
+        self.assertFalse(self.po.exception_ids)
+        callbacks = list(postrollback)[nb_callbacks:]
+        self.assertEqual(len(callbacks), 1)
+        for callback in callbacks:
+            postrollback.remove(callback)
+        # Once rolled back, a new transaction writes them again.
+        self.registry_enter_test_mode()
+        callbacks[0]()
+        self.po.invalidate_recordset()
+        self.assertEqual(self.po.exception_ids, self.exception_rule)
+
+    def test_ignore_exception_of_ongoing_transaction(self):
+        self.po.exception_ids = self.exception_rule
+        self.env.flush_all()
+        # Not flushed yet: the second cursor reads False from the database.
+        self.po.ignore_exception = True
+        self.registry_enter_test_mode()
+        with (
+            self.registry.cursor() as new_cr,
+            patch.object(type(self.po), "_get_exceptions", return_value=([], {}, {})),
+        ):
+            new_env = Environment(new_cr, SUPERUSER_ID, {})
+            with mock_base_exception_method_env(self, env=new_env):
+                self.assertEqual(self.po.detect_exceptions(), [])
