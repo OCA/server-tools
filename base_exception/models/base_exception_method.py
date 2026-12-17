@@ -179,7 +179,11 @@ class BaseExceptionMethod(models.AbstractModel):
                 tuple(records.ids),
             )
         )
-        return new_cr.rowcount == len(records)
+        if new_cr.rowcount == len(records):
+            return True
+        # Release the rows it could lock, which the ongoing transaction will write.
+        new_cr.rollback()
+        return False
 
     @api.model
     def _write_after_rollback(self, writes):

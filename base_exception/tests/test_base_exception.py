@@ -263,6 +263,21 @@ class TestBaseException(TransactionCase):
         other = self.env.ref("base.partner_root")
         self.assertTrue(self.po._new_cursor_can_lock(new_cr, other))
 
+    def test_new_cursor_can_lock_partial(self):
+        partner = self.env.ref("base.main_partner")
+        other = self.env.ref("base.partner_root")
+        self.cr.execute(
+            "SELECT 1 FROM res_partner WHERE id = %s FOR NO KEY UPDATE",
+            [partner.id],
+        )
+        new_cr = db_connect(self.cr.dbname).cursor()
+        self.addCleanup(new_cr.close)
+        self.assertFalse(self.po._new_cursor_can_lock(new_cr, partner | other))
+        # The row it could lock is released for the ongoing transaction.
+        third_cr = db_connect(self.cr.dbname).cursor()
+        self.addCleanup(third_cr.close)
+        self.assertTrue(self.po._new_cursor_can_lock(third_cr, other))
+
     def test_new_cursor_can_lock_pending_write(self):
         partner = self.env.ref("base.main_partner")
         # Not flushed yet: only the cache of the ongoing transaction has it.
