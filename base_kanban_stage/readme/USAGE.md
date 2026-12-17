@@ -32,3 +32,7 @@ class MyModel(models.Model):
 ```
 
 - To manage stages, go to Settings \> Technical \> Kanban \> Stages.
+- When a record moves to a stage with required fields (from the status
+  bar, by dragging it in the Kanban view or from code) and any of them is
+  empty, an error lists them and the record keeps its stage. Records
+  already in the stage are not checked again.

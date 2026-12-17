@@ -71,6 +71,15 @@ class BaseKanbanStage(models.Model):
         default=lambda s: s._default_res_model_id(),
         ondelete="cascade",
     )
+    required_field_ids = fields.Many2many(
+        comodel_name="ir.model.fields",
+        relation="base_kanban_stage_required_field_rel",
+        column1="base_kanban_stage_id",
+        column2="ir_model_field_id",
+        string="Required Fields",
+        domain="[('model_id', '=', res_model_id), ('store', '=', True)]",
+        help="Fields that must be set on a record before it can enter this stage",
+    )
 
     @api.model
     def _default_res_model_id(self):

@@ -46,7 +46,12 @@ base Kanban view that can be extended as needed.
 Configuration
 =============
 
-No configuration is needed or possible.
+To require fields before a record enters a stage:
+
+1. Go to *Settings > Technical > Kanban > Stages*, or to the stage menu
+   of the application using the stages.
+2. Open a stage and add the fields in *Required Fields*. Only stored
+   fields of the stage's model can be selected.
 
 Usage
 =====
@@ -86,6 +91,10 @@ Usage
    </record>
 
 - To manage stages, go to Settings > Technical > Kanban > Stages.
+- When a record moves to a stage with required fields (from the status
+  bar, by dragging it in the Kanban view or from code) and any of them
+  is empty, an error lists them and the record keeps its stage. Records
+  already in the stage are not checked again.
 
 Known issues / Roadmap
 ======================
@@ -121,6 +130,7 @@ Contributors
 - Miquel Raïch <miquel.raich@forgeflow.com>
 - Helly kapatel <helly.kapatel@initos.com>
 - Jasmin Solanki <jasmin.solanki@forgeflow.com>
+- Aaron Henriquez <aaron.henriquez@forgeflow.com>
 
 Other credits
 -------------
