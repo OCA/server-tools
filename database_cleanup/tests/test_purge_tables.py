@@ -22,9 +22,8 @@ class TestCleanupPurgeLineTable(Common):
                 unrelated_lines = wizard.purge_line_ids.filtered(
                     lambda line: line.name != "database_cleanup_test"
                 )
-                if unrelated_lines:
-                    commands = [Command.delete(line.id) for line in unrelated_lines]
-                    wizard.write({"purge_line_ids": commands})
+                commands = [Command.delete(line.id) for line in unrelated_lines]
+                wizard.write({"purge_line_ids": commands})
                 self.assertEqual(
                     wizard.purge_line_ids.mapped("name"),
                     ["database_cleanup_test"],
@@ -32,8 +31,7 @@ class TestCleanupPurgeLineTable(Common):
                 wizard.purge_all()
                 self.assertFalse(sql.table_exists(env.cr, "database_cleanup_test"))
             finally:
-                if sql.table_exists(env.cr, "database_cleanup_test"):
-                    env.cr.execute("drop table database_cleanup_test")
+                env.cr.execute("drop table if exists database_cleanup_test")
 
     def test_blacklist(self):
         """A table mentioned in the blacklist is not purged"""
@@ -51,9 +49,8 @@ class TestCleanupPurgeLineTable(Common):
                 unrelated_lines = wizard.purge_line_ids.filtered(
                     lambda line: line.name != "database_cleanup_test_blacklist"
                 )
-                if unrelated_lines:
-                    commands = [Command.delete(line.id) for line in unrelated_lines]
-                    wizard.write({"purge_line_ids": commands})
+                commands = [Command.delete(line.id) for line in unrelated_lines]
+                wizard.write({"purge_line_ids": commands})
                 self.assertEqual(
                     wizard.purge_line_ids.mapped("name"),
                     ["database_cleanup_test_blacklist"],
@@ -64,8 +61,6 @@ class TestCleanupPurgeLineTable(Common):
                 )
                 self.assertTrue(sql.table_exists(env.cr, "endpoint_route"))
             finally:
-                if sql.table_exists(env.cr, "database_cleanup_test_blacklist"):
-                    env.cr.execute("drop table database_cleanup_test_blacklist")
-                endpoint_exists = sql.table_exists(env.cr, "endpoint_route")
-                if created_endpoint_route and endpoint_exists:
-                    env.cr.execute("drop table endpoint_route")
+                env.cr.execute("drop table if exists database_cleanup_test_blacklist")
+                if created_endpoint_route:
+                    env.cr.execute("drop table if exists endpoint_route")
