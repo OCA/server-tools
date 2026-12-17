@@ -233,3 +233,9 @@ class TestBaseException(TransactionCase):
         )
         with self.assertRaises(BaseExceptionError):
             po.detect_exceptions()
+
+    @patch_base_exception_method_env
+    def test_filtered_domain(self):
+        self.exception_rule.filter_domain = "['|', ('partner_id.country_id', '=', False), ('partner_id.country_id.zip_required', '=', True)]"  # noqa
+        self.partner.country_id = self.env.ref("base.bz")
+        self.po.button_confirm()
