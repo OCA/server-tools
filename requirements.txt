@@ -1,4 +1,5 @@
 # generated from manifests external_dependencies
+c2pa-python
 cryptography
 odoorpc
 openupgradelib
