@@ -186,7 +186,11 @@ class BaseExceptionMethod(models.AbstractModel):
         them once the locks of the ongoing transaction are released.
         """
         registry = self.env.registry
-        uid, context = self.env.uid, dict(self.env.context)
+        # The callback runs while the request closes its cursor, when it has
+        # already dropped its environment: the tracking of mail.thread reads
+        # `request.env` and would fail on it. This write logs nothing anyway.
+        uid = self.env.uid
+        context = dict(self.env.context, tracking_disable=True, mail_notrack=True)
         writes = [(records._name, records.ids, vals) for records, vals in writes]
 
         @self.env.cr.postrollback.add

@@ -322,6 +322,33 @@ class TestBaseException(TransactionCase):
         self.po.invalidate_recordset()
         self.assertEqual(self.po.exception_ids, self.exception_rule)
 
+    def test_write_after_rollback_runs_without_tracking(self):
+        """The replay runs while the request closes its cursor.
+
+        The request already dropped its environment by then, and the mail
+        tracking of a model like ``sale.order`` reads ``request.env``: with the
+        tracking on, the write raises and the exceptions are never stored.
+        """
+        postrollback = self.cr.postrollback._funcs
+        nb_callbacks = len(postrollback)
+        with patch.object(type(self.po), "_new_cursor_can_lock", return_value=False):
+            with self.assertRaises(BaseExceptionError):
+                self.po.detect_exceptions()
+        callbacks = list(postrollback)[nb_callbacks:]
+        for callback in callbacks:
+            postrollback.remove(callback)
+        self.registry_enter_test_mode()
+        with patch(
+            "odoo.addons.base_exception.models.base_exception_method.Environment",
+            wraps=Environment,
+        ) as mocked_env:
+            callbacks[0]()
+        context = mocked_env.call_args.args[2]
+        self.assertTrue(context.get("tracking_disable"))
+        self.assertTrue(context.get("mail_notrack"))
+        self.po.invalidate_recordset()
+        self.assertEqual(self.po.exception_ids, self.exception_rule)
+
     def test_ignore_exception_of_ongoing_transaction(self):
         self.po.exception_ids = self.exception_rule
         self.env.flush_all()
