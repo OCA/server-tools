@@ -6,8 +6,7 @@ def post_init_hook(env):
     mods = env["ir.model"].sudo()
     for model_name in [
         "res.lang",
-        "ir.rule",
-        "ir.model.access",
+        "ir.access",
         "res.groups",
         "mail.template",
         "res.users.role",  # Don't care if the module providing this is installed
