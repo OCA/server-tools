@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_attachment_form" model="ir.ui.view">
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="base.view_attachment_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <notebook name="attachment_notebook">
+                    <page name="license" string="License &amp; AI">
+                        <group name="license">
+                            <group name="license_rights" string="License">
+                                <field
+                                    name="license_id"
+                                    options="{'no_create': True}"
+                                />
+                                <field name="license_author" />
+                                <field name="license_source_url" widget="url" />
+                            </group>
+                            <group name="license_ai" string="AI">
+                                <field name="ai_content" />
+                                <field name="ai_tool" invisible="not ai_content" />
+                            </group>
+                        </group>
+                        <group name="license_credit">
+                            <field name="license_credit_text" />
+                        </group>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attachment_tree" model="ir.ui.view">
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="base.view_attachment_tree" />
+        <field name="arch" type="xml">
+            <field name="file_size" position="after">
+                <field name="license_id" optional="hide" />
+                <field name="license_author" optional="hide" />
+                <field name="ai_content" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_attachment_search" model="ir.ui.view">
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="base.view_attachment_search" />
+        <field name="arch" type="xml">
+            <filter name="binary_filter" position="after">
+                <separator />
+                <filter
+                    name="ai_content_filter"
+                    string="Made with AI"
+                    domain="[('ai_content', '!=', False)]"
+                />
+                <filter
+                    name="no_license_filter"
+                    string="Without License"
+                    domain="[('license_id', '=', False)]"
+                />
+            </filter>
+            <filter name="owner" position="after">
+                <filter
+                    name="group_license"
+                    string="License"
+                    context="{'group_by': 'license_id'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

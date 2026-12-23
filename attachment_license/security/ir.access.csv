@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_attachment_license_user,attachment.license user,model_attachment_license,base.group_user,r,
+access_attachment_license_portal,attachment.license portal,model_attachment_license,base.group_portal,r,
+access_attachment_license_public,attachment.license public,model_attachment_license,base.group_public,r,
+access_attachment_license_system,attachment.license system,model_attachment_license,base.group_system,crud,
