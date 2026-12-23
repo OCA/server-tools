@@ -8,6 +8,7 @@ from odoo import fields, tools
 from odoo.exceptions import ValidationError
 from odoo.service import db
 from odoo.tests import tagged
+from odoo.tools import mute_logger
 
 from odoo.addons.base.tests.common import BaseCommon
 
@@ -143,6 +144,16 @@ class TestAutoBackupFsFile(BaseCommon):
             ]
         )
         self.assertFalse(attachment)
+
+        # A failed dump must not leave a backup record behind: the record is
+        # created before db.dump_db runs, so it has to roll back with it.
+        def fail_dump(*args, **kwargs):
+            raise RuntimeError("dump failed")
+
+        self.patch(db, "dump_db", fail_dump)
+        with mute_logger("odoo.addons.auto_backup.models.db_backup"):
+            self._action_backup(backup_config)
+        self.assertEqual(backup_config.fs_file_backup_count, 0)
 
     def test_action_backup_triggers_cleanup(self):
         """cleanup() must fire for fs_file records via action_backup(), not just

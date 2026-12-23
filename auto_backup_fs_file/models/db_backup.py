@@ -84,7 +84,7 @@ class DbBackup(models.Model):
         successful_fs = self.browse()
         dbname = self.env.cr.dbname
         for fs_backup in fs_backups:
-            with fs_backup.backup_log():
+            with fs_backup.backup_log(), self.env.cr.savepoint():
                 filename = self.filename(
                     fields.Datetime.now(), ext=fs_backup.backup_format
                 )
