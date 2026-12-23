@@ -25,7 +25,13 @@ class DbBackup(models.Model):
 
     fs_file_backup_count = fields.Integer(compute="_compute_fs_file_backup_count")
 
-    responsible_id = fields.Many2one("res.users", help="User to be notified.")
+    responsible_id = fields.Many2one(
+        "res.users",
+        help="User to be notified.",
+        domain=lambda self: [
+            ("groups_id", "in", self.env.ref("base.group_erp_manager").id)
+        ],
+    )
 
     folder = fields.Char(required=False)
 
