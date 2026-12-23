@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="attachment_license_view_list" model="ir.ui.view">
+        <field name="model">attachment.license</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="short_name" />
+                <field name="code" />
+                <field name="attribution_required" />
+                <field name="commercial_use" />
+                <field name="derivatives_allowed" />
+                <field name="url" widget="url" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="attachment_license_view_form" model="ir.ui.view">
+        <field name="model">attachment.license</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="License name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="identification">
+                            <field name="short_name" />
+                            <field name="code" />
+                            <field name="url" widget="url" />
+                            <field name="active" invisible="1" />
+                        </group>
+                        <group name="terms" string="Terms">
+                            <field name="attribution_required" />
+                            <field name="commercial_use" />
+                            <field name="derivatives_allowed" />
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Description" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="attachment_license_view_search" model="ir.ui.view">
+        <field name="model">attachment.license</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="code" />
+                <filter
+                    name="attribution_required"
+                    string="Attribution Required"
+                    domain="[('attribution_required', '=', True)]"
+                />
+                <filter
+                    name="no_commercial_use"
+                    string="No Commercial Use"
+                    domain="[('commercial_use', '=', False)]"
+                />
+                <separator />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="attachment_license_action" model="ir.actions.act_window">
+        <field name="name">Attachment Licenses</field>
+        <field name="res_model">attachment.license</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="attachment_license_menu"
+        action="attachment_license_action"
+        parent="base.next_id_9"
+        sequence="100"
+    />
+</odoo>
