@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+
+    <t t-name="security_visualizer.StepCard">
+        <div class="card mb-3">
+            <div
+                class="card-header d-flex align-items-center cursor-pointer user-select-none"
+                t-on-click="this.toggle"
+            >
+                <i
+                    class="oi oi-fw me-2 text-muted"
+                    t-att-data-icon="this.state.open ? 'expand_more' : 'chevron_right'"
+                />
+                <i
+                    t-if="this.props.icon"
+                    class="oi me-2"
+                    t-att-data-icon="this.props.icon"
+                />
+                <h6 class="mb-0">
+                    <t t-call-slot="title" />
+                </h6>
+                <span t-if="this.props.slots.badges" class="ms-auto d-flex gap-1">
+                    <t t-call-slot="badges" />
+                </span>
+            </div>
+            <div t-if="this.state.open" class="card-body">
+                <t t-call-slot="default" />
+            </div>
+        </div>
+    </t>
+
+</templates>

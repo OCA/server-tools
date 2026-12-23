@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Kobros-Tech Ltd (http://kobros-tech.com).
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+
+    <t t-name="security_visualizer.AccessMatrix">
+        <div class="o_security_visualizer_matrix">
+            <div class="mb-2 text-muted">
+                <i class="oi me-1" data-icon="info" />
+                Showing <t t-out="this.props.matrixData.users.length" /> users x
+                <t t-out="this.props.matrixData.models.length" /> models
+                (C = Create, R = Read, W = Write, D = Delete)
+            </div>
+
+            <!-- One row per user, one column group per model: the operation
+                 columns are declared once per model, so adding a user only
+                 makes the table taller, never wider. -->
+            <div class="table-responsive o_security_visualizer_scroll">
+                <table class="table table-bordered table-sm">
+                    <thead>
+                        <tr>
+                            <th
+                                class="o_security_visualizer_sticky o_security_visualizer_corner bg-view"
+                                rowspan="2"
+                            >User / Model</th>
+                            <t
+                                t-foreach="this.props.matrixData.models"
+                                t-as="model"
+                                t-key="model.id"
+                            >
+                                <th
+                                    class="text-center o_security_visualizer_model o_security_visualizer_group_start"
+                                    t-att-colspan="this.operations.length"
+                                    t-att-title="model.model"
+                                >
+                                    <strong>
+                                        <t t-out="model.name" />
+                                    </strong>
+                                    <br />
+                                    <small class="text-muted">
+                                        <t t-out="model.model" />
+                                    </small>
+                                </th>
+                            </t>
+                        </tr>
+                        <tr>
+                            <t
+                                t-foreach="this.props.matrixData.models"
+                                t-as="model"
+                                t-key="model.id"
+                            >
+                                <t t-foreach="this.operations" t-as="op" t-key="op">
+                                    <th
+                                        class="text-center text-muted small"
+                                        t-att-class="{'o_security_visualizer_group_start': op_first}"
+                                        t-att-title="this.operationLabels[op]"
+                                    >
+                                        <t t-out="this.operationShortLabels[op]" />
+                                    </th>
+                                </t>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t
+                            t-foreach="this.props.matrixData.users"
+                            t-as="user"
+                            t-key="user.id"
+                        >
+                            <tr t-att-data-user-id="user.id">
+                                <th
+                                    scope="row"
+                                    class="o_security_visualizer_sticky o_security_visualizer_user bg-view fw-normal"
+                                    t-att-title="user.login"
+                                >
+                                    <strong>
+                                        <t t-out="user.name" />
+                                    </strong>
+                                    <br />
+                                    <small class="text-muted">
+                                        <t t-out="user.login" />
+                                    </small>
+                                </th>
+                                <t
+                                    t-foreach="this.props.matrixData.models"
+                                    t-as="model"
+                                    t-key="model.id"
+                                >
+                                    <t t-foreach="this.operations" t-as="op" t-key="op">
+                                        <t
+                                            t-set="cell"
+                                            t-value="this.getCellData(user.id, model.id, op)"
+                                        />
+                                        <td
+                                            class="text-center align-middle"
+                                            t-att-class="this.cellClass(cell) + (op_first ? ' o_security_visualizer_group_start' : '')"
+                                            t-att-title="this.cellTitle(cell)"
+                                            t-att-data-model-id="model.id"
+                                            t-att-data-operation="op"
+                                        >
+                                            <Verdict
+                                                state="this.cellState(cell)"
+                                                compact="true"
+                                                title="this.cellTitle(cell)"
+                                            />
+                                        </td>
+                                    </t>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-2 small">
+                <strong>Legend:</strong>
+                <Verdict state="'allowed'" compact="true" />
+                Allowed
+                <Verdict state="'denied'" compact="true" />
+                Denied
+            </div>
+        </div>
+    </t>
+
+</templates>
