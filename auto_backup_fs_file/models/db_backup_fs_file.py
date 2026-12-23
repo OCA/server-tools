@@ -22,6 +22,7 @@ class DbBackupFsFile(models.Model):
         help="Indicates whether the backup has exceeded its storage time.",
     )
 
+    @api.depends("db_backup_id.days_to_keep", "create_date")
     def _compute_is_expired(self):
         """Compute whether the backup has exceeded its storage time."""
         for record in self:
@@ -36,22 +37,41 @@ class DbBackupFsFile(models.Model):
 
     @api.model
     def fs_storage(self):
-        FsStorage = self.env["fs.storage"]
-        fs_storages = FsStorage.search([])
-        fs_storage = fs_storages.filtered(
-            lambda item: item.field_xmlids
-            and "auto_backup_fs_file.field_db_backup_fs_file__backup_file"
-            in item.field_xmlids
-        )
-        if not fs_storage:
-            fs_storage = fs_storages.filtered(
-                lambda item: item.model_xmlids
-                and "auto_backup_fs_file.model_db_backup_fs_file" in item.model_xmlids
-            )
-        if fs_storage:
-            return fs_storage
-        return False
+        """Return the fs.storage linked to the backup_file field (or model).
 
-    def get_fs_storage_filename(self):
-        self.ensure_one()
-        return self.backup_file.attachment.store_fname.split("://")[-1]
+        storage 16.0 has no get_storage_code_by_model_field() (it was added
+        in 18.0), so resolve the code by field/model mirroring that method
+        and resolve it through get_by_code(). Always returns a
+        singleton-or-empty recordset, never False or several records:
+        fs_attachment constrains one storage per field and per model.
+        """
+        FsStorage = self.env["fs.storage"]
+        code = None
+        field = (
+            self.env["ir.model.fields"]
+            .sudo()
+            .search([("model", "=", self._name), ("name", "=", "backup_file")], limit=1)
+        )
+        if field:
+            storage = (
+                FsStorage.sudo()
+                .search([])
+                .filtered_domain([("field_ids", "in", [field.id])])
+            )
+            if storage:
+                code = storage[:1].code
+        if not code:
+            model = (
+                self.env["ir.model"]
+                .sudo()
+                .search([("model", "=", self._name)], limit=1)
+            )
+            if model:
+                storage = (
+                    FsStorage.sudo()
+                    .search([])
+                    .filtered_domain([("model_ids", "in", [model.id])])
+                )
+                if storage:
+                    code = storage[:1].code
+        return FsStorage.get_by_code(code)[:1]
