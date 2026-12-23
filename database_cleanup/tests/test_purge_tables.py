@@ -49,5 +49,7 @@ class TestCleanupPurgeLineTable(Common):
             self._purge_fixture_table(
                 env, "database_cleanup_test_blacklist", found=found
             )
-            self.assertFalse(sql.table_exists(env.cr, "database_cleanup_test_blacklist"))
+            self.assertFalse(
+                sql.table_exists(env.cr, "database_cleanup_test_blacklist")
+            )
             self.assertTrue(sql.table_exists(env.cr, "endpoint_route"))
