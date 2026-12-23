@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later[](https://www.gnu.org/licenses/agpl).
 
 import io
+import os
 
 from odoo import fields, tools
 from odoo.exceptions import ValidationError
@@ -20,7 +21,8 @@ class TestAutoBackupFsFile(BaseCommon):
         cls.DbBackupFsFile = cls.env["db.backup.fs.file"]
         cls.FsStorage = cls.env["fs.storage"]
 
-        cls.env.ref("auto_backup_fs_file.fs_storage_auto_backup").unlink()
+        cls.backup_storage = cls.env.ref("auto_backup_fs_file.fs_storage_auto_backup")
+        cls.backup_storage.field_xmlids = False
 
         # Create a test FS Storage
         cls.test_storage = cls.FsStorage.create(
@@ -62,7 +64,7 @@ class TestAutoBackupFsFile(BaseCommon):
         with self.assertRaises(ValidationError):
             self._create_backup_config()
 
-        self.test_storage.field_xmlids = (
+        self.backup_storage.field_xmlids = (
             "auto_backup_fs_file.field_db_backup_fs_file__backup_file"
         )
         backup_config = self._create_backup_config()
@@ -79,6 +81,17 @@ class TestAutoBackupFsFile(BaseCommon):
             backup_config
         )  # No need for _action_backup_with_time_freeze
         self.assertEqual(backup_config.fs_file_backup_count, 1)
+
+        # The backup file must live outside the filestore, otherwise a zip
+        # dump of the filestore would include the previous backups.
+        self.assertFalse(
+            os.path.join(
+                self.backup_storage._get_filesystem_storage_path(),
+                backup_config.fs_file_backup_ids.backup_file.attachment.store_fname.partition(
+                    "://"
+                )[2],
+            ).startswith(self.env["ir.attachment"]._filestore())
+        )
 
         # Check activity scheduled
         activity = self.env["mail.activity"].search(
