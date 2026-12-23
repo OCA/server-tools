@@ -1,9 +1,7 @@
 # Copyright 2021 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
-from psycopg2 import ProgrammingError
-
 from odoo.tests.common import tagged
-from odoo.tools import mute_logger
+from odoo.tools import sql
 
 from .common import Common, environment
 
@@ -11,31 +9,35 @@ from .common import Common, environment
 # Use post_install to get all models loaded more info: odoo/odoo#13458
 @tagged("post_install", "-at_install")
 class TestCleanupPurgeLineColumn(Common):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
+    @staticmethod
+    def _cleanup_columns():
         with environment() as env:
-            # create an orphaned column
             env.cr.execute(
-                "alter table res_partner add column database_cleanup_test int"
+                "ALTER TABLE res_partner "
+                "DROP COLUMN IF EXISTS database_cleanup_test, "
+                "DROP COLUMN IF EXISTS database_cleanup_test_unrelated"
             )
 
     def test_empty_column(self):
         with environment() as env:
+            env.cr.execute(
+                "ALTER TABLE res_partner "
+                "ADD COLUMN database_cleanup_test int, "
+                "ADD COLUMN database_cleanup_test_unrelated int"
+            )
+            # purge() commits DDL, so remove test fixtures even if an assertion fails.
+            self.addCleanup(self._cleanup_columns)
             # We need use a model that is not blocked (Avoid use res.users)
             partner_model = env["ir.model"].search(
                 [("model", "=", "res.partner")], limit=1
             )
-            wizard = env["cleanup.purge.wizard.column"].create({})
-            result = wizard.find()
-            self.assertTrue(result, "find() should return at least one orphaned column")
+            wizard_model = env["cleanup.purge.wizard.column"]
+            result = wizard_model.find()
             found_column_names = [line[2]["name"] for line in result]
-            self.assertIn(
-                "database_cleanup_test",
-                found_column_names,
-                "The test orphaned column should be found by find()",
-            )
-            wizard.write(
+            self.assertIn("database_cleanup_test", found_column_names)
+            self.assertIn("database_cleanup_test_unrelated", found_column_names)
+            # Supplying explicit lines avoids the all-orphans default_get().
+            wizard = wizard_model.create(
                 {
                     "purge_line_ids": [
                         (
@@ -49,9 +51,16 @@ class TestCleanupPurgeLineColumn(Common):
                     ]
                 }
             )
+            self.assertEqual(
+                [(line.model_id.id, line.name) for line in wizard.purge_line_ids],
+                [(partner_model.id, "database_cleanup_test")],
+            )
             wizard.purge_all()
-            # must be removed by the wizard
-            with self.assertRaises(ProgrammingError):
-                with env.registry.cursor() as cr:
-                    with mute_logger("odoo.sql_db"):
-                        cr.execute("select database_cleanup_test from res_partner")
+            self.assertFalse(
+                sql.column_exists(env.cr, "res_partner", "database_cleanup_test")
+            )
+            self.assertTrue(
+                sql.column_exists(
+                    env.cr, "res_partner", "database_cleanup_test_unrelated"
+                )
+            )
