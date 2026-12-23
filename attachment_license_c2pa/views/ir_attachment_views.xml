@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_attachment_form" model="ir.ui.view">
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="attachment_license.view_attachment_form" />
+        <field name="arch" type="xml">
+            <field name="ai_tool" position="after">
+                <field name="c2pa_state" />
+                <field name="c2pa_issuer" invisible="not c2pa_state" />
+            </field>
+            <page name="license" position="after">
+                <page
+                    name="c2pa_manifest"
+                    string="Content Credentials (C2PA)"
+                    groups="base.group_no_one"
+                    invisible="not c2pa_state"
+                >
+                    <field name="c2pa_manifest" />
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_attachment_search" model="ir.ui.view">
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="attachment_license.view_attachment_search" />
+        <field name="arch" type="xml">
+            <filter name="no_license_filter" position="after">
+                <filter
+                    name="c2pa_filter"
+                    string="With Content Credentials"
+                    domain="[('c2pa_state', '!=', False)]"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

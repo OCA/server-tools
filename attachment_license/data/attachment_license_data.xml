@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record id="license_all_rights_reserved" model="attachment.license">
+        <field name="name">All Rights Reserved</field>
+        <field name="short_name">All rights reserved</field>
+        <field name="code">LicenseRef-All-Rights-Reserved</field>
+        <field name="sequence" eval="1" />
+        <field name="commercial_use" eval="False" />
+        <field name="derivatives_allowed" eval="False" />
+        <field
+            name="description"
+        >The rights holder keeps all rights: the content may only be used with their permission.</field>
+    </record>
+    <record id="license_cc0" model="attachment.license">
+        <field name="name">CC0 1.0 Universal (Public Domain Dedication)</field>
+        <field name="short_name">CC0</field>
+        <field name="code">CC0-1.0</field>
+        <field name="url">https://creativecommons.org/publicdomain/zero/1.0/</field>
+        <field name="sequence" eval="2" />
+        <field name="attribution_required" eval="False" />
+    </record>
+    <record id="license_public_domain" model="attachment.license">
+        <field name="name">Public Domain Mark 1.0</field>
+        <field name="short_name">Public Domain</field>
+        <field name="code">LicenseRef-PDM-1.0</field>
+        <field name="url">https://creativecommons.org/publicdomain/mark/1.0/</field>
+        <field name="sequence" eval="3" />
+        <field name="attribution_required" eval="False" />
+    </record>
+    <record id="license_cc_by_4" model="attachment.license">
+        <field name="name">Creative Commons Attribution 4.0</field>
+        <field name="short_name">CC BY 4.0</field>
+        <field name="code">CC-BY-4.0</field>
+        <field name="url">https://creativecommons.org/licenses/by/4.0/</field>
+        <field name="sequence" eval="10" />
+    </record>
+    <record id="license_cc_by_sa_4" model="attachment.license">
+        <field name="name">Creative Commons Attribution-ShareAlike 4.0</field>
+        <field name="short_name">CC BY-SA 4.0</field>
+        <field name="code">CC-BY-SA-4.0</field>
+        <field name="url">https://creativecommons.org/licenses/by-sa/4.0/</field>
+        <field name="sequence" eval="11" />
+    </record>
+    <record id="license_cc_by_nd_4" model="attachment.license">
+        <field name="name">Creative Commons Attribution-NoDerivatives 4.0</field>
+        <field name="short_name">CC BY-ND 4.0</field>
+        <field name="code">CC-BY-ND-4.0</field>
+        <field name="url">https://creativecommons.org/licenses/by-nd/4.0/</field>
+        <field name="sequence" eval="12" />
+        <field name="derivatives_allowed" eval="False" />
+    </record>
+    <record id="license_cc_by_nc_4" model="attachment.license">
+        <field name="name">Creative Commons Attribution-NonCommercial 4.0</field>
+        <field name="short_name">CC BY-NC 4.0</field>
+        <field name="code">CC-BY-NC-4.0</field>
+        <field name="url">https://creativecommons.org/licenses/by-nc/4.0/</field>
+        <field name="sequence" eval="13" />
+        <field name="commercial_use" eval="False" />
+    </record>
+    <record id="license_cc_by_nc_sa_4" model="attachment.license">
+        <field
+            name="name"
+        >Creative Commons Attribution-NonCommercial-ShareAlike 4.0</field>
+        <field name="short_name">CC BY-NC-SA 4.0</field>
+        <field name="code">CC-BY-NC-SA-4.0</field>
+        <field name="url">https://creativecommons.org/licenses/by-nc-sa/4.0/</field>
+        <field name="sequence" eval="14" />
+        <field name="commercial_use" eval="False" />
+    </record>
+    <record id="license_cc_by_nc_nd_4" model="attachment.license">
+        <field
+            name="name"
+        >Creative Commons Attribution-NonCommercial-NoDerivatives 4.0</field>
+        <field name="short_name">CC BY-NC-ND 4.0</field>
+        <field name="code">CC-BY-NC-ND-4.0</field>
+        <field name="url">https://creativecommons.org/licenses/by-nc-nd/4.0/</field>
+        <field name="sequence" eval="15" />
+        <field name="commercial_use" eval="False" />
+        <field name="derivatives_allowed" eval="False" />
+    </record>
+    <record id="license_unsplash" model="attachment.license">
+        <field name="name">Unsplash License</field>
+        <field name="short_name">Unsplash License</field>
+        <field name="code">LicenseRef-Unsplash</field>
+        <field name="url">https://unsplash.com/license</field>
+        <field name="sequence" eval="20" />
+        <field name="attribution_required" eval="False" />
+    </record>
+    <record id="license_pixabay" model="attachment.license">
+        <field name="name">Pixabay Content License</field>
+        <field name="short_name">Pixabay License</field>
+        <field name="code">LicenseRef-Pixabay</field>
+        <field name="url">https://pixabay.com/service/license-summary/</field>
+        <field name="sequence" eval="21" />
+        <field name="attribution_required" eval="False" />
+    </record>
+    <record id="license_pexels" model="attachment.license">
+        <field name="name">Pexels License</field>
+        <field name="short_name">Pexels License</field>
+        <field name="code">LicenseRef-Pexels</field>
+        <field name="url">https://www.pexels.com/license/</field>
+        <field name="sequence" eval="22" />
+        <field name="attribution_required" eval="False" />
+    </record>
+</odoo>
