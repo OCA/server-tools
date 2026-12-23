@@ -74,6 +74,31 @@ class TestAutoBackupFsFile(BaseCommon):
             f"Fs File Backup - {backup_config._get_fs_storage().name}",
         )
 
+        # responsible_id must only offer users who can both mark the
+        # download activity done and open the backup attachment; both
+        # need Settings (base.group_system), Access Rights alone
+        # (base.group_erp_manager) raises AccessError on each.
+        responsible_domain = self.DbBackup._fields["responsible_id"].get_domain_list(
+            self.DbBackup
+        )
+        manager_only = self.env["res.users"].create(
+            {
+                "name": "Responsible Manager Only",
+                "login": "responsible_manager_only@test.local",
+                "groups_id": [(6, 0, [self.env.ref("base.group_erp_manager").id])],
+            }
+        )
+        system_user = self.env["res.users"].create(
+            {
+                "name": "Responsible System",
+                "login": "responsible_system@test.local",
+                "groups_id": [(6, 0, [self.env.ref("base.group_system").id])],
+            }
+        )
+        eligible_users = self.env["res.users"].search(responsible_domain)
+        self.assertNotIn(manager_only, eligible_users)
+        self.assertIn(system_user, eligible_users)
+
         # Test computation of fs_file_backup_count
         self.assertEqual(backup_config.fs_file_backup_count, 0)
 
