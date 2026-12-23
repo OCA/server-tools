@@ -11,10 +11,11 @@
 
 3. **Link Backup File field to Storage**
   - While configuring the file storage in **Settings** > **Technical** > **FS Storage**, ensure that the `backup_file` from the `db.backup.fs.file` model is listed under the `Field` field.
+  - The storage created by this module (Odoo Filesystem Auto Backups Backend) already has `backup_file` linked and keeps the backups outside the filestore, under `<data_dir>/backups/<db>/fs_file`. To use another storage, first remove `backup_file` from the `Field` field of the default storage, then link it from yours.
   - This step is part of the storage configuration process.
   - Save the changes after verifying the setup.
 
-  ![Example of File Storage Configuration](../images/file_storage_configuration.png)
+  ![Example of File Storage Configuration](../static/description/file_storage_configuration.png)
 
 4. **Verify Configuration**
   - Perform a test backup to ensure the files are being stored in the correct location.
