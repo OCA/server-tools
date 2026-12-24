@@ -15,6 +15,7 @@ from odoo import Command, api, models
 from odoo.api import Environment
 from odoo.exceptions import MissingError, UserError
 from odoo.fields import Domain
+from odoo.http import request
 from odoo.tools import config, mute_logger
 from odoo.tools.safe_eval import safe_eval
 
@@ -135,9 +136,14 @@ class BaseExceptionMethod(models.AbstractModel):
             # main_records itself was already resolved above through the
             # current cursor, so only rebinding it to write_env is needed here.
             main_records_new_env = main_records.with_env(write_env)
-            if (
-                rules_to_add
-                or main_records_new_env._must_raise_exception_after_detection()
+            groups = [main_records_new_env]
+            if write_env is not self.env:
+                in_new = main_records_new_env.exists()
+                groups = [in_new, main_records - main_records.browse(in_new.ids)]
+            if rules_to_add or any(
+                records._must_raise_exception_after_detection()
+                for records in groups
+                if records
             ):
                 raise_exception = True
         if (
@@ -327,13 +333,21 @@ class BaseExceptionMethod(models.AbstractModel):
         registry = self.env.registry
         uid = self.env.uid
         context = dict(self.env.context)
+        su = self.env.su
 
         @self.env.cr.postrollback.add
         def write_exceptions_after_rollback():
             # An error here would break closing the rolled back cursor.
+            # The HTTP layer resets request.env before closing the cursor, but
+            # code run by the write or its commit may read it (e.g.
+            # sale.order._discard_tracking()).
+            restore_request_env = bool(request) and request.env is None
             try:
                 with registry.cursor() as cr:
-                    write_func(Environment(cr, uid, context))
+                    env = Environment(cr, uid, context, su=su)
+                    if restore_request_env:
+                        request.env = env
+                    write_func(env)
             except MissingError:
                 _logger.debug(
                     "Records created by the rolled back transaction, no "
@@ -343,6 +357,9 @@ class BaseExceptionMethod(models.AbstractModel):
                 _logger.warning(
                     "Exceptions could not be written after a rollback: %s", error
                 )
+            finally:
+                if restore_request_env:
+                    request.env = None
 
         return self.env
 

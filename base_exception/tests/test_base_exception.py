@@ -2,11 +2,15 @@
 # Copyright 2020 Hibou Corp.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from types import SimpleNamespace
 from unittest.mock import patch
+
+from psycopg2.errors import LockNotAvailable
 
 from odoo import SUPERUSER_ID
 from odoo.api import Environment
 from odoo.exceptions import UserError, ValidationError
+from odoo.http import request, request_var
 from odoo.orm.model_classes import add_to_registry
 from odoo.tests import TransactionCase, new_test_user
 
@@ -313,3 +317,78 @@ class TestBaseException(TransactionCase):
         with po._detect_exceptions_defer_raise() as po:
             po.detect_exceptions()
         self.assertEqual(self.po.exception_ids, self.exception_rule)
+
+    def _write_after_rollback(self, records, write_func):
+        """Make the independent write fail on a lock, then call ``write_func``
+        the way it is called once the ongoing transaction is rolled back."""
+        cr = self.env.cr
+        self.addCleanup(cr.postrollback.clear)
+        self.enterContext(self.registry_test_mode())
+        after_rollback = False
+
+        def write(env):
+            if after_rollback:
+                write_func(env)
+            elif env is independent_env:
+                raise LockNotAvailable()
+
+        with self.registry.cursor() as independent_cr:
+            independent_env = records.env(cr=independent_cr)
+            write_env = records._write_exceptions_independently(independent_env, write)
+        self.assertIs(write_env, records.env)
+        after_rollback = True
+        cr.postrollback.run()
+
+    def _set_request_without_env(self):
+        token = request_var.set(SimpleNamespace(env=None))
+        self.addCleanup(request_var.reset, token)
+        # It reads the cookies of the request, to let only the requests made
+        # by the test open a cursor
+        self.startPatcher(patch.object(self, "assertCanOpenTestCursor"))
+
+    def test_write_after_rollback_keeps_sudo(self):
+        """Same as test_detect_exceptions_keeps_sudo, when the exceptions are
+        written after the rollback of the ongoing transaction."""
+        user = new_test_user(self.env, login="base_exception_after_rollback")
+        written = []
+        self._write_after_rollback(
+            self.po.with_user(user).sudo(),
+            lambda env: written.append((env.uid, env.su)),
+        )
+        self.assertEqual(written, [(user.id, True)])
+
+    def test_write_after_rollback_without_sudo(self):
+        user = new_test_user(self.env, login="base_exception_after_rollback")
+        written = []
+        self._write_after_rollback(
+            self.po.with_user(user),
+            lambda env: written.append((env.uid, env.su)),
+        )
+        self.assertEqual(written, [(user.id, False)])
+
+    def test_write_after_rollback_request_env(self):
+        """The HTTP layer resets request.env, then closes the cursor. Code
+        called by the write, or by its commit, may still read request.env."""
+        self._set_request_without_env()
+        seen = []
+
+        def write(env):
+            seen.append(request.env is env)
+            env.cr.precommit.add(lambda: seen.append(request.env is env))
+
+        self._write_after_rollback(self.po, write)
+        self.assertEqual(seen, [True, True], "In the write, then in its commit")
+        self.assertIsNone(request.env)
+
+    def test_write_after_rollback_request_env_reset_on_error(self):
+        self._set_request_without_env()
+
+        def write(env):
+            raise ValueError("Test error")
+
+        with self.assertLogs(
+            "odoo.addons.base_exception.models.base_exception_method", "WARNING"
+        ) as logs:
+            self._write_after_rollback(self.po, write)
+        self.assertIn("Test error", logs.output[0])
+        self.assertIsNone(request.env)
