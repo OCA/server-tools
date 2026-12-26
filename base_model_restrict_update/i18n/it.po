@@ -6,28 +6,30 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: it\n"
+"PO-Revision-Date: 2026-12-26 16:21+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_model_restrict_update
 #: model_terms:ir.ui.view,arch_db:base_model_restrict_update.view_users_form
 msgid "<span style=\"padding: 0 10px;\">Read-only</span>"
-msgstr ""
+msgstr "<span style=\"padding: 0 10px;\">Sola lettura</span>"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_res_groups
 msgid "Access Groups"
-msgstr ""
+msgstr "Gruppi di accesso"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_res_config_settings
 msgid "Config Settings"
-msgstr ""
+msgstr "Impostazioni configurazione"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__display_name
@@ -36,17 +38,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_groups__display_name
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nome visualizzato"
 
 #. module: base_model_restrict_update
 #: model_terms:ir.ui.view,arch_db:base_model_restrict_update.res_config_settings_view_form
 msgid "Excluded Models From Readonly"
-msgstr ""
+msgstr "Modelli esclusi da sola lettura"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_config_settings__excluded_models_from_readonly
 msgid "Excluded Models from Read-only"
-msgstr ""
+msgstr "Modelli esclusi da sola lettura"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__id
@@ -55,28 +57,30 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_groups__id
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_ir_model_access
 msgid "Model Access"
-msgstr ""
+msgstr "Accesso modello"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_ir_model
 msgid "Models"
-msgstr ""
+msgstr "Modelli"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_res_users__is_readonly_user
 msgid "Read-only User"
-msgstr ""
+msgstr "Utente sola lettura"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_users__is_readonly_user
 msgid ""
 "Select this option to prevent the user from updating any business records."
 msgstr ""
+"Selezionare questa opzione per impedire all'utente di aggiornare qualsiasi "
+"record aziendale."
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_res_config_settings__excluded_models_from_readonly
@@ -85,21 +89,23 @@ msgid ""
 "Specified models, separated by commas, will be exempt from the read-only "
 "restriction for read-only users."
 msgstr ""
+"I modelli specificati, separati da virgole, saranno esenti dalla restrizione "
+"di sola lettura per gli utenti in sola lettura."
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__restrict_update
 msgid "Update Restrict Model"
-msgstr ""
+msgstr "Modello con restrizione di aggiornamento"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,field_description:base_model_restrict_update.field_ir_model__update_allowed_group_ids
 msgid "Update-Allowed Groups"
-msgstr ""
+msgstr "Gruppi autorizzati all'aggiornamento"
 
 #. module: base_model_restrict_update
 #: model:ir.model,name:base_model_restrict_update.model_res_users
 msgid "User"
-msgstr ""
+msgstr "Utente"
 
 #. module: base_model_restrict_update
 #: model:ir.model.fields,help:base_model_restrict_update.field_ir_model__restrict_update
@@ -107,16 +113,18 @@ msgid ""
 "When selected, the model is restricted to read-only unless the user belongs "
 "to an Update-Allowed Group."
 msgstr ""
+"Se selezionato, il modello è limitato alla sola lettura a meno che l'utente "
+"non appartenga a un gruppo autorizzato all'aggiornamento."
 
 #. module: base_model_restrict_update
 #. odoo-python
 #: code:addons/base_model_restrict_update/models/ir_model_access.py:0
 msgid "You are only allowed to read this record. (%(model)s - %(mode)s)"
-msgstr ""
+msgstr "È consentita solo la lettura di questo record. (%(model)s - %(mode)s)"
 
 #. module: base_model_restrict_update
 #. odoo-python
 #: code:addons/base_model_restrict_update/models/res_groups.py:0
 #: code:addons/base_model_restrict_update/models/res_users.py:0
 msgid "You cannot make the admin user read-only."
-msgstr ""
+msgstr "Non è possibile rendere di sola lettura l'utente amministratore."
