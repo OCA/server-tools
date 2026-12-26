@@ -6,6 +6,7 @@ import logging
 import sys
 from unittest.mock import patch
 
+from sentry_sdk.consts import DEFAULT_OPTIONS
 from sentry_sdk.integrations.logging import _IGNORED_LOGGERS
 from sentry_sdk.integrations.wsgi import SentryWsgiMiddleware
 from sentry_sdk.transport import HttpTransport
@@ -40,7 +41,9 @@ class InMemoryTransport(HttpTransport):
     dependencies: https://git.io/vyGO3
     """
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, options, *args, **kwargs):
+        # sentry_sdk >= 2.23 reads the options of the client's transport
+        self.options = {**DEFAULT_OPTIONS, **options}
         self.events = []
         self.envelopes = []
 
