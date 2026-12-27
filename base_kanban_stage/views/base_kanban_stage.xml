@@ -17,6 +17,11 @@
                         <field name="sequence" />
                         <field name="fold" />
                         <field name="description" />
+                        <field
+                            name="required_field_ids"
+                            widget="many2many_tags"
+                            invisible="not res_model_id"
+                        />
                     </group>
                     <group string="Priority and Statuses" name="explanations">
                         <field name="legend_priority" />
@@ -36,6 +41,11 @@
                 <field name="name" />
                 <field name="res_model_id" />
                 <field name="sequence" />
+                <field
+                    name="required_field_ids"
+                    widget="many2many_tags"
+                    optional="hide"
+                />
             </list>
         </field>
     </record>

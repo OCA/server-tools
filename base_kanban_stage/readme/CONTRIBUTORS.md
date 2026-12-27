@@ -5,3 +5,4 @@
 - Miquel Raïch \<<miquel.raich@forgeflow.com>\>
 - Helly kapatel \<<helly.kapatel@initos.com>\>
 - Jasmin Solanki \<<jasmin.solanki@forgeflow.com>\>
+- Aaron Henriquez \<<aaron.henriquez@forgeflow.com>\>
