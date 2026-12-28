@@ -12,6 +12,6 @@ class MailThread(models.AbstractModel):
     def _track_get_fields(self):
         fields_per_models = self.env["ir.model"]._get_custom_tracked_fields_per_model()
         if self._name in fields_per_models:
-            return set(self.fields_get(fields_per_models[self._name]))
+            return set(self.fields_get(fields_per_models[self._name], attributes=()))
         else:
             return super()._track_get_fields()
