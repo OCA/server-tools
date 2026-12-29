@@ -68,6 +68,15 @@ In case you're having trouble with the amount of records to delete per
 run, you can pass the amount of records to delete for one model per run
 as the second parameter, the default is to delete all records in one go.
 
+Fields which look like a password or another secret are not logged,
+whatever the type of the rule. A field is recognized by its technical
+name, for example when it contains ``passw``, ``secret``, ``token``,
+``api_key`` or ``private_key``. As a result, a change of password alone
+creates no log. The name of a field does not always show that it holds a
+secret: add such a field to the Fields to Exclude of the rule.
+Serialized fields are never logged, because they can hold the values of
+secret fields.
+
 There are two possible groups configured to which one may belong. The
 first is the Auditlog User group. This group has read-only access to the
 auditlogs of individual records through the View Logs action. The second

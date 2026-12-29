@@ -410,6 +410,14 @@ Scheduled Actions menu and edit the Auto-vacuum audit logs entry:</p>
 <p>In case you’re having trouble with the amount of records to delete per
 run, you can pass the amount of records to delete for one model per run
 as the second parameter, the default is to delete all records in one go.</p>
+<p>Fields which look like a password or another secret are not logged,
+whatever the type of the rule. A field is recognized by its technical
+name, for example when it contains <tt class="docutils literal">passw</tt>, <tt class="docutils literal">secret</tt>, <tt class="docutils literal">token</tt>,
+<tt class="docutils literal">api_key</tt> or <tt class="docutils literal">private_key</tt>. As a result, a change of password alone
+creates no log. The name of a field does not always show that it holds a
+secret: add such a field to the Fields to Exclude of the rule.
+Serialized fields are never logged, because they can hold the values of
+secret fields.</p>
 <p>There are two possible groups configured to which one may belong. The
 first is the Auditlog User group. This group has read-only access to the
 auditlogs of individual records through the View Logs action. The second

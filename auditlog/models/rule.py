@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import copy
+import re
 from collections import defaultdict
 
 from odoo import Command, _, api, fields, models
@@ -17,6 +18,16 @@ FIELDS_BLACKLIST = [
     "display_name",
     "__last_update",
 ]
+# Fields which hold a secret are never logged, whatever the rule says.
+SECRET_FIELD_TYPES = ("char", "text", "html", "binary", "json")
+SECRET_NAME_PATTERN = re.compile(
+    r"passw|smtp_pass|secret|token|credentials?$|pem_private|hash_?iv|"
+    r"authorization_code|"
+    r"(access|api|client|hash|hmac|master|merchant|pem|private|security|server"
+    r"|service_account|session|shared|signature|signing|symmetric|transaction"
+    r"|webhook)_?key",
+    re.IGNORECASE,
+)
 # Used for performance, to avoid a dictionary instanciation when we need an
 # empty dict to simplify algorithms
 EMPTY_DICT = {}
@@ -625,6 +636,13 @@ class AuditlogRule(models.Model):
         model_id = self.pool._auditlog_model_cache[res_model]
         auditlog_rule = self.env["auditlog.rule"].search([("model_id", "=", model_id)])
         fields_to_exclude = auditlog_rule.fields_to_exclude_ids.mapped("name")
+        fields_to_exclude += [
+            name
+            for name, field in model_model._fields.items()
+            # A serialized field can hold the values of secret fields
+            if field.type == "serialized"
+            or (field.type in SECRET_FIELD_TYPES and SECRET_NAME_PATTERN.search(name))
+        ]
 
         vals = {
             "model_id": model_id,
