@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 15.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-30 11:21+0000\n"
 "PO-Revision-Date: 2026-12-30 11:21+0000\n"
@@ -55,7 +55,9 @@ msgstr ""
 
 #. module: portal_access_token_expiration
 #: model:ir.model.fields.selection,name:portal_access_token_expiration.selection__rotating_token__state__active
+#: model:ir.model.fields.selection,name:portal_access_token_expiration.selection__signup_token_link__state__active
 #: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_search
 msgid "Active"
 msgstr ""
 
@@ -76,6 +78,7 @@ msgstr ""
 
 #. module: portal_access_token_expiration
 #: model:ir.model,name:portal_access_token_expiration.model_res_partner
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_signup_token_link__partner_id
 msgid "Contact"
 msgstr ""
 
@@ -124,12 +127,15 @@ msgstr ""
 
 #. module: portal_access_token_expiration
 #: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_signup_token_link__expiration
 msgid "Expiration Date"
 msgstr ""
 
 #. module: portal_access_token_expiration
 #: model:ir.model.fields.selection,name:portal_access_token_expiration.selection__rotating_token__state__expired
+#: model:ir.model.fields.selection,name:portal_access_token_expiration.selection__signup_token_link__state__expired
 #: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_search
 msgid "Expired"
 msgstr ""
 
@@ -218,6 +224,8 @@ msgstr ""
 
 #. module: portal_access_token_expiration
 #: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_form
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_tree
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_form
 msgid "Revoke"
 msgstr ""
 
@@ -250,7 +258,9 @@ msgstr ""
 
 #. module: portal_access_token_expiration
 #: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__state
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_signup_token_link__state
 #: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_search
 msgid "State"
 msgstr ""
 
@@ -294,4 +304,52 @@ msgstr ""
 #. module: portal_access_token_expiration
 #: model:ir.model.fields,help:portal_access_token_expiration.field_rotating_token_rule__lifetime
 msgid "Zero means the links of this model never expire."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_signup_token_link
+msgid "Invitation and Password Reset Link"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_form
+msgid "Invitation or Password Reset"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.actions.act_window,name:portal_access_token_expiration.signup_token_link_action
+#: model:ir.ui.menu,name:portal_access_token_expiration.signup_token_link_menu
+msgid "Invitations and Resets"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_signup_token_link__signup_type
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_search
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_tree
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_form
+msgid "Link Type"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_tree
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.signup_token_link_view_form
+msgid "This link will stop working. Continue?"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/signup_token_link.py:0
+msgid "Only active links can be changed."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/signup_token_link.py:0
+msgid "Only the expiration date can be changed."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/signup_token_link.py:0
+msgid "You are not allowed to manage signup links."
 msgstr ""

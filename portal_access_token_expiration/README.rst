@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ==============================
 Portal Access Token Expiration
 ==============================
@@ -17,17 +13,17 @@ Portal Access Token Expiration
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fserver--tools-lightgray.png?logo=github
-    :target: https://github.com/OCA/server-tools/tree/18.0/portal_access_token_expiration
+    :target: https://github.com/OCA/server-tools/tree/15.0/portal_access_token_expiration
     :alt: OCA/server-tools
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/server-tools-18-0/server-tools-18-0-portal_access_token_expiration
+    :target: https://translation.odoo-community.org/projects/server-tools-15-0/server-tools-15-0-portal_access_token_expiration
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/server-tools&target_branch=18.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/server-tools&target_branch=15.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -72,6 +68,17 @@ Saving a lifetime also applies it to the links already shared: from that
 moment they expire at most that many days later. Removing or raising the
 lifetime does not extend the tokens that already have an expiration
 date.
+
+Pending invitations are also shortened when the company lifetime is
+reduced. Invitations last at most 6 days; a shorter positive company
+lifetime shortens them further. A company lifetime of zero still leaves
+the 6-day invitation cap. Password reset links keep their Odoo supplied
+expiration.
+
+Review or revoke portal links at *Settings > Users & Companies > Access
+Tokens*. Invitations and password resets have a separate *Invitations
+and Resets* menu beside it. That list shows contact, type, expiration
+and validity without exposing the secret token.
 
 Each company has its own lifetime. Records without a company follow the
 one of the main company.
@@ -139,10 +146,20 @@ shared, but never extends them.
 
 **Invitations and password resets**
 
-Installing the module invalidates those already sent: invite the user
-again. From then on they expire as configured in Odoo, with the system
-parameters ``auth_signup.signup.validity.hours`` (144 by default) and
-``auth_signup.reset_password.validity.hours`` (4 by default).
+Installing the module invalidates previously sent invitations and reset
+links. Odoo 15 stores them in ``res.partner.signup_token``; the module
+clears that field on installation and when revoking all links. New
+invitations last at most 6 days, or the shorter positive company
+lifetime. A company lifetime of zero still gives invitations a 6-day
+expiration. Lowering the company lifetime also shortens pending
+invitations, including those without an expiration date. Password reset
+links keep the expiration supplied by Odoo.
+
+Review portal links in *Settings > Users & Companies > Access Tokens*.
+Review invitations and password resets in the adjacent *Invitations and
+Resets* menu. That list shows the contact, type, expiration and validity
+without exposing the secret token. Revoking a row invalidates that link
+immediately.
 
 **Revoke all links now**
 
@@ -165,7 +182,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/server-tools/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/server-tools/issues/new?body=module:%20portal_access_token_expiration%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/server-tools/issues/new?body=module:%20portal_access_token_expiration%0Aversion:%2015.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -183,6 +200,7 @@ Contributors
 `APSL-Nagarro <https://apsl.tech>`__:
 
 - Antoni Marroig <amarroig@apsl.net>
+- Sara Zambrano <shirashirodriguez@gmail.com>
 
 Maintainers
 -----------
@@ -197,6 +215,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/server-tools <https://github.com/OCA/server-tools/tree/18.0/portal_access_token_expiration>`_ project on GitHub.
+This module is part of the `OCA/server-tools <https://github.com/OCA/server-tools/tree/15.0/portal_access_token_expiration>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

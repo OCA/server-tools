@@ -23,12 +23,6 @@ class TestPortalExpiration(HttpCase):
         from .fake_models import FakePortalDocument
 
         cls.loader.update_registry((FakePortalDocument,))
-        # Odoo 18 fails on attributes of models added after its registry snapshot
-        cls.attrs_before[FakePortalDocument._name] = {
-            *vars(cls.registry[FakePortalDocument._name]),
-            "__annotations__",
-            "_rec_name",
-        }
         cls.Token = cls.env["rotating.token"]
         cls.Document = cls.env["fake.portal.document"]
         cls.env.company.rotating_token_life = 0.0
@@ -60,14 +54,15 @@ class TestPortalExpiration(HttpCase):
 
     def _open_mail_link(self, token):
         """Return whether the link of an email still leads to the document."""
-        self.env.flush_all()
+        self.document.flush()
+        self.Token.flush()
         response = self.url_open(
             f"/mail/view?model={self.document._name}&res_id={self.document.id}"
             f"&access_token={token}",
             allow_redirects=False,
         )
         # The request may have revoked the token
-        self.env.invalidate_all()
+        self.env.clear()
         location = response.headers["Location"]
         opened = f"/my/fake/{self.document.id}" in location
         # Whoever holds a dead link must never be given the current token
@@ -104,7 +99,7 @@ class TestPortalExpiration(HttpCase):
     def test_install_revokes_links_already_shared(self):
         token = self.document._portal_ensure_token()
         signature = self.document._sign_token(self.partner.id)
-        post_init_hook(self.env)
+        post_init_hook(self.env.cr, self.env.registry)
         self.assertFalse(self.document.access_token)
         self.assertFalse(self._token_of(self.document))
         self.assertFalse(self._open_mail_link(token))
@@ -127,14 +122,10 @@ class TestPortalExpiration(HttpCase):
         self.assertFalse(self.document.access_token)
         self.assertFalse(self._token_of(self.document))
 
-    def test_revoked_record_denies_the_chatter_token(self):
-        token = self.document._portal_ensure_token()
+    def test_revoke_all_links_invalidates_chatter_signature(self):
+        signature = self.document._sign_token(self.partner.id)
         self.Token._revoke_all_links()
-        public = self.env.ref("base.public_user")
-        thread = self.Document.with_user(public)._get_thread_with_access(
-            self.document.id, token=token
-        )
-        self.assertFalse(thread)
+        self.assertNotEqual(self.document._sign_token(self.partner.id), signature)
 
     def test_default_lifetime_is_thirty_days(self):
         company = self.env["res.company"].create({"name": "New"})
@@ -170,13 +161,14 @@ class TestPortalExpiration(HttpCase):
     def test_many_tokens_expiring_together_are_renewed_at_once(self):
         documents = self.Document.create([{"name": f"d{i}"} for i in range(50)])
         old = [document._portal_ensure_token() for document in documents]
-        self.Token.search([("res_model", "=", documents._name)]).expiration = (
-            fields.Datetime.now() - timedelta(minutes=1)
-        )
-        self.env.flush_all()
+        self.Token.search(
+            [("res_model", "=", documents._name)]
+        ).expiration = fields.Datetime.now() - timedelta(minutes=1)
+        documents.flush()
+        self.Token.flush()
         before = self.env.cr.sql_log_count
         self.Token._rotate_expired_tokens()
-        self.env.flush_all()
+        self.Token.flush()
         self.assertLess(self.env.cr.sql_log_count - before, 30)
         self.assertFalse(any(documents.mapped("access_token")))
         self.assertEqual(len(old), 50)
@@ -204,15 +196,106 @@ class TestPortalExpiration(HttpCase):
         Partner = self.env["res.partner"]
         for signup_type in ("signup", "reset"):
             self.partner.signup_prepare(signup_type)
-            token = self.partner._generate_signup_token()
-            self.assertEqual(Partner._get_partner_from_token(token), self.partner)
-            post_init_hook(self.env)
-            self.assertFalse(Partner._get_partner_from_token(token))
+            token = self.partner.signup_token
+            self.assertEqual(
+                Partner._signup_retrieve_partner(token, check_validity=True),
+                self.partner,
+            )
+            post_init_hook(self.env.cr, self.env.registry)
+            self.assertFalse(Partner._signup_retrieve_partner(token))
             # Inviting again must not bring the old link back
             self.partner.signup_prepare(signup_type)
-            self.assertFalse(Partner._get_partner_from_token(token))
-            new_token = self.partner._generate_signup_token()
-            self.assertEqual(Partner._get_partner_from_token(new_token), self.partner)
+            self.assertFalse(Partner._signup_retrieve_partner(token))
+            new_token = self.partner.signup_token
+            self.assertEqual(
+                Partner._signup_retrieve_partner(new_token, check_validity=True),
+                self.partner,
+            )
+
+    def test_signup_tokens_use_the_configured_lifetime(self):
+        self.env.company.rotating_token_life = 2.0
+        self.partner.signup_prepare("signup")
+        token = self.partner.signup_token
+        expiration = self.partner.signup_expiration
+        self.partner.signup_prepare("reset")
+        self.assertEqual(self.partner.signup_token, token)
+        self.assertEqual(self.partner.signup_expiration, expiration)
+        self.assertTrue(self.partner.signup_expiration)
+        self.assertLessEqual(
+            self.partner.signup_expiration,
+            fields.Datetime.now() + timedelta(days=2),
+        )
+
+    def test_invitations_are_capped_at_six_days(self):
+        self.env.company.rotating_token_life = 30.0
+        self.partner.signup_prepare("signup")
+        self.assertLessEqual(
+            self.partner.signup_expiration,
+            fields.Datetime.now() + timedelta(days=6),
+        )
+
+    def test_invitations_default_to_six_days_without_company_limit(self):
+        self.env.company.rotating_token_life = 0.0
+        self.partner.signup_prepare("signup")
+        self.assertLessEqual(
+            self.partner.signup_expiration,
+            fields.Datetime.now() + timedelta(days=6),
+        )
+
+    def test_company_lifetime_shortens_pending_invitations_only(self):
+        self.env.company.rotating_token_life = 30.0
+        self.partner.signup_prepare("signup")
+        initial_expiration = self.partner.signup_expiration
+        self.env.company.rotating_token_life = 2.0
+        self.assertLess(self.partner.signup_expiration, initial_expiration)
+        self.assertLessEqual(
+            self.partner.signup_expiration,
+            fields.Datetime.now() + timedelta(days=2),
+        )
+
+    def test_company_lifetime_does_not_change_reset_expiration(self):
+        reset_expiration = fields.Datetime.now() + timedelta(hours=24)
+        self.partner.signup_prepare("reset", expiration=reset_expiration)
+        self.env.company.rotating_token_life = 1.0
+        self.assertEqual(self.partner.signup_expiration, reset_expiration)
+
+    def test_signup_links_are_listed_and_can_be_revoked(self):
+        self.partner.signup_cancel()
+        self.partner.signup_prepare("signup")
+        self.assertEqual(self.partner.signup_type, "signup")
+        link = self.env["signup.token.link"].search(
+            [("partner_id", "=", self.partner.id)]
+        )
+        self.assertEqual(link.signup_type, "signup")
+        self.assertEqual(link.state, "active")
+        link.action_revoke()
+        self.assertFalse(self.partner.signup_token)
+        self.assertFalse(
+            self.env["signup.token.link"].search([("partner_id", "=", self.partner.id)])
+        )
+        reset_expiration = fields.Datetime.now() + timedelta(hours=24)
+        self.partner.signup_prepare("reset", expiration=reset_expiration)
+        reset_link = self.env["signup.token.link"].search(
+            [("partner_id", "=", self.partner.id)]
+        )
+        self.assertEqual(reset_link.signup_type, "reset")
+        self.assertEqual(reset_link.expiration, reset_expiration)
+        reset_link.action_revoke()
+        self.assertFalse(self.partner.signup_token)
+
+    def test_token_menus_use_separate_models(self):
+        self.assertEqual(
+            self.env.ref(
+                "portal_access_token_expiration.rotating_token_action"
+            ).res_model,
+            "rotating.token",
+        )
+        self.assertEqual(
+            self.env.ref(
+                "portal_access_token_expiration.signup_token_link_action"
+            ).res_model,
+            "signup.token.link",
+        )
 
     def test_expired_and_replaced_tokens_are_kept_as_history(self):
         self.document._portal_ensure_token()

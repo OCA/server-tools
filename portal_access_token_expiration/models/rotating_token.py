@@ -3,14 +3,12 @@
 
 import datetime
 import logging
-import uuid
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import SQL
 from odoo.tools.sql import create_index
 
-from .res_partner import SIGNUP_KEY_PARAM
+from .res_partner import INVITATION_LIFETIME_DAYS
 
 _logger = logging.getLogger(__name__)
 
@@ -53,6 +51,20 @@ class RotatingToken(models.Model):
             self._table,
             ["res_model", "res_id"],
         )
+        self.env.cr.execute("DROP VIEW IF EXISTS access_token_entry")
+        self.env.cr.execute("DROP VIEW IF EXISTS signup_token_link")
+        self.env.cr.execute(
+            """CREATE VIEW signup_token_link AS (
+                SELECT (('x' || substr(md5(signup_token), 1, 13))::bit(52)::bigint) + 1
+                    AS id, id AS partner_id,
+                    signup_expiration AS expiration,
+                    CASE WHEN signup_expiration IS NULL OR signup_expiration >=
+                        (now() AT TIME ZONE 'UTC') THEN 'active' ELSE 'expired' END
+                        AS state
+                FROM res_partner
+                WHERE signup_token IS NOT NULL AND signup_token != ''
+            )"""
+        )
         return res
 
     def write(self, vals):
@@ -83,9 +95,10 @@ class RotatingToken(models.Model):
 
     def action_revoke(self):
         """Break the links of the selected tokens."""
-        self.check_access("write")
+        self.check_access_rights("write")
+        self.check_access_rule("write")
         tokens = self.sudo().filtered(lambda t: t.state == "active")
-        for res_model, model_tokens in tokens.grouped("res_model").items():
+        for res_model, model_tokens in self._group_records(tokens, "res_model").items():
             if res_model in self.env:
                 Model = self.env[res_model].sudo().with_context(active_test=False)
                 if isinstance(Model, self.env.registry["portal.mixin"]):
@@ -150,25 +163,18 @@ class RotatingToken(models.Model):
     @api.model
     def _remove_orphan_tokens(self):
         """Close the tokens of records which no longer exist."""
-        self.flush_model(["res_model", "res_id", "state"])
+        self.flush(["res_model", "res_id", "state"])
         for model in self._get_portal_models():
-            self.env.cr.execute(
-                SQL(
-                    """
-                    UPDATE rotating_token AS token
-                       SET state = 'revoked',
-                           closing_date = now() at time zone 'UTC'
-                     WHERE token.res_model = %(model)s
-                       AND token.state = 'active'
-                       AND NOT EXISTS (
-                            SELECT 1 FROM %(table)s AS record
-                             WHERE record.id = token.res_id)
-                    """,
-                    model=model._name,
-                    table=SQL.identifier(model._table),
-                )
+            query = """UPDATE rotating_token AS token
+                SET state = 'revoked', closing_date = (now() at time zone 'UTC')
+                WHERE token.res_model = %s AND token.state = 'active'
+                AND NOT EXISTS (SELECT 1 FROM "%s" AS record
+                                WHERE record.id = token.res_id)""" % (
+                "%s",
+                model._table,
             )
-        self.invalidate_model()
+            self.env.cr.execute(query, [model._name])
+        self.invalidate_cache()
 
     @api.model
     def _adopt_untracked_tokens(self, limit=None):
@@ -178,27 +184,21 @@ class RotatingToken(models.Model):
         """
         total = 0
         for model in self._get_portal_models():
-            model.flush_model(["access_token"])
-            self.flush_model(["res_model", "res_id", "state"])
-            self.env.cr.execute(
-                SQL(
-                    """
-                    SELECT record.id FROM %(table)s AS record
-                     WHERE record.access_token IS NOT NULL
-                       AND record.access_token != ''
-                       AND NOT EXISTS (
-                            SELECT 1 FROM rotating_token AS token
-                             WHERE token.res_model = %(model)s
-                               AND token.res_id = record.id
-                               AND token.state = 'active')
-                     ORDER BY record.id
-                     LIMIT %(limit)s
-                    """,
-                    table=SQL.identifier(model._table),
-                    model=model._name,
-                    limit=limit,
-                )
+            model.flush(["access_token"])
+            self.flush(["res_model", "res_id", "state"])
+            query = (
+                """SELECT record.id FROM "%s" AS record
+                WHERE record.access_token IS NOT NULL AND record.access_token != ''
+                AND NOT EXISTS (SELECT 1 FROM rotating_token AS token
+                    WHERE token.res_model = %%s AND token.res_id = record.id
+                    AND token.state = 'active') ORDER BY record.id"""
+                % model._table
             )
+            params = [model._name]
+            if limit:
+                query += " LIMIT %s"
+                params.append(limit)
+            self.env.cr.execute(query, params)
             ids = [row[0] for row in self.env.cr.fetchall()]
             records = model.sudo().browse(ids)
             self.sudo().create(
@@ -231,18 +231,15 @@ class RotatingToken(models.Model):
 
     @api.model
     def _revoke_signup_links(self):
-        """Invalidate every invitation and password reset link already sent.
-
-        They expire on their own, so there is nothing else to do with them.
-        """
-        self.env["ir.config_parameter"].sudo().set_param(
-            SIGNUP_KEY_PARAM, str(uuid.uuid4())
+        """Invalidate every stored Odoo 15 invitation and reset link."""
+        # Odoo 15 stores invitation/reset tokens in res_partner.signup_token.
+        # Clear them directly so previously sent links cannot be reused.
+        self.env.cr.execute(
+            "SELECT id FROM res_partner WHERE signup_token IS NOT NULL "
+            "AND signup_token != ''"
         )
-        # From a shell nobody tells the running servers to drop the cached key,
-        # and they would keep accepting the old links. While installing, the
-        # registry is not ready and Odoo already signals them.
-        if self.env.registry.ready:
-            self.env.cr.postcommit.add(self.env.registry.signal_changes)
+        partner_ids = [row[0] for row in self.env.cr.fetchall()]
+        self.env["res.partner"].sudo().browse(partner_ids).signup_cancel()
 
     @api.model
     def _apply_lifetime(self, companies):
@@ -252,7 +249,7 @@ class RotatingToken(models.Model):
         """
         self._adopt_untracked_tokens()
         active = self.sudo().search([("state", "=", "active")])
-        for res_model, tokens in active.grouped("res_model").items():
+        for res_model, tokens in self._group_records(active, "res_model").items():
             if res_model not in self.env:
                 continue
             for company, company_tokens in tokens._group_by_company().items():
@@ -268,6 +265,37 @@ class RotatingToken(models.Model):
                         or t.expiration > limit
                     ).expiration = expiration
 
+        # Signup invitations have a fixed six-day maximum. A positive company
+        # lifetime can shorten that further; zero leaves the six-day cap in place.
+        Partner = self.env["res.partner"].sudo().with_context(active_test=False)
+        self.env.cr.execute(
+            "SELECT id FROM res_partner WHERE signup_token IS NOT NULL "
+            "AND signup_token != ''"
+        )
+        pending = Partner.browse([row[0] for row in self.env.cr.fetchall()])
+        for company, partners in self._group_records_by_company(pending).items():
+            if company not in companies:
+                continue
+            lifetime = self._get_lifetime("res.partner", company)
+            lifetime = min(
+                lifetime if lifetime > 0.0 else INVITATION_LIFETIME_DAYS,
+                INVITATION_LIFETIME_DAYS,
+            )
+            expiration = self._get_expiration_in(lifetime)
+            partners.filtered(
+                lambda p, limit=expiration: not p.signup_expiration
+                or p.signup_expiration > limit
+            ).signup_expiration = expiration
+
+    @api.model
+    def _group_records_by_company(self, records):
+        result = {}
+        for record in records:
+            company = self._get_company_for(record)
+            result.setdefault(company, records.browse())
+            result[company] |= record
+        return result
+
     def _group_by_company(self):
         """Group tokens of one model by the company of their records.
 
@@ -278,9 +306,21 @@ class RotatingToken(models.Model):
         Model = self.env[self[0].res_model].sudo().with_context(active_test=False)
         records = Model.browse(self.mapped("res_id")).exists()
         companies = {record.id: self._get_company_for(record) for record in records}
-        return self.filtered(lambda t: t.res_id in companies).grouped(
-            lambda t: companies[t.res_id]
-        )
+        result = {}
+        for token in self.filtered(lambda t: t.res_id in companies):
+            company = companies[token.res_id]
+            result.setdefault(company, self.browse())
+            result[company] |= token
+        return result
+
+    @api.model
+    def _group_records(self, records, field_name):
+        result = {}
+        for record in records:
+            key = record[field_name]
+            result.setdefault(key, self.browse())
+            result[key] |= record
+        return result
 
     @api.model
     def _clear_access_tokens(self, model, ids=None):
@@ -291,18 +331,19 @@ class RotatingToken(models.Model):
         with ``consteq``, which fails on ``False``.
         Return the number of records updated.
         """
-        model.flush_model(["access_token"])
-        where = SQL("access_token IS NOT NULL AND access_token != ''")
-        if ids is not None:
-            where = SQL("id IN %s", tuple(ids))
-        self.env.cr.execute(
-            SQL(
-                "UPDATE %s SET access_token = '' WHERE %s",
-                SQL.identifier(model._table),
-                where,
-            )
+        model.flush(["access_token"])
+        query = (
+            'UPDATE "%s" SET access_token = %%s '
+            "WHERE access_token IS NOT NULL AND access_token != %%s" % model._table
         )
-        model.invalidate_model(["access_token"])
+        params = ["", ""]
+        if ids is not None:
+            if not ids:
+                return 0
+            query += " AND id IN %s"
+            params.append(tuple(ids))
+        self.env.cr.execute(query, params)
+        model.invalidate_cache(["access_token"])
         return self.env.cr.rowcount
 
     @api.model
@@ -323,7 +364,7 @@ class RotatingToken(models.Model):
         """
         expired = self.sudo().search(self._get_expired_domain(), limit=limit)
         count = len(expired)
-        for res_model, tokens in expired.grouped("res_model").items():
+        for res_model, tokens in self._group_records(expired, "res_model").items():
             if res_model in self.env:
                 Model = self.env[res_model].sudo().with_context(active_test=False)
                 if isinstance(Model, self.env.registry["portal.mixin"]):

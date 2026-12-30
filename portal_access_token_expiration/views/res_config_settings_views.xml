@@ -9,24 +9,22 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
         <field name="arch" type="xml">
-            <xpath expr="//setting[@id='allow_import']" position="after">
-                <setting
+            <xpath expr="//div[@id='allow_import']" position="after">
+                <div
+                    class="col-12 col-lg-6 o_setting_box"
                     id="rotating_token_life_setting"
-                    string="Token Expiration"
-                    help="Default lifetime of the access tokens of shared URLs. Zero means they never expire."
                 >
-                    <div class="content-group">
-                        <div class="mt16 row">
-                            <label
-                                for="rotating_token_life"
-                                string="Lifetime"
-                                class="col-lg-3 o_light_label"
-                            />
-                            <field name="rotating_token_life" class="col-lg-2 p-0" />
+                    <div class="o_setting_right_pane">
+                        <label for="rotating_token_life" string="Token Expiration" />
+                        <div class="text-muted">
+                            Default lifetime of access tokens for shared URLs. Zero means they never expire.
+                        </div>
+                        <div class="content-group mt16">
+                            <field name="rotating_token_life" class="oe_inline" />
                             <span>days</span>
                         </div>
                     </div>
-                </setting>
+                </div>
             </xpath>
         </field>
     </record>

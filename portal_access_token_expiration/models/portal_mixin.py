@@ -41,7 +41,7 @@ class PortalMixin(models.AbstractModel):
             )
         return record.access_token
 
-    def _get_access_action(self, access_uid=None, force_website=False):
+    def get_access_action(self, access_uid=None):
         """Do not create a token for a visitor who is not logged in.
 
         Odoo builds the share URL while sending such visitor to the login page,
@@ -54,10 +54,13 @@ class PortalMixin(models.AbstractModel):
             and self.env.user._is_public()
             and not self.sudo().access_token
         ):
-            return {"type": "ir.actions.act_url", "url": self.access_url}
-        return super()._get_access_action(
-            access_uid=access_uid, force_website=force_website
-        )
+            return {
+                "type": "ir.actions.act_url",
+                "url": self.access_url,
+                "target": "self",
+                "res_id": self.id,
+            }
+        return super().get_access_action(access_uid=access_uid)
 
     def unlink(self):
         self.env["rotating.token"].sudo().search(

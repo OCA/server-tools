@@ -54,10 +54,18 @@ them.
 
 **Invitations and password resets**
 
-Installing the module invalidates those already sent: invite the user again.
-From then on they expire as configured in Odoo, with the system parameters
-`auth_signup.signup.validity.hours` (144 by default) and
-`auth_signup.reset_password.validity.hours` (4 by default).
+Installing the module invalidates previously sent invitations and reset links.
+Odoo 15 stores them in `res.partner.signup_token`; the module clears that field
+on installation and when revoking all links. New invitations last at most 6
+days, or the shorter positive company lifetime. A company lifetime of zero still
+gives invitations a 6-day expiration. Lowering the company lifetime also
+shortens pending invitations, including those without an expiration date.
+Password reset links keep the expiration supplied by Odoo.
+
+Review portal links in *Settings > Users & Companies > Access Tokens*. Review
+invitations and password resets in the adjacent *Invitations and Resets* menu.
+That list shows the contact, type, expiration and validity without exposing the
+secret token. Revoking a row invalidates that link immediately.
 
 **Revoke all links now**
 
