@@ -16,8 +16,11 @@ def migrate(cr, version):
     storage = env["fs.storage"].get_by_code("odoobackupfs")
     if not storage:
         return
-    old_root = os.path.join(env["ir.attachment"]._filestore(), "storage")
-    new_root = storage._get_filesystem_storage_path()
+    directory_path = (storage.get_directory_path() or "").strip("/")
+    old_root = os.path.join(
+        env["ir.attachment"]._filestore(), "storage", directory_path
+    )
+    new_root = os.path.join(storage._get_filesystem_storage_path(), directory_path)
     cr.execute(
         """
         SELECT store_fname
