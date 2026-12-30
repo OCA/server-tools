@@ -11,7 +11,7 @@ This module extends the functionality of the database backup system in Odoo by i
 
 ### 2. Perform a Backup
 1. From the list of backup configurations, select the one configured with the **Fs File** method.
-2. Click the **Backup Now** button to initiate the backup process.
+2. Click the **Execute backup** button to initiate the backup process.
 3. The backup will be stored as a file in the configured FSSPEC storage.
 
 ### 3. View Fs File Backups
