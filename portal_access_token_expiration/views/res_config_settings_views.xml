@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 APSL-Nagarro - Antoni Marroig
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.inherit.to.token.expiration</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='allow_import']" position="after">
+                <setting
+                    id="rotating_token_life_setting"
+                    string="Token Expiration"
+                    help="Default lifetime of the access tokens of shared URLs. Zero means they never expire."
+                >
+                    <div class="content-group">
+                        <div class="mt16 row">
+                            <label
+                                for="rotating_token_life"
+                                string="Lifetime"
+                                class="col-lg-3 o_light_label"
+                            />
+                            <field name="rotating_token_life" class="col-lg-2 p-0" />
+                            <span>days</span>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
