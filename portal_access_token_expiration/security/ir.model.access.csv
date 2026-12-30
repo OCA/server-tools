@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rotating_token_manager,rotating.token.manager,model_rotating_token,group_rotating_token_manager,1,1,0,0
+access_rotating_token_rule_manager,rotating.token.rule.manager,model_rotating_token_rule,group_rotating_token_manager,1,1,1,1
