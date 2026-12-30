@@ -17,7 +17,7 @@ class ResCompany(models.Model):
 
     def write(self, vals):
         result = super().write(vals)
-        if vals.get("rotating_token_life", 0.0) > 0.0:
+        if "rotating_token_life" in vals:
             self.env["rotating.token"].sudo()._apply_lifetime(self)
         return result
 

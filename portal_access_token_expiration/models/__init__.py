@@ -5,6 +5,7 @@ from . import res_company
 from . import res_config_settings
 from . import res_partner
 from . import rotating_token
+from . import signup_token_link
 from . import rotating_token_rule
 from . import portal_mixin
 from . import ir_http

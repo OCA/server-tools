@@ -3,19 +3,34 @@
 
 from odoo import models
 
-# Changing this parameter invalidates the signup tokens sent before
-SIGNUP_KEY_PARAM = "portal_access_token_expiration.signup_key"
+INVITATION_LIFETIME_DAYS = 6.0
 
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
-    def _get_login_date(self):
-        """Mix the revocation key into the signup tokens.
+    def signup_prepare(self, signup_type="signup", expiration=False):
+        """Give Odoo 15's stored signup tokens the configured lifetime."""
+        if expiration:
+            return super().signup_prepare(
+                signup_type=signup_type, expiration=expiration
+            )
 
-        These are signed and not stored. Cancelling one is not enough, as it
-        would be valid again as soon as the partner is invited once more.
-        """
-        login_date = super()._get_login_date()
-        key = self.env["ir.config_parameter"].sudo().get_param(SIGNUP_KEY_PARAM)
-        return f"{login_date}-{key}" if key else login_date
+        Token = self.env["rotating.token"].sudo()
+        for partner in self:
+            # Match Odoo's behavior: keep an existing valid invitation/reset
+            # token instead of silently issuing a fresh link on every call.
+            if partner.signup_valid:
+                continue
+            lifetime = Token._get_lifetime(
+                "res.partner", Token._get_company_for(partner)
+            )
+            lifetime = min(
+                lifetime if lifetime > 0.0 else INVITATION_LIFETIME_DAYS,
+                INVITATION_LIFETIME_DAYS,
+            )
+            token_expiration = Token._get_expiration_in(lifetime)
+            super(ResPartner, partner).signup_prepare(
+                signup_type=signup_type, expiration=token_expiration
+            )
+        return True
