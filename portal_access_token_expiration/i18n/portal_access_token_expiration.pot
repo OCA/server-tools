@@ -1,0 +1,297 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* portal_access_token_expiration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:21+0000\n"
+"PO-Revision-Date: 2026-12-30 11:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.res_config_settings_view_form
+msgid "<span>days</span>"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_form
+msgid "Access Token"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_rotating_token_rule
+msgid "Access Token Lifetime of a Model"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.actions.act_window,name:portal_access_token_expiration.rotating_token_rule_action
+#: model:ir.ui.menu,name:portal_access_token_expiration.rotating_token_rule_menu
+msgid "Access Token Lifetimes"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.actions.act_window,name:portal_access_token_expiration.rotating_token_action
+#: model:ir.ui.menu,name:portal_access_token_expiration.rotating_token_menu
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_list
+msgid "Access Tokens"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:res.groups,name:portal_access_token_expiration.group_rotating_token_manager
+msgid "Access Tokens Manager"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.actions.server,name:portal_access_token_expiration.cron_rotate_tokens_ir_actions_server
+msgid "Access Tokens: Renew Expired Tokens"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields.selection,name:portal_access_token_expiration.selection__rotating_token__state__active
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+msgid "Active"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__closing_date
+msgid "Closed on"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__create_uid
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__create_date
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,help:portal_access_token_expiration.field_rotating_token__expiration
+msgid ""
+"Date and time from which this token is no longer valid. Leave it empty for a"
+" token that never expires."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_res_company__rotating_token_life
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_res_config_settings__rotating_token_life
+msgid "Default Token Lifetime"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.res_config_settings_view_form
+msgid ""
+"Default lifetime of the access tokens of shared URLs. Zero means they never "
+"expire."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__display_name
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_mail_thread
+msgid "Email Thread"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__expiration
+msgid "Expiration Date"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields.selection,name:portal_access_token_expiration.selection__rotating_token__state__expired
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+msgid "Expired"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:res.groups,comment:portal_access_token_expiration.group_rotating_token_manager
+msgid "Full access to the access tokens and their expiration."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__id
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__id
+msgid "ID"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__write_uid
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__write_date
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.res_config_settings_view_form
+msgid "Lifetime"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__lifetime
+msgid "Lifetime (days)"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,help:portal_access_token_expiration.field_res_company__rotating_token_life
+#: model:ir.model.fields,help:portal_access_token_expiration.field_res_config_settings__rotating_token_life
+msgid ""
+"Lifetime, in days, of the rotating tokens. Zero means tokens never expire."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token_rule__model_id
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+msgid "Model"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__res_model
+msgid "Model Name"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/rotating_token_rule.py:0
+msgid "Only models shared in the portal can be used."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/rotating_token.py:0
+msgid "Only the expiration date of an active token can be changed."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_portal_mixin
+msgid "Portal Mixin"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_form
+msgid "Revoke"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.actions.server,name:portal_access_token_expiration.rotating_token_action_revoke
+msgid "Revoke links"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields.selection,name:portal_access_token_expiration.selection__rotating_token__state__revoked
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+msgid "Revoked"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__revoke_uid
+msgid "Revoked by"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model,name:portal_access_token_expiration.model_rotating_token
+msgid "Rotating Token"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/rotating_token.py:0
+msgid "Rotating tokens cannot be duplicated."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,field_description:portal_access_token_expiration.field_rotating_token__state
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_search
+msgid "State"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/res_company.py:0
+msgid "The default token lifetime cannot be negative."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.constraint,message:portal_access_token_expiration.constraint_rotating_token_rule_lifetime_positive
+msgid "The lifetime is negative."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.rotating_token_view_form
+msgid "The link will stop working. Continue?"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#. odoo-python
+#: code:addons/portal_access_token_expiration/models/rotating_token.py:0
+msgid "The model and record of a token cannot be changed."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.constraint,message:portal_access_token_expiration.constraint_rotating_token_rule_model_unique
+msgid "This model already has a lifetime."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model_terms:ir.ui.view,arch_db:portal_access_token_expiration.res_config_settings_view_form
+msgid "Token Expiration"
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,help:portal_access_token_expiration.field_rotating_token__closing_date
+msgid "When the link stopped working."
+msgstr ""
+
+#. module: portal_access_token_expiration
+#: model:ir.model.fields,help:portal_access_token_expiration.field_rotating_token_rule__lifetime
+msgid "Zero means the links of this model never expire."
+msgstr ""
