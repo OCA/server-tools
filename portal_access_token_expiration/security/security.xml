@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 APSL-Nagarro - Antoni Marroig
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="group_rotating_token_manager" model="res.groups">
+        <field name="name">Access Tokens Manager</field>
+        <field name="category_id" ref="base.module_category_usability" />
+        <field
+            name="comment"
+        >Full access to the access tokens and their expiration.</field>
+    </record>
+
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_rotating_token_manager'))]" />
+    </record>
+</odoo>
