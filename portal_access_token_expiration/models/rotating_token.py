@@ -231,8 +231,8 @@ class RotatingToken(models.Model):
 
     @api.model
     def _revoke_signup_links(self):
-        """Invalidate every stored Odoo 15 invitation and reset link."""
-        # Odoo 15 stores invitation/reset tokens in res_partner.signup_token.
+        """Invalidate every stored invitation and reset link."""
+        # Odoo stores invitation/reset tokens in res_partner.signup_token.
         # Clear them directly so previously sent links cannot be reused.
         self.env.cr.execute(
             "SELECT id FROM res_partner WHERE signup_token IS NOT NULL "
@@ -395,4 +395,9 @@ class RotatingToken(models.Model):
         adopted = self._adopt_untracked_tokens(limit=batch_size)
         rotated = self._rotate_expired_tokens(limit=batch_size)
         if adopted >= batch_size or rotated == batch_size:
-            self.env.ref("portal_access_token_expiration.cron_rotate_tokens")._trigger()
+            cron = self.env.ref("portal_access_token_expiration.cron_rotate_tokens")
+            if hasattr(cron, "_trigger"):
+                cron._trigger()
+            else:
+                # Odoo 14 has no explicit cron trigger model.
+                cron.write({"nextcall": fields.Datetime.now()})

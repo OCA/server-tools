@@ -10,7 +10,7 @@ class ResPartner(models.Model):
     _inherit = "res.partner"
 
     def signup_prepare(self, signup_type="signup", expiration=False):
-        """Give Odoo 15's stored signup tokens the configured lifetime."""
+        """Give stored signup tokens the configured lifetime."""
         if expiration:
             return super().signup_prepare(
                 signup_type=signup_type, expiration=expiration

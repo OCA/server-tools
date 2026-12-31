@@ -420,10 +420,14 @@ class TestPortalExpiration(HttpCase):
             document._portal_ensure_token()
             self._expire(document)
         cron = self.env.ref("portal_access_token_expiration.cron_rotate_tokens")
-        triggers = self.env["ir.cron.trigger"].search_count
-        before = triggers([("cron_id", "=", cron.id)])
+        if hasattr(cron, "_trigger"):
+            triggers = self.env["ir.cron.trigger"].search_count
+            before = triggers([("cron_id", "=", cron.id)])
         self.Token._cron_rotate_tokens(batch_size=2)
-        self.assertEqual(triggers([("cron_id", "=", cron.id)]), before + 1)
+        if hasattr(cron, "_trigger"):
+            self.assertEqual(triggers([("cron_id", "=", cron.id)]), before + 1)
+        else:
+            self.assertLessEqual(cron.nextcall, fields.Datetime.now())
         self.assertEqual(len(documents.filtered("access_token")), 1)
         self.Token._cron_rotate_tokens(batch_size=2)
         self.assertFalse(documents.filtered("access_token"))

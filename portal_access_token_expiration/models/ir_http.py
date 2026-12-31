@@ -10,7 +10,7 @@ class IrHttp(models.AbstractModel):
 
     @classmethod
     def _authenticate(cls, endpoint):
-        """Rotate expired links before Odoo 15 controllers validate them.
+        """Rotate expired links before Odoo controllers validate them.
 
         Tokens are validated in many places (portal pages, ``/mail/view``, chatter,
         attachments...), so they are expired here instead of in each of them.

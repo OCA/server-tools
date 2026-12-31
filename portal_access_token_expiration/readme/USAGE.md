@@ -55,7 +55,7 @@ them.
 **Invitations and password resets**
 
 Installing the module invalidates previously sent invitations and reset links.
-Odoo 15 stores them in `res.partner.signup_token`; the module clears that field
+Odoo stores them in `res.partner.signup_token`; the module clears that field
 on installation and when revoking all links. New invitations last at most 6
 days, or the shorter positive company lifetime. A company lifetime of zero still
 gives invitations a 6-day expiration. Lowering the company lifetime also
