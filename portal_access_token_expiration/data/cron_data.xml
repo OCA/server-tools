@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 APSL-Nagarro - Antoni Marroig
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="cron_rotate_tokens" model="ir.cron">
+        <field name="name">Access Tokens: Renew Expired Tokens</field>
+        <field name="model_id" ref="model_rotating_token" />
+        <field name="state">code</field>
+        <field name="code">model._cron_rotate_tokens()</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>
