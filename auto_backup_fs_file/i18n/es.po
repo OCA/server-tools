@@ -17,6 +17,11 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: auto_backup_fs_file
+#: model:ir.model.fields,help:auto_backup_fs_file.field_db_backup__folder
+msgid "Absolute path for storing the backups"
+msgstr ""
+
+#. module: auto_backup_fs_file
 #: model:ir.model.fields,field_description:auto_backup_fs_file.field_db_backup_fs_file__message_needaction
 msgid "Action Needed"
 msgstr ""
@@ -44,6 +49,7 @@ msgstr ""
 #. module: auto_backup_fs_file
 #: model:ir.model.fields,field_description:auto_backup_fs_file.field_db_backup__assigned_attachment_ids
 #: model:ir.model.fields,field_description:auto_backup_fs_file.field_db_backup_fs_file__assigned_attachment_ids
+#: model:ir.model.fields,field_description:auto_backup_fs_file.field_fs_storage__assigned_attachment_ids
 msgid "Assigned Attachments"
 msgstr ""
 
@@ -106,6 +112,23 @@ msgstr ""
 #: model:mail.activity.type,name:auto_backup_fs_file.mail_act_download_backup
 msgid "Download Backup"
 msgstr "Descargar copia de seguridad"
+
+#. module: auto_backup_fs_file
+#: model:ir.model,name:auto_backup_fs_file.model_fs_storage
+msgid "FS Storage"
+msgstr ""
+
+#. module: auto_backup_fs_file
+#: model:ir.model.fields,field_description:auto_backup_fs_file.field_db_backup__folder
+msgid "Folder"
+msgstr ""
+
+#. module: auto_backup_fs_file
+#. odoo-python
+#: code:addons/auto_backup_fs_file/models/db_backup.py:0
+#, python-format
+msgid "Folder is required for local and SFTP backup methods."
+msgstr ""
 
 #. module: auto_backup_fs_file
 #: model:ir.model.fields,field_description:auto_backup_fs_file.field_db_backup_fs_file__message_follower_ids
@@ -276,6 +299,7 @@ msgstr ""
 #. module: auto_backup_fs_file
 #: model:ir.model.fields,field_description:auto_backup_fs_file.field_db_backup__smart_search
 #: model:ir.model.fields,field_description:auto_backup_fs_file.field_db_backup_fs_file__smart_search
+#: model:ir.model.fields,field_description:auto_backup_fs_file.field_fs_storage__smart_search
 msgid "Smart Search"
 msgstr ""
 
